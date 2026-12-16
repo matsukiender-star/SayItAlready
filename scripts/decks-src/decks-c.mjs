@@ -6,7 +6,7 @@ export default [
     background: 'linear-gradient(135deg, #f9a825, #d81b60)',
     e: 'Shakira|Messi|Cristiano Ronaldo|Taylor Swift|Bad Bunny|Michael Jackson|Albert Einstein|Frida Kahlo|Selena Gomez|Will Smith|Brad Pitt|Beyoncé|Lady Gaga|Elon Musk|Kim Kardashian|Leonardo DiCaprio|Rihanna|Justin Bieber|Ariana Grande|Neymar',
     n: 'Salma Hayek|Eugenio Derbez|Gael García|Diego Luna|Sofía Vergara|Jennifer López|Ricky Martin|Karol G|Canelo Álvarez|Checo Pérez|Guillermo del Toro|Thalía|Paulina Rubio|Maradona|Pelé|Usain Bolt|Serena Williams|Zendaya|Tom Holland|Dwayne Johnson',
-    h: 'Gabriel García Márquez|Pablo Picasso|Cantinflas|Pedro Infante|María Félix|Chespirito|Octavio Paz|Diego Rivera|Celia Cruz|Juan Gabriel|Vicente Fernández|Rosalía|Pedro Pascal|Ibai|AuronPlay|Luisito Comunica|Yuya|Lionel Richie|Mozart|Leonardo da Vinci',
+    h: 'Gabriel García Márquez|Pablo Picasso|Cantinflas|Pedro Infante|María Félix|Chespirito|Sor Juana Inés de la Cruz|Diego Rivera|Celia Cruz|Juan Gabriel|Vicente Fernández|Rosalía|Pedro Pascal|Ibai|AuronPlay|Luisito Comunica|Yuya|Lionel Richie|Mozart|Leonardo da Vinci',
   },
   {
     id: 'musica', name: 'Música y cantantes', icon: '🎤', category: 'cultura-pop',
@@ -29,8 +29,16 @@ export default [
     description: 'Lo más viral de las redes sociales.',
     background: 'linear-gradient(135deg, #00b0ff, #651fff)',
     e: 'Selfie|Emoji|Meme|Influencer|Youtuber|TikTok|Hashtag|Like|Wifi|Contraseña|Videollamada|Stories|Filtro|Seguidores|Sticker|GIF|Streaming|Podcast|Bloquear|Cancelar',
-    n: 'Trending topic|Live|Unboxing|Challenge|Clickbait|Spoiler|Fake news|Hater|Troll|Captura de pantalla|Doble check azul|Visto sin responder|Modo avión|Batería baja|Audio de WhatsApp|Grupo de la familia|Sticker de WhatsApp|Gatito triste|Rickroll|Perrito Cheems',
+    n: 'Trending topic|Live|Unboxing|Challenge|Clickbait|Spoiler|Fake news|Hater|Troll|Captura de pantalla|Doble check azul|Visto sin responder|Modo avión|Batería baja|Audio de WhatsApp|Grupo de la familia|Sticker de WhatsApp|Grupo de WhatsApp|Rickroll|Perrito Cheems',
     h: 'Ok boomer|POV|Plot twist|Red flag|Ghosting|FOMO|Cringe|Delulu|Rizz|Aesthetic|Sigma|NPC|Skibidi|Chad|Brainrot|Hilo de Twitter|Copypasta|Algoritmo|Inteligencia artificial|Deepfake',
+  },
+  {
+    id: 'memes', name: 'Memes', icon: '🐸', category: 'cultura-pop',
+    description: 'Memes y escenas que todo el grupo reconoce.',
+    background: 'linear-gradient(135deg, #7b1fa2, #ff4081)',
+    e: 'El novio distraído|Drake sí, Drake no|La mujer gritándole al gato|El perro en llamas: todo bien|El gato confundido en la mesa|El chango mirando de reojo|Se tenía que decir y se dijo|El aire de La Rosa de Guadalupe|Maldita lisiada|Al infinito y más allá (Toy Story)|Hakuna Matata (El Rey León)|Aura +1000',
+    n: 'A trabajar (Mr. Increíble)|Es cine|La caída de Edgar|El niño del Oxxo|¿Qué procede?|Esto es Esparta (300)|Yo soy tu padre (Star Wars)|Hasta la vista, baby (Terminator)|Corre, Forrest, corre|¿Por qué tan serio? (Joker)|El hombre araña señalándose|El cerebro galaxia|Dos botones y sudando|Esperando como esqueleto|Wilson (Náufrago)|Six Seven (6-7)|Los Therians|Las Frutinovelas|Farmear aura',
+    h: 'Mewing|El hombre pensando en el espacio|Soy el capitán ahora|Houston, tenemos un problema|Una oferta que no podrá rechazar (El Padrino)|Soy el rey del mundo (Titanic)|¿Me estás hablando a mí? (Taxi Driver)|Sprunkin|Lachimolala',
   },
   {
     id: 'dichos', name: 'Dichos y refranes', icon: '🗣️', category: 'cultura-pop',
@@ -38,7 +46,7 @@ export default [
     background: 'linear-gradient(135deg, #5d4037, #ffab40)',
     e: 'Más vale tarde que nunca|Al mal tiempo, buena cara|Camarón que se duerme se lo lleva la corriente|Perro que ladra no muerde|Ojos que no ven, corazón que no siente|El que madruga Dios lo ayuda|No hay mal que por bien no venga|De tal palo, tal astilla|En boca cerrada no entran moscas|Más vale pájaro en mano que ciento volando',
     n: 'A caballo regalado no se le ve el colmillo|Dime con quién andas y te diré quién eres|El que es perico donde quiera es verde|Cría cuervos y te sacarán los ojos|Árbol que crece torcido jamás su tronco endereza|Al que no quiere caldo, se le dan dos tazas|Más sabe el diablo por viejo que por diablo|No por mucho madrugar amanece más temprano|Agua que no has de beber, déjala correr|Del plato a la boca se cae la sopa|Hijo de tigre, pintito|Cada loco con su tema',
-    h: 'El que con lobos anda a aullar se enseña|Zapatero a tus zapatos|A palabras necias, oídos sordos|Dios aprieta pero no ahorca|El hábito no hace al monje|Quien siembra vientos recoge tempestades|Genio y figura hasta la sepultura|A falta de pan, tortillas|Candil de la calle, oscuridad de su casa|Barriga llena, corazón contento|Muerto el perro, se acabó la rabia|El que se fue a la villa perdió su silla',
+    h: 'El que con lobos anda a aullar se enseña|Zapatero a tus zapatos|A palabras necias, oídos sordos|Dios aprieta pero no ahorca|El hábito no hace al monje|Quien siembra vientos recoge tempestades|Así soy y no voy a cambiar|A falta de pan, tortillas|A caballo regalado no se le mira el diente|Barriga llena, corazón contento|Muerto el perro, se acabó la rabia|El que se fue, perdió su lugar',
   },
   {
     id: 'dosmil', name: 'Los años 2000', icon: '💿', category: 'cultura-pop',
@@ -46,7 +54,7 @@ export default [
     background: 'linear-gradient(135deg, #ec407a, #26c6da)',
     e: 'Tamagotchi|MSN Messenger|iPod|Nokia|Disco compacto|Blockbuster|MySpace|Rebelde|High School Musical|Hannah Montana|Crocs|Shrek|Game Boy|Bob Esponja|Beyblade|Yu-Gi-Oh!|Harry Potter|Tazos|Walkman|Discman',
     n: 'Hi5|Fotolog|Zumbido de MSN|BlackBerry|PSP|Nintendo DS|Wii|Juegos de Friv|Club Penguin|Habbo|Floricienta|Lizzie McGuire|Los Jonas Brothers|Avril Lavigne|Britney Spears|Gasolina|La Academia|Big Brother|Emo|Reggaetón viejito',
-    h: 'Ares|LimeWire|Ringtone polifónico|Motorola Razr|Pantalla de tubo|Messenger con estado|Grabar CD|Módem de internet|Encarta|Paint|Buscaminas|Pinball de Windows|Winamp|DVD pirata|Ciber café|Tarjeta de memoria|Correo de Hotmail|Pokémon cristal|Tetris de 9999 juegos|Plantas contra zombis',
+    h: 'Ares|LimeWire|Ringtone polifónico|Motorola Razr|Pantalla de tubo|Metroflog|Grabar CD|Módem de internet|Encarta|Paint|Buscaminas|Pinball de Windows|Winamp|DVD pirata|Ciber café|Tarjeta de memoria|Correo de Hotmail|Pokémon cristal|Tetris de 9999 juegos|Plantas contra zombis',
   },
   {
     id: 'mimica', name: 'Mímica', icon: '🎭', category: 'mimica',

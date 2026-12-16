@@ -121,12 +121,6 @@
       ]
     },
     {
-      "text": "Candy Candy",
-      "tags": [
-        "difficulty:0"
-      ]
-    },
-    {
       "text": "Death Note",
       "tags": [
         "difficulty:1"
@@ -193,7 +187,7 @@
       ]
     },
     {
-      "text": "Captain Tsubasa",
+      "text": "Supercampeones",
       "tags": [
         "difficulty:1"
       ]
@@ -244,6 +238,12 @@
       "text": "Beyblade",
       "tags": [
         "difficulty:1"
+      ]
+    },
+    {
+      "text": "Candy Candy",
+      "tags": [
+        "difficulty:2"
       ]
     },
     {

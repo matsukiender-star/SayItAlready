@@ -247,19 +247,25 @@
       ]
     },
     {
+      "text": "Ocarina",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
       "text": "Oboe",
       "tags": [
         "difficulty:2"
       ]
     },
     {
-      "text": "Fagot",
+      "text": "Flauta dulce",
       "tags": [
         "difficulty:2"
       ]
     },
     {
-      "text": "Theremín",
+      "text": "Tornamesa",
       "tags": [
         "difficulty:2"
       ]
@@ -271,13 +277,13 @@
       ]
     },
     {
-      "text": "Didgeridoo",
+      "text": "Cencerro",
       "tags": [
         "difficulty:2"
       ]
     },
     {
-      "text": "Arpa de boca",
+      "text": "Kazoo",
       "tags": [
         "difficulty:2"
       ]
@@ -313,37 +319,31 @@
       ]
     },
     {
-      "text": "Clavecín",
+      "text": "Piano de cola",
       "tags": [
         "difficulty:2"
       ]
     },
     {
-      "text": "Celesta",
+      "text": "Campanas tubulares",
       "tags": [
         "difficulty:2"
       ]
     },
     {
-      "text": "Tabla hindú",
+      "text": "Congas",
       "tags": [
         "difficulty:2"
       ]
     },
     {
-      "text": "Steel drum",
+      "text": "Cajón flamenco",
       "tags": [
         "difficulty:2"
       ]
     },
     {
       "text": "Kalimba",
-      "tags": [
-        "difficulty:2"
-      ]
-    },
-    {
-      "text": "Ocarina",
       "tags": [
         "difficulty:2"
       ]
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "text": "Teponaztli",
+      "text": "Tamboril",
       "tags": [
         "difficulty:2"
       ]
