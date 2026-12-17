@@ -1,0 +1,250 @@
+{
+  "id": "memes",
+  "name": "Memes",
+  "description": "Memes y escenas que todo el grupo reconoce.",
+  "icon": "🐸",
+  "category": "cultura-pop",
+  "background": "linear-gradient(135deg, #7b1fa2, #ff4081)",
+  "words": [
+    {
+      "text": "El novio distraído",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "Drake sí, Drake no",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "La mujer gritándole al gato",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "El perro en llamas: todo bien",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "El gato confundido en la mesa",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "El chango mirando de reojo",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "Se tenía que decir y se dijo",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "El aire de La Rosa de Guadalupe",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "Maldita lisiada",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "Al infinito y más allá (Toy Story)",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "Hakuna Matata (El Rey León)",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "Aura +1000",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
+      "text": "A trabajar (Mr. Increíble)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Es cine",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "La caída de Edgar",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "El niño del Oxxo",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "¿Qué procede?",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Esto es Esparta (300)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Yo soy tu padre (Star Wars)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Hasta la vista, baby (Terminator)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Corre, Forrest, corre",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "¿Por qué tan serio? (Joker)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "El hombre araña señalándose",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "El cerebro galaxia",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Dos botones y sudando",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Esperando como esqueleto",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Wilson (Náufrago)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Six Seven (6-7)",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Los Therians",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Las Frutinovelas",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Farmear aura",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Mewing",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "El hombre pensando en el espacio",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "Soy el capitán ahora",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "Houston, tenemos un problema",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "Una oferta que no podrá rechazar (El Padrino)",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "Soy el rey del mundo (Titanic)",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "¿Me estás hablando a mí? (Taxi Driver)",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "Sprunkin",
+      "tags": [
+        "difficulty:2"
+      ]
+    },
+    {
+      "text": "Lachimolala",
+      "tags": [
+        "difficulty:2"
+      ]
+    }
+  ]
+}

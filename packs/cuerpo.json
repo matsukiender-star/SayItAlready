@@ -247,6 +247,24 @@
       ]
     },
     {
+      "text": "Axila",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Bíceps",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
+      "text": "Glúteo",
+      "tags": [
+        "difficulty:1"
+      ]
+    },
+    {
       "text": "Clavícula",
       "tags": [
         "difficulty:2"
@@ -283,12 +301,6 @@
       ]
     },
     {
-      "text": "Axila",
-      "tags": [
-        "difficulty:2"
-      ]
-    },
-    {
       "text": "Esternón",
       "tags": [
         "difficulty:2"
@@ -319,25 +331,13 @@
       ]
     },
     {
-      "text": "Úvula",
-      "tags": [
-        "difficulty:2"
-      ]
-    },
-    {
-      "text": "Bíceps",
+      "text": "Campanilla",
       "tags": [
         "difficulty:2"
       ]
     },
     {
       "text": "Rótula",
-      "tags": [
-        "difficulty:2"
-      ]
-    },
-    {
-      "text": "Glúteo",
       "tags": [
         "difficulty:2"
       ]

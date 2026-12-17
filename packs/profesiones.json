@@ -151,6 +151,12 @@
       ]
     },
     {
+      "text": "Influencer",
+      "tags": [
+        "difficulty:0"
+      ]
+    },
+    {
       "text": "Arquitecto",
       "tags": [
         "difficulty:1"
@@ -349,13 +355,7 @@
       ]
     },
     {
-      "text": "Influencer",
-      "tags": [
-        "difficulty:2"
-      ]
-    },
-    {
-      "text": "Sommelier",
+      "text": "Barista",
       "tags": [
         "difficulty:2"
       ]
@@ -379,7 +379,7 @@
       ]
     },
     {
-      "text": "Apicultor",
+      "text": "Cuidador de abejas",
       "tags": [
         "difficulty:2"
       ]
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "text": "Taxidermista",
+      "text": "Entrenador de perros",
       "tags": [
         "difficulty:2"
       ]
