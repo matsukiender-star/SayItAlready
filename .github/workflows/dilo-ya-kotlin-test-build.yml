@@ -75,8 +75,9 @@ jobs:
             3. Modo avión desde el primer arranque, todo debe funcionar sin internet.
 
             ### Cómo instalar
-            1. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo en tu celular Android.
-            2. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas» para tu navegador o el administrador de archivos.
-            3. Queda instalada junto a la app actual por el sufijo .debug y no borra tus datos.
+            1. Si tienes una versión de prueba anterior (rc1 o rc2), desinstálala primero: cada una se firmó con otra llave de prueba y Android no deja instalar encima. La app de la 2.0.0 no se toca.
+            2. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo en tu celular Android.
+            3. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas» para tu navegador o el administrador de archivos.
+            4. Queda instalada junto a la app actual por el sufijo .debug y no borra tus datos.
 
             Para revisar la descarga, el archivo .sha256 trae su huella SHA-256. Requiere Android 7.0 o superior.
