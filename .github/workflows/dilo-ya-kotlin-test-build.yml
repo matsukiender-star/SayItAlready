@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - muse/dilo-ya-kotlin-3.0.0
+  # The prerelease is only published when someone runs this by hand.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -40,9 +42,11 @@ jobs:
           path: dist/DiloYa-v3.0.0-rc1.apk
           retention-days: 3
       - name: Publish prerelease
+        if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v3.0.0-rc1
+          target_commitish: ${{ github.sha }}
           name: ¡Dilo Ya! v3.0.0-rc1
           prerelease: true
           make_latest: false
