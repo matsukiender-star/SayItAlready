@@ -35,6 +35,8 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Código QR para compartir mazos (va dentro del APK, sin internet).
+    implementation("com.google.zxing:core:3.5.3")
     testImplementation("junit:junit:4.13.2")
 }
 // org.json solo para pruebas JVM; en Android viene con el sistema.

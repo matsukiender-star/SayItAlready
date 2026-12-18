@@ -39,12 +39,19 @@ jobs:
           python3 -m http.server 8000 -d /tmp/web > /dev/null 2>&1 &
           sleep 2
           mkdir -p shots
-          for h in 915 1800; do
+          shot() { # name width height budget path
             google-chrome --headless=new --no-sandbox --hide-scrollbars \
-              --window-size=412,$h --force-device-scale-factor=2.625 \
-              --virtual-time-budget=6000 \
-              --screenshot="$PWD/shots/web-home-$h.png" http://localhost:8000/index.html
-          done
+              --window-size=$2,$3 --force-device-scale-factor=2.625 \
+              --virtual-time-budget=$4 \
+              --screenshot="$PWD/shots/$1.png" "http://localhost:8000/$5" 2>/dev/null
+          }
+          shot w-home 412 915 6000 'index.html'
+          shot w-sheet 412 915 6000 'index.html?view=deck&deck=peliculas'
+          shot w-settings 412 915 6000 'index.html?view=settings'
+          shot w-help1 412 915 6000 'index.html?view=help'
+          shot w-editor 412 915 6000 'index.html?view=edit'
+          shot w-countdown 915 412 1300 'game.html?deck=anime&difficulty=2'
+          shot w-playing 915 412 7000 'game.html?deck=anime&difficulty=2'
       - name: Collect
         run: |
           mkdir -p shots

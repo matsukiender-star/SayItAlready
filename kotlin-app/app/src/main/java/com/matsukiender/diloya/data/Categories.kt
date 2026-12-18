@@ -1,34 +1,47 @@
 package com.matsukiender.diloya.data
 
+import java.text.Collator
 import java.text.Normalizer
+import java.util.Locale
 
-/** Categoría de la pantalla de inicio, con su nombre bonito y emoji como la 2.0.0. */
+/** Categoría de los filtros del inicio (js/models/categories.js). */
 data class Category(val id: String, val label: String, val icon: String)
 
 object Categories {
     const val ALL = "todos"
     const val FAVORITES = "favoritos"
+    const val MINE = "mios"
 
     val list = listOf(
         Category(ALL, "Todos", "✨"),
-        Category(FAVORITES, "Favoritos", "⭐"),
+        Category(FAVORITES, "Favoritos", "★"),
         Category("clasicos", "Clásicos", "🧩"),
         Category("entretenimiento", "Entretenimiento", "🎬"),
         Category("cultura-pop", "Cultura pop", "🔥"),
         Category("mimica", "Mímica", "🎭"),
+        Category(MINE, "Mis mazos", "🛠️"),
     )
 
-    /** Ids de categoría que puede traer un mazo en su JSON. */
-    val deckCategoryIds = list.map { it.id }.filter { it != ALL && it != FAVORITES }.toSet()
+    fun inCategory(deck: Deck, category: String, favorites: Set<String>): Boolean = when (category) {
+        ALL -> true
+        FAVORITES -> deck.id in favorites
+        MINE -> deck.custom
+        else -> deck.category == category
+    }
 
-    fun label(id: String): String = list.firstOrNull { it.id == id }?.label ?: id
+    /** Solo las categorías con mazos, más «Todos» y la elegida (category-chips.js). */
+    fun visible(decks: List<Deck>, selected: String, favorites: Set<String>): List<Category> =
+        list.filter { c ->
+            c.id == ALL || c.id == selected || decks.any { inCategory(it, c.id, favorites) }
+        }
 
-    /** Minúsculas y sin acentos, para buscar «mimica» y encontrar «Mímica». */
+    /** normalizeText(): minúsculas y sin acentos. */
     fun normalize(text: String): String =
-        Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
+        Normalizer.normalize(text.lowercase(Locale("es")), Normalizer.Form.NFD)
             .replace(Regex("\\p{Mn}+"), "")
             .trim()
 
+    /** deckMatchesQuery(): busca en nombre, descripción y palabras. */
     fun matches(deck: Deck, query: String): Boolean {
         val q = normalize(query)
         if (q.isEmpty()) return true
@@ -36,17 +49,19 @@ object Categories {
         return deck.words.any { normalize(it.text).contains(q) }
     }
 
-    /** Filtra por categoría y búsqueda; favoritos primero y luego por nombre. */
     fun filter(decks: List<Deck>, category: String, query: String, favorites: Set<String>): List<Deck> =
-        decks.filter { deck ->
-            val inCategory = when (category) {
-                ALL -> true
-                FAVORITES -> deck.id in favorites
-                else -> deck.category == category
-            }
-            inCategory && matches(deck, query)
-        }.sortedWith(
-            compareByDescending<Deck> { it.id in favorites }
-                .thenBy { normalize(it.name) }
-        )
+        decks.filter { inCategory(it, category, favorites) && matches(it, query) }
+
+    /** sortDecks(): favoritos primero, luego los jugados hace poco y después por nombre. */
+    fun sort(decks: List<Deck>, favorites: Set<String>, history: Map<String, Long>): List<Deck> {
+        val collator = Collator.getInstance(Locale("es"))
+        return decks.sortedWith { a, b ->
+            val fav = (b.id in favorites).compareTo(a.id in favorites)
+            if (fav != 0) return@sortedWith fav
+            val at = history[a.id] ?: 0L
+            val bt = history[b.id] ?: 0L
+            if (at != bt) return@sortedWith bt.compareTo(at)
+            collator.compare(a.name, b.name)
+        }
+    }
 }

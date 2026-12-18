@@ -8,9 +8,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CategoriesTest {
-    private fun deck(id: String, name: String, category: String, vararg words: String) = Deck(
+    private fun deck(id: String, name: String, category: String, vararg words: String, custom: Boolean = false) = Deck(
         id = id, name = name, description = "", icon = "", category = category,
-        colorA = 0, colorB = 0, words = words.map { Word(it, 1) },
+        colorA = 0, colorB = 0, words = words.map { Word(it, 1) }, custom = custom,
     )
 
     private val decks = listOf(
@@ -20,10 +20,13 @@ class CategoriesTest {
     )
 
     @Test
-    fun everyDeckCategoryHasALabel() {
-        assertEquals(setOf("clasicos", "entretenimiento", "cultura-pop", "mimica"), Categories.deckCategoryIds)
-        assertEquals("Cultura pop", Categories.label("cultura-pop"))
-        assertEquals("Clásicos", Categories.label("clasicos"))
+    fun chipsOnlyShowCategoriesWithDecks() {
+        val ids = Categories.visible(decks, Categories.ALL, emptySet()).map { it.id }
+        assertEquals(listOf("todos", "clasicos", "cultura-pop", "mimica"), ids)
+        val withFav = Categories.visible(decks, Categories.ALL, setOf("anime")).map { it.id }
+        assertTrue("favoritos" in withFav)
+        val mine = Categories.visible(decks + deck("x", "X", "", "a", custom = true), Categories.ALL, emptySet()).map { it.id }
+        assertTrue("mios" in mine)
     }
 
     @Test
@@ -35,12 +38,10 @@ class CategoriesTest {
     }
 
     @Test
-    fun favoritesGoFirstAndFilter() {
-        val all = Categories.filter(decks, Categories.ALL, "", setOf("mimica"))
-        assertEquals("mimica", all.first().id)
+    fun sortPutsFavoritesThenRecentThenName() {
+        val sorted = Categories.sort(decks, setOf("mimica"), mapOf("anime" to 5L))
+        assertEquals(listOf("mimica", "anime", "animales"), sorted.map { it.id })
         val onlyFavs = Categories.filter(decks, Categories.FAVORITES, "", setOf("anime"))
         assertEquals(listOf("anime"), onlyFavs.map { it.id })
-        val pop = Categories.filter(decks, "cultura-pop", "", emptySet())
-        assertTrue(pop.all { it.category == "cultura-pop" })
     }
 }

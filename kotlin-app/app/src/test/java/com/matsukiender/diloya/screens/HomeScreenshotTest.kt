@@ -1,9 +1,22 @@
 package com.matsukiender.diloya.screens
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.matsukiender.diloya.audio.Feedback
+import com.matsukiender.diloya.data.ControlMode
 import com.matsukiender.diloya.data.DeckParser
-import com.matsukiender.diloya.ui.AuroraBackground
+import com.matsukiender.diloya.data.Store
+import com.matsukiender.diloya.game.Answer
+import com.matsukiender.diloya.game.PlayedWord
 import com.matsukiender.diloya.ui.DiloTheme
+import com.matsukiender.diloya.ui.LocalMotion
+import com.matsukiender.diloya.ui.LocalSafeArea
+import com.matsukiender.diloya.ui.MeshBackground
+import com.matsukiender.diloya.ui.SafeArea
+import com.matsukiender.diloya.ui.game.GameScreen
+import com.matsukiender.diloya.ui.game.SummaryScreen
 import com.matsukiender.diloya.ui.home.HomeScreen
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -13,31 +26,78 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Captura el inicio como se ve en un celular de 412 x 915 dp para
- * compararlo con la 2.0.0. Los efectos animados van apagados para que
- * la captura sea estable; el blur del fondo sí va prendido.
+ * Capturas de cada pantalla al tamaño de un celular (412 x 915 dp) para
+ * compararlas con la 2.0.0. Las animaciones van apagadas, así cada captura
+ * muestra el estado final, igual que la web cuando ya terminó de animar.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w412dp-h915dp-xxhdpi")
 class HomeScreenshotTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+
+    @Composable
+    private fun Frame(animated: Boolean = true, content: @Composable () -> Unit) {
+        CompositionLocalProvider(LocalMotion provides false, LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp)) {
+            DiloTheme { MeshBackground(animated) { content() } }
+        }
+    }
+
+    private fun home(name: String, preview: String? = null) {
+        val decks = DeckParser.loadAll(app)
+        val store = Store(app)
+        val feedback = Feedback(app) { store.settings }
+        captureRoboImage("build/screens/$name.png") {
+            Frame { HomeScreen(decks, store, feedback, { _, _ -> }, preview) }
+        }
+    }
+
+    @Test fun home() = home("k-home")
+    @Test fun sheet() = home("k-sheet", "sheet:peliculas")
+    @Test fun settings() = home("k-settings", "settings")
+    @Test fun help1() = home("k-help1", "help:0")
+    @Test fun help2() = home("k-help2", "help:1")
+    @Test fun help3() = home("k-help3", "help:2")
+    @Test fun editor() = home("k-editor", "editor")
+
     @Test
-    fun home() {
-        val decks = DeckParser.loadAll(RuntimeEnvironment.getApplication())
-        captureRoboImage("build/screens/kotlin-home.png") {
-            DiloTheme {
-                AuroraBackground(animated = false, blurred = true) {
-                    HomeScreen(
-                        decks = decks,
-                        favorites = emptySet(),
-                        effectsOn = false,
-                        entered = decks.map { it.id }.toMutableSet(),
-                        onToggleFavorite = {},
-                        onEffectsChange = {},
-                        onPlay = { _, _ -> },
-                    )
+    fun summary() {
+        val decks = DeckParser.loadAll(app)
+        val store = Store(app)
+        val deck = decks.first { it.id == "anime" }
+        val results = deck.words.take(9).mapIndexed { i, w ->
+            PlayedWord(w.text, w.difficulty, if (i % 3 == 2) Answer.SKIPPED else Answer.CORRECT)
+        }
+        captureRoboImage("build/screens/k-summary.png") {
+            Frame { SummaryScreen(deck, results, Feedback(app) { store.settings }, {}, {}) }
+        }
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w915dp-h412dp-land-xxhdpi")
+class GameScreenshotTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+
+    private fun game(name: String, preview: String, mode: ControlMode = ControlMode.GYRO) {
+        val decks = DeckParser.loadAll(app)
+        val store = Store(app)
+        val deck = decks.first { it.id == "anime" }
+        captureRoboImage("build/screens/$name.png") {
+            CompositionLocalProvider(LocalMotion provides false) {
+                DiloTheme {
+                    MeshBackground(false) {
+                        GameScreen(deck, 2, mode, store.settings, Feedback(app) { store.settings }, {}, {}, preview)
+                    }
                 }
             }
         }
     }
+
+    @Test fun countdown() = game("k-countdown", "countdown")
+    @Test fun playing() = game("k-playing", "playing")
+    @Test fun buttons() = game("k-buttons", "playing", ControlMode.TOUCH)
+    @Test fun paused() = game("k-paused", "paused")
+    @Test fun timesUp() = game("k-timesup", "timesup")
 }

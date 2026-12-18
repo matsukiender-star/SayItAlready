@@ -1,63 +1,73 @@
 package com.matsukiender.diloya.game
 
-import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.data.Word
 import kotlin.random.Random
 
-enum class Phase { HOME, COUNTDOWN, PLAYING, SUMMARY }
-enum class Answer { CORRECT, PASS }
+enum class Answer { CORRECT, SKIPPED }
 
-data class PlayedWord(val word: Word, val answer: Answer)
+/** Una palabra jugada: { word, difficulty, result } de la 2.0.0. */
+data class PlayedWord(val word: String, val difficulty: Int, val answer: Answer)
 
-/** Cola con dificultad adaptativa: pasar baja el reto, dos aciertos seguidos lo suben. */
-class WordQueue(deck: Deck, startDifficulty: Int, random: Random = Random.Default) {
-    private val pools: Map<Int, MutableList<Word>> = deck.words
-        .groupBy { it.difficulty }
-        .mapValues { it.value.shuffled(random).toMutableList() }
-    var difficulty: Int = startDifficulty.coerceIn(0, 2)
-        private set
-    private var streak = 0
+/**
+ * js/models/word-queue.js: palabras de la ronda hasta la dificultad elegida
+ * (0 fácil, 1 normal, 2 difícil), revueltas y con ajuste adaptativo:
+ * si se pasó la última, la siguiente intenta ser más fácil; si se
+ * acertaron las dos últimas, la siguiente intenta ser más difícil.
+ */
+class WordQueue(words: List<Word>, private val maxDifficulty: Int, random: Random = Random.Default, shuffle: Boolean = true) {
+    private val words: MutableList<Word> = words.filter { it.difficulty <= maxDifficulty }
+        .let { if (shuffle) it.shuffled(random) else it }.toMutableList()
+    private var index = 0
+    private val played = mutableListOf<PlayedWord>()
 
-    fun next(): Word? {
-        for (d in listOf(difficulty, difficulty - 1, difficulty + 1, 0, 1, 2)) {
-            val pool = pools[d] ?: continue
-            if (pool.isNotEmpty()) return pool.removeAt(pool.lastIndex)
-        }
-        return null
+    val done: Boolean get() = index >= words.size
+    val current: String? get() = if (done) null else words[index].text
+    val results: List<PlayedWord> get() = played.toList()
+    val correctCount: Int get() = played.count { it.answer == Answer.CORRECT }
+
+    fun answer(result: Answer) {
+        if (done) return
+        val w = words[index]
+        played += PlayedWord(w.text, w.difficulty, result)
+        advance()
     }
 
-    fun onAnswer(answer: Answer) {
-        when (answer) {
-            Answer.PASS -> { streak = 0; difficulty = (difficulty - 1).coerceAtLeast(0) }
-            Answer.CORRECT -> {
-                streak++
-                if (streak >= 2) { difficulty = (difficulty + 1).coerceAtMost(2); streak = 0 }
+    /** Cierra la ronda: la palabra en pantalla cuenta como pasada. */
+    fun finish() { if (!done) answer(Answer.SKIPPED) }
+
+    private fun preferredDirection(): Int {
+        val last = played.lastOrNull()
+        val prev = played.getOrNull(played.size - 2)
+        if (last?.answer == Answer.SKIPPED) return -1
+        if (last?.answer == Answer.CORRECT && prev?.answer == Answer.CORRECT) return 1
+        return 0
+    }
+
+    private fun advance() {
+        val dir = preferredDirection()
+        val next = index + 1
+        if (dir != 0 && next < words.size) {
+            val cur = words[index].difficulty
+            val target = (cur + dir).coerceIn(0, maxDifficulty)
+            var found = -1
+            for (i in next until words.size) if (words[i].difficulty == target) { found = i; break }
+            if (found > next) {
+                val tmp = words[next]; words[next] = words[found]; words[found] = tmp
             }
         }
+        index = next
     }
 }
 
-class Round(deck: Deck, startDifficulty: Int, val durationSeconds: Int = 60) {
-    private val queue = WordQueue(deck, startDifficulty)
-    var current: Word? = queue.next()
-        private set
-    val played = mutableListOf<PlayedWord>()
-    val score: Int get() = played.count { it.answer == Answer.CORRECT }
-    var finished = current == null
-        private set
-    var endedByWords = finished
-        private set
-
-    fun answer(answer: Answer) {
-        if (finished) return
-        val word = current ?: return
-        played += PlayedWord(word, answer)
-        queue.onAnswer(answer)
-        current = queue.next()
-        if (current == null) { finished = true; endedByWords = true }
-    }
-
-    fun timeUp() {
-        if (!finished) { finished = true; endedByWords = false }
+/** js/models/verdict.js: mensaje del resumen según la puntuación. */
+fun verdict(correct: Int, total: Int): Pair<String, String> {
+    if (correct == 0) return "😅" to "¡Calentando motores!"
+    val ratio = if (total > 0) correct.toFloat() / total else 0f
+    return when {
+        correct >= 15 || (correct >= 10 && ratio >= 0.8f) -> "🏆" to "¡Eres una leyenda!"
+        correct >= 10 -> "🔥" to "¡Estás que ardes!"
+        correct >= 6 -> "🎉" to "¡Muy bien jugado!"
+        correct >= 3 -> "👏" to "¡Nada mal!"
+        else -> "💪" to "¡La próxima es la buena!"
     }
 }

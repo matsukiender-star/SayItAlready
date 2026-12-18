@@ -2,7 +2,8 @@ package com.matsukiender.diloya
 
 import com.matsukiender.diloya.data.DeckParser
 import com.matsukiender.diloya.game.Answer
-import com.matsukiender.diloya.game.Round
+import com.matsukiender.diloya.game.WordQueue
+import com.matsukiender.diloya.data.Word
 import com.matsukiender.diloya.sensor.TiltAction
 import com.matsukiender.diloya.sensor.TiltDetector
 import org.json.JSONArray
@@ -67,14 +68,19 @@ class DeckTest {
     }
 
     @Test
-    fun roundEndsByWords() {
+    fun queueUsesMaxDifficultyAndAdapts() {
         val dir = packsDir()
         val deck = DeckParser.parse(File(dir, "animales.json").readText())
-        val round = Round(deck, 1, durationSeconds = 60)
+        val easy = WordQueue(deck.words, 0)
         var guard = 0
-        while (!round.finished && guard++ < 500) round.answer(Answer.CORRECT)
-        assertTrue(round.finished)
-        assertTrue(round.endedByWords)
-        assertEquals(round.played.size, round.score)
+        while (!easy.done && guard++ < 500) easy.answer(Answer.CORRECT)
+        assertTrue(easy.results.all { it.difficulty == 0 })
+        assertEquals(deck.words.count { it.difficulty == 0 }, easy.correctCount)
+
+        // Tras pasar una palabra, la siguiente intenta ser más fácil.
+        val words = listOf(Word("a", 1), Word("b", 2), Word("c", 0))
+        val q = WordQueue(words, 2, shuffle = false)
+        q.answer(Answer.SKIPPED)
+        assertEquals("c", q.current)
     }
 }

@@ -13,64 +13,79 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.matsukiender.diloya.audio.Feedback
+import com.matsukiender.diloya.data.ControlMode
 import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.data.DeckParser
-import com.matsukiender.diloya.data.Prefs
-import com.matsukiender.diloya.feedback.Feedback
-import com.matsukiender.diloya.game.Phase
-import com.matsukiender.diloya.game.Round
-import com.matsukiender.diloya.ui.AuroraBackground
-import com.matsukiender.diloya.ui.CountdownScreen
+import com.matsukiender.diloya.data.Store
+import com.matsukiender.diloya.game.PlayedWord
 import com.matsukiender.diloya.ui.DiloTheme
-import com.matsukiender.diloya.ui.GameScreen
-import com.matsukiender.diloya.ui.SummaryScreen
+import com.matsukiender.diloya.ui.LocalMotion
+import com.matsukiender.diloya.ui.LocalSafeArea
+import com.matsukiender.diloya.ui.MeshBackground
+import com.matsukiender.diloya.ui.SafeArea
 import com.matsukiender.diloya.ui.animationsDisabled
+import com.matsukiender.diloya.ui.game.GameScreen
+import com.matsukiender.diloya.ui.game.SummaryScreen
 import com.matsukiender.diloya.ui.home.HomeScreen
+import com.matsukiender.diloya.ui.home.tiltAvailable
+
+/** Las «páginas» de la 2.0.0: index.html y game.html (partida y resumen). */
+private sealed interface Screen {
+    data object Home : Screen
+    data class Game(val deck: Deck, val difficulty: Int, val mode: ControlMode, val round: Int) : Screen
+    data class Summary(val deck: Deck, val difficulty: Int, val mode: ControlMode, val results: List<PlayedWord>) : Screen
+}
 
 class MainActivity : ComponentActivity() {
+    private val insets = mutableStateOf(WindowInsetsCompat.CONSUMED)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val decks = DeckParser.loadAll(this)
-        val feedback = Feedback(this)
-        val prefs = Prefs(this)
+        val store = Store(this)
+        val feedback = Feedback(this) { store.settings }
+        // env(safe-area-inset-*): se leen de la ventana directamente.
+        ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, w ->
+            insets.value = w
+            ViewCompat.onApplyWindowInsets(v, w)
+        }
         setContent {
-            DiloTheme { DiloYaApp(decks, feedback, prefs) }
+            val density = LocalDensity.current
+            val bars = insets.value.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val safe = with(density) { SafeArea(bars.top.toDp(), bars.bottom.toDp(), bars.left.toDp(), bars.right.toDp()) }
+            CompositionLocalProvider(LocalSafeArea provides safe, LocalMotion provides !animationsDisabled()) {
+                DiloTheme { DiloYaApp(decks, store, feedback) }
+            }
         }
     }
 }
 
 @Composable
-private fun DiloYaApp(decks: List<Deck>, feedback: Feedback, prefs: Prefs) {
-    var phase by remember { mutableStateOf(Phase.HOME) }
-    var deck by remember { mutableStateOf<Deck?>(null) }
-    var difficulty by remember { mutableStateOf(1) }
-    var round by remember { mutableStateOf<Round?>(null) }
-    var effectsOn by remember { mutableStateOf(prefs.effectsOn) }
-    var favorites by remember { mutableStateOf(prefs.favorites) }
-    val entered = remember { mutableSetOf<String>() }
-    val noAnimations = animationsDisabled()
-    val effects = effectsOn && !noAnimations
-    val inGame = phase == Phase.COUNTDOWN || phase == Phase.PLAYING
+private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback) {
+    var screen by remember { mutableStateOf<Screen>(Screen.Home) }
+    val inGame = screen is Screen.Game
+    val context = LocalContext.current
 
-    // Horizontal, pantalla encendida y sin barras solo en cuenta y partida.
-    val activity = LocalContext.current as? Activity
+    // Partida: horizontal, pantalla encendida y sin barras (lockLandscape, keepAwake, setImmersive).
+    val activity = context as? Activity
     DisposableEffect(inGame) {
         val window = activity?.window
-        activity?.requestedOrientation = if (inGame) {
-            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        } else {
-            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-        }
+        activity?.requestedOrientation =
+            if (inGame) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         if (window != null) {
             val bars = WindowCompat.getInsetsController(window, window.decorView)
             if (inGame) {
@@ -85,48 +100,36 @@ private fun DiloYaApp(decks: List<Deck>, feedback: Feedback, prefs: Prefs) {
         onDispose { }
     }
 
-    // Un solo fondo para toda la app: nunca se queda un cuadro vacío entre pantallas.
-    AuroraBackground(
-        animated = effects && (phase == Phase.HOME || phase == Phase.SUMMARY),
-        blurred = effects && !inGame,
-    ) {
+    // Un solo fondo para toda la app: entre pantallas nunca queda un cuadro vacío.
+    MeshBackground(animated = screen !is Screen.Game) {
         AnimatedContent(
-            targetState = phase,
-            transitionSpec = {
-                val ms = if (effects) 280 else 0
-                fadeIn(tween(ms)) togetherWith fadeOut(tween(ms))
-            },
+            targetState = screen,
+            transitionSpec = { fadeIn(tween(250)) togetherWith fadeOut(tween(250)) },
+            contentKey = { s -> if (s is Screen.Game) "game-${s.round}" else s::class.simpleName },
             label = "pantallas",
         ) { current ->
             when (current) {
-                Phase.HOME -> HomeScreen(
-                    decks = decks,
-                    favorites = favorites,
-                    effectsOn = effects,
-                    entered = entered,
-                    onToggleFavorite = { id -> prefs.toggleFavorite(id); favorites = prefs.favorites },
-                    onEffectsChange = { on -> prefs.setEffects(on); effectsOn = on },
-                ) { chosen, diff ->
-                    deck = chosen
-                    difficulty = diff
-                    phase = Phase.COUNTDOWN
-                }
-                Phase.COUNTDOWN -> deck?.let {
-                    CountdownScreen(it, effects) { phase = Phase.PLAYING }
-                }
-                Phase.PLAYING -> deck?.let {
-                    GameScreen(it, difficulty, effects, feedback) { finished ->
-                        round = finished
-                        phase = Phase.SUMMARY
-                    }
-                }
-                Phase.SUMMARY -> {
-                    val currentDeck = deck
-                    val currentRound = round
-                    if (currentDeck != null && currentRound != null) {
-                        SummaryScreen(currentDeck, currentRound, effects) { phase = Phase.HOME }
-                    }
-                }
+                Screen.Home -> HomeScreen(decks, store, feedback, onPlay = { deck, difficulty ->
+                    var mode = store.settings.controlMode
+                    if (mode == ControlMode.GYRO && !tiltAvailable(context)) mode = ControlMode.TOUCH // sin sensor → botones
+                    screen = Screen.Game(deck, difficulty, mode, 0)
+                })
+                is Screen.Game -> GameScreen(
+                    deck = current.deck,
+                    difficulty = current.difficulty,
+                    controlMode = current.mode,
+                    settings = store.settings,
+                    feedback = feedback,
+                    onRoundEnd = { results -> screen = Screen.Summary(current.deck, current.difficulty, current.mode, results) },
+                    onHome = { screen = Screen.Home },
+                )
+                is Screen.Summary -> SummaryScreen(
+                    deck = current.deck,
+                    results = current.results,
+                    feedback = feedback,
+                    onReplay = { screen = Screen.Game(current.deck, current.difficulty, current.mode, System.identityHashCode(current) + 1) },
+                    onHome = { screen = Screen.Home },
+                )
             }
         }
     }
