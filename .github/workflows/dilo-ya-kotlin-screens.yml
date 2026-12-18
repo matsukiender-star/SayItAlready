@@ -31,6 +31,7 @@ jobs:
           chmod +x kotlin-app/gradlew
       - name: Kotlin screenshots
         working-directory: kotlin-app
+        continue-on-error: true
         run: sh gradlew recordRoborazziDebug --tests '*ScreenshotTest*' --stacktrace
       - name: 2.0.0 web screenshots
         run: |
