@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.0.0-rc2
+  VERSION: 3.0.0-rc3
 
 jobs:
   build:
@@ -60,14 +60,14 @@ jobs:
           body: |
             ## ¡Dilo Ya! v${{ env.VERSION }} (versión de prueba en Kotlin)
 
-            Segunda versión de prueba de la reescritura en Kotlin. Regresa la estética de la 2.0.0 a la pantalla de inicio, sin el lag del WebView. Todavía no es la 3.0.0 final.
+            Tercera versión de prueba de la reescritura en Kotlin. Ahora todas las pantallas se ven como en la 2.0.0, sin el lag del WebView. Todavía no es la 3.0.0 final.
 
-            ### Qué hay de nuevo desde la rc1
-            - Inicio como en la 2.0.0: logo, título con degradado, ¡Sorpréndeme!, búsqueda por mazo o palabra y categorías con emoji.
-            - Tarjetas de mazo con brillo, estrella de favoritos y entrada animada.
-            - Fondo animado con desenfoque real en Android 12 o superior. En Android 7 a 11 se ve el mismo fondo con degradados suaves.
-            - Cambios de pantalla con desvanecido sobre un solo fondo, sin destellos.
-            - Ajustes con interruptor de efectos visuales y pantalla de ayuda.
+            ### Qué hay de nuevo desde la rc2
+            - Inicio, hoja del mazo, Ajustes, Cómo jugar y el editor de mazos (Editor, JSON y código QR) iguales a la 2.0.0.
+            - Ajustes completos: giroscopio, deslizar o botones, sensibilidad, duración de la ronda, sonido, vibración y modo depuración.
+            - Cuenta 3-2-1 con aro, partida con marcador, barra de tiempo, palabra en tarjeta de cristal, destellos, pausa y «¡Tiempo!».
+            - Resumen con anillo de aciertos, estadísticas, palabras de la ronda y confeti.
+            - Sonidos de la 2.0.0, generados en el teléfono.
 
             ### Qué probar
             1. Que no haya destellos al entrar y salir de una partida.

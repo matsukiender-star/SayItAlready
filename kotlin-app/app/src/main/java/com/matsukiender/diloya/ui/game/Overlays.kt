@@ -52,6 +52,7 @@ import com.matsukiender.diloya.ui.pressScale
 import com.matsukiender.diloya.ui.textShadow
 import kotlin.math.min
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 
 /**
  * <game-countdown>: «¡Ponte el teléfono en la frente!», aro que se expande,
@@ -216,8 +217,21 @@ fun TapZones(onSkip: () -> Unit, onCorrect: () -> Unit) {
 
 @Composable
 private fun TapZone(label: String, modifier: Modifier, bottom: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val skip = label.startsWith("⏭")
     Box(
-        modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
+        modifier.fillMaxSize()
+            .then(
+                // :active — degradado ámbar (pasar) o verde (acierto) desde el borde
+                if (pressed) Modifier.background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        if (skip) listOf(DiloColors.Skip.copy(alpha = 0.35f), Color.Transparent)
+                        else listOf(Color.Transparent, DiloColors.Success.copy(alpha = 0.35f)),
+                    ),
+                ) else Modifier,
+            )
+            .clickable(source, null, onClick = onClick)
             .padding(bottom = 18.dp + bottom),
         contentAlignment = Alignment.BottomCenter,
     ) {
