@@ -25,7 +25,7 @@ class TiltDetector(
     var center: Double = 90.0
         private set
     private var armed = true
-    private var lastActionMs = Long.MIN_VALUE
+    private var lastActionMs: Long? = null
 
     fun calibrate(angleDegrees: Double) {
         center = angleDegrees.coerceIn(CENTER_MIN, CENTER_MAX)
@@ -44,7 +44,8 @@ class TiltDetector(
             armed = true
             return null
         }
-        if (!armed || nowMs - lastActionMs < cooldownMs) return null
+        val last = lastActionMs
+        if (!armed || (last != null && nowMs - last < cooldownMs)) return null
         return when {
             delta <= -thresholdDegrees -> fire(TiltAction.CORRECT, nowMs)
             delta >= thresholdDegrees -> fire(TiltAction.PASS, nowMs)
