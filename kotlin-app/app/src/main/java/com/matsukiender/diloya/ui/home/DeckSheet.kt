@@ -238,13 +238,7 @@ private fun StartButton(launch: Float, launching: Boolean, onClick: () -> Unit) 
     val pulse = if (LocalMotion.current) rememberInfiniteTransition(label = "pulse").animateFloat(
         0f, 1f, infiniteRepeatable(tween(1100, easing = Motion.CssEaseInOut), RepeatMode.Reverse), label = "p",
     ).value else 0f
-    // 0 10 30 -8 brand1 .6  ↔  0 14 44 -6 brand2 .85
-    val color = androidx.compose.ui.graphics.lerp(
-        DiloColors.Brand1.copy(alpha = 0.6f), DiloColors.Brand2.copy(alpha = 0.85f), pulse,
-    )
-    val y = 10f + 4f * pulse
-    val blur = 30f + 14f * pulse
-    val spread = -8f + 2f * pulse
+    // pulse-glow: 0 10 30 -8 brand1 .6  ↔  0 14 44 -6 brand2 .85 (se mezclan las dos sombras)
     Box(
         Modifier.fillMaxWidth()
             .graphicsLayer {
@@ -255,7 +249,8 @@ private fun StartButton(launch: Float, launching: Boolean, onClick: () -> Unit) 
                 }
                 scaleX = s; scaleY = s
             }
-            .boxShadow(color, y.dp, blur.dp, spread.dp, 999.dp),
+            .boxShadow(DiloColors.Brand1.copy(alpha = 0.6f * (1f - pulse)), 10.dp, 30.dp, (-8).dp, 999.dp)
+            .boxShadow(DiloColors.Brand2.copy(alpha = 0.85f * pulse), 14.dp, 44.dp, (-6).dp, 999.dp),
     ) {
         DiloButton(
             "¡Jugar!", xl = true, glowAlpha = 0f,

@@ -206,7 +206,7 @@ fun FlashLayer(correct: Int, skip: Int, modifier: Modifier = Modifier) {
     }
 }
 
-private val FlashEasing = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0f, 0.6f, 1f)
+private val FlashEasing = com.matsukiender.diloya.ui.CssCubic(0.3f, 0f, 0.6f, 1f)
 
 @Composable
 private fun Flash(trigger: Int, text: String, inner: Color, outer: Color) {

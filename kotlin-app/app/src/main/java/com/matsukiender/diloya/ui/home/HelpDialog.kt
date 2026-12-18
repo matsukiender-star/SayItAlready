@@ -115,7 +115,7 @@ private val pages = listOf(
 /** <kbd>: tecla con fondo claro. */
 private fun kbdContent(keys: List<String>): Map<String, InlineTextContent> = keys.associate { key ->
     "kbd:$key" to InlineTextContent(
-        Placeholder((key.length * 0.6f + 0.9f).em, 1.5.em, PlaceholderVerticalAlign.TextCenter),
+        Placeholder((key.length * 0.5f + 0.9f).em, 1.45.em, PlaceholderVerticalAlign.TextCenter),
     ) {
         Box(
             Modifier.clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.12f)).padding(horizontal = 6.dp, vertical = 1.dp),

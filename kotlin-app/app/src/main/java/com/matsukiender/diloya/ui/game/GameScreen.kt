@@ -151,7 +151,7 @@ fun GameScreen(
 
     // ---- Reloj (requestAnimationFrame) ----
     LaunchedEffect(state, paused) {
-        if (state != GameState.PLAYING || paused) return@LaunchedEffect
+        if (state != GameState.PLAYING || paused || preview != null) return@LaunchedEffect
         val startRemaining = remaining
         val start = withFrameMillis { it }
         while (true) {

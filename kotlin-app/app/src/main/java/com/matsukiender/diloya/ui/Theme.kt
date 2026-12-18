@@ -1,6 +1,6 @@
 package com.matsukiender.diloya.ui
 
-import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Easing
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -51,15 +51,40 @@ object DiloShapes {
     val RadiusLg = 28.dp
 }
 
+/**
+ * cubic-bezier() de CSS. Resuelve la curva por bisección, así acepta
+ * valores fuera de 0..1 (la curva con rebote) sin fallar cerca del final.
+ */
+class CssCubic(private val x1: Float, private val y1: Float, private val x2: Float, private val y2: Float) : Easing {
+    private fun bez(t: Float, a: Float, b: Float): Float {
+        val u = 1f - t
+        return 3f * u * u * t * a + 3f * u * t * t * b + t * t * t
+    }
+
+    override fun transform(fraction: Float): Float {
+        if (fraction <= 0f) return 0f
+        if (fraction >= 1f) return 1f
+        var lo = 0f
+        var hi = 1f
+        var t = fraction
+        repeat(24) {
+            val x = bez(t, x1, x2)
+            if (x < fraction) lo = t else hi = t
+            t = (lo + hi) / 2f
+        }
+        return bez(t, y1, y2)
+    }
+}
+
 /** Curvas y tiempos de movimiento de la 2.0.0. */
 object Motion {
-    val EaseOut = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
-    val EaseSpring = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f)
-    val EaseInOut = CubicBezierEasing(0.65f, 0f, 0.35f, 1f)
+    val EaseOut: Easing = CssCubic(0.22f, 1f, 0.36f, 1f)
+    val EaseSpring: Easing = CssCubic(0.34f, 1.56f, 0.64f, 1f)
+    val EaseInOut: Easing = CssCubic(0.65f, 0f, 0.35f, 1f)
     /** «ease» de CSS. */
-    val Ease = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
+    val Ease: Easing = CssCubic(0.25f, 0.1f, 0.25f, 1f)
     /** «ease-in-out» de CSS. */
-    val CssEaseInOut = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
+    val CssEaseInOut: Easing = CssCubic(0.42f, 0f, 0.58f, 1f)
     const val FAST = 160
     const val DUR = 280
     const val SLOW = 520

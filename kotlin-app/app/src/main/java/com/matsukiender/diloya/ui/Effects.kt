@@ -21,6 +21,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
@@ -57,23 +63,61 @@ val LocalMotion = compositionLocalOf { true }
 
 // ---- Sombras como box-shadow de CSS ----
 
-private fun erfc(x: Float): Float {
-    // Aproximación de Abramowitz y Stegun, error < 1.5e-7.
-    val z = abs(x)
-    val t = 1f / (1f + 0.5f * z)
-    val r = t * exp(
-        -z * z - 1.26551223f + t * (1.00002368f + t * (0.37409196f + t * (0.09678418f +
-            t * (-0.18628806f + t * (0.27886807f + t * (-1.13520398f + t * (1.48851587f +
-                t * (-0.82215223f + t * 0.17087277f)))))))),
-    )
-    return if (x >= 0f) r else 2f - r
+/**
+ * Sombras ya desenfocadas, guardadas por tamaño. Se dibujan una vez en un
+ * mapa de bits de solo opacidad, a menor resolución (la sombra es borrosa,
+ * no se nota), con el desenfoque gaussiano de Android. Después pintarlas
+ * es copiar una imagen: no cuesta nada aunque haya muchas tarjetas.
+ */
+private object ShadowCache {
+    private class Key(val w: Int, val h: Int, val r: Int, val spread: Int, val sigma: Int) {
+        override fun equals(other: Any?) = other is Key && other.w == w && other.h == h && other.r == r &&
+            other.spread == spread && other.sigma == sigma
+        override fun hashCode() = (((w * 31 + h) * 31 + r) * 31 + spread) * 31 + sigma
+    }
+
+    class Entry(val image: androidx.compose.ui.graphics.ImageBitmap, val pad: Float, val scale: Float)
+
+    private val map = object : LinkedHashMap<Key, Entry>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, Entry>?) = size > 48
+    }
+
+    @Synchronized
+    fun get(w: Float, h: Float, radius: Float, spread: Float, sigma: Float): Entry? {
+        val key = Key(w.toInt(), h.toInt(), radius.toInt(), spread.toInt(), sigma.toInt())
+        map[key]?.let { return it }
+        val scale = when {
+            sigma > 24f -> 0.25f
+            sigma > 8f -> 0.5f
+            else -> 1f
+        }
+        val pad = 3f * sigma + abs(spread) + 2f
+        val bw = ((w + 2 * pad) * scale).toInt().coerceAtLeast(1)
+        val bh = ((h + 2 * pad) * scale).toInt().coerceAtLeast(1)
+        if (bw > 2048 || bh > 2048) return null
+        val bmp = android.graphics.Bitmap.createBitmap(bw, bh, android.graphics.Bitmap.Config.ALPHA_8)
+        val canvas = android.graphics.Canvas(bmp)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.BLACK
+            // BlurMaskFilter: sigma = radio * 0.57735 + 0.5
+            val blurR = ((sigma * scale - 0.5f) / 0.57735f).coerceAtLeast(0.5f)
+            maskFilter = android.graphics.BlurMaskFilter(blurR, android.graphics.BlurMaskFilter.Blur.NORMAL)
+        }
+        val left = (pad - spread) * scale
+        val top = (pad - spread) * scale
+        val rr = ((radius + spread).coerceAtLeast(0f)) * scale
+        canvas.drawRoundRect(
+            left, top, left + (w + 2 * spread) * scale, top + (h + 2 * spread) * scale, rr, rr, paint,
+        )
+        val entry = Entry(bmp.asImageBitmap(), pad, scale)
+        map[key] = entry
+        return entry
+    }
 }
 
 /**
- * Dibuja una sombra como `box-shadow: 0 <y> <blur> <spread> <color>` con capas
- * de rectángulos redondeados: el mismo difuminado gaussiano, sin RenderEffect
- * y en cualquier versión de Android. Como en CSS, no se pinta debajo del
- * elemento (importa en tarjetas translúcidas).
+ * Dibuja una sombra como `box-shadow: 0 <y> <blur> <spread> <color>`.
+ * Como en CSS, no se pinta debajo del elemento (importa en tarjetas translúcidas).
  */
 fun DrawScope.drawBoxShadow(
     color: Color,
@@ -84,32 +128,25 @@ fun DrawScope.drawBoxShadow(
     size: Size = this.size,
     origin: Offset = Offset.Zero,
 ) {
-    if (color.alpha <= 0f) return
+    if (color.alpha <= 0f || size.width <= 0f || size.height <= 0f) return
     val sigma = (blur / 2f).coerceAtLeast(0.5f)
-    val steps = 12
-    val reach = 2.4f * sigma
+    val r = radius.coerceAtMost(minOf(size.width, size.height) / 2f)
+    val entry = ShadowCache.get(size.width, size.height, r, spread, sigma) ?: return
     val inner = Path().apply {
-        addRoundRect(RoundRect(origin.x, origin.y, origin.x + size.width, origin.y + size.height, CornerRadius(radius)))
+        addRoundRect(RoundRect(origin.x, origin.y, origin.x + size.width, origin.y + size.height, CornerRadius(r)))
     }
     clipPath(inner, ClipOp.Difference) {
-        var covered = 0f
-        for (i in 0 until steps) {
-            // De afuera hacia adentro.
-            val e = reach - (2f * reach) * (i + 0.5f) / steps
-            val next = reach - (2f * reach) * (i + 1f) / steps
-            val target = color.alpha * 0.5f * erfc(next / (sigma * sqrt(2f)))
-            val a = if (covered >= 1f) 0f else ((target - covered) / (1f - covered)).coerceIn(0f, 1f)
-            covered = target
-            if (a <= 0f) continue
-            val grow = spread + e
-            val left = origin.x - grow
-            val top = origin.y - grow + offsetY
-            val w = size.width + grow * 2f
-            val h = size.height + grow * 2f
-            if (w <= 0f || h <= 0f) continue
-            val r = (radius + grow).coerceAtLeast(0f)
-            drawRoundRect(color.copy(alpha = a), Offset(left, top), Size(w, h), CornerRadius(r))
-        }
+        val img = entry.image
+        drawImage(
+            img,
+            srcOffset = IntOffset.Zero,
+            srcSize = IntSize(img.width, img.height),
+            dstOffset = IntOffset((origin.x - entry.pad).roundToInt(), (origin.y - entry.pad + offsetY).roundToInt()),
+            dstSize = IntSize((img.width / entry.scale).roundToInt(), (img.height / entry.scale).roundToInt()),
+            alpha = color.alpha,
+            colorFilter = ColorFilter.tint(color.copy(alpha = 1f)),
+            filterQuality = FilterQuality.Low,
+        )
     }
 }
 
