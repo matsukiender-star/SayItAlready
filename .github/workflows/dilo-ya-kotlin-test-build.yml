@@ -6,7 +6,7 @@ on:
       - muse/dilo-ya-kotlin-3.0.0
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -30,8 +30,43 @@ jobs:
       - name: Build debug APK
         working-directory: kotlin-app
         run: sh gradlew assembleDebug --stacktrace
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp kotlin-app/app/build/outputs/apk/debug/*.apk dist/DiloYa-v3.0.0-rc1.apk
       - uses: actions/upload-artifact@v4
         with:
           name: dilo-ya-kotlin-debug
-          path: kotlin-app/app/build/outputs/apk/debug/*.apk
+          path: dist/DiloYa-v3.0.0-rc1.apk
           retention-days: 3
+      - name: Publish prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v3.0.0-rc1
+          name: ¡Dilo Ya! v3.0.0-rc1
+          prerelease: true
+          make_latest: false
+          files: dist/DiloYa-v3.0.0-rc1.apk
+          body: |
+            ## ¡Dilo Ya! v3.0.0-rc1 (versión de prueba en Kotlin)
+
+            Primera versión de prueba de la reescritura en Kotlin. Es un esqueleto jugable para checar fluidez y lo visual, todavía no es la 3.0.0 final.
+
+            ### Qué trae
+            - 27 mazos en español con 1,677 palabras, los mismos de la app actual.
+            - Partida completa: elegir mazo, cuenta 3-2-1, palabra enorme, botones con texto y resumen con estrellas.
+            - Inclinación por gravedad, sin giroscopio, con los mismos umbrales de la app actual.
+            - Efectos sin desenfoque, confeti y estrellas dibujados con código.
+            - Convive con la app actual, se instala aparte por el sufijo .debug y no borra tus datos.
+
+            ### Qué probar
+            1. Fluidez al abrir tarjetas, jugar y terminar la partida, sin cortes de animación.
+            2. Modo avión desde el primer arranque, todo debe funcionar sin internet.
+            3. Inclinación para acertar y pasar, y botones como respaldo.
+
+            ### Cómo instalar
+            1. Descarga **DiloYa-v3.0.0-rc1.apk** de abajo en tu celular Android.
+            2. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas» para tu navegador o el administrador de archivos.
+            3. Queda instalada junto a la app actual.
+
+            Requiere Android 7.0 o superior. Sin llave nueva todavía, esa va en la 3.0.0 final según el plan.
