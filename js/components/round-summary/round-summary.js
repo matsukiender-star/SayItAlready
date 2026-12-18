@@ -19,6 +19,8 @@ export class RoundSummary extends HTMLElement {
   #root = attachTemplate(this, template);
   #deck = null;
   #results = [];
+  #confettiTimeout = null;
+  #stopConfetti = null;
 
   set data({ deck, results }) {
     this.#deck = deck;
@@ -26,6 +28,11 @@ export class RoundSummary extends HTMLElement {
   }
 
   #$(sel) { return this.#root.querySelector(sel); }
+
+  disconnectedCallback() {
+    clearTimeout(this.#confettiTimeout);
+    this.#stopConfetti?.();
+  }
 
   connectedCallback() {
     this.#render();
@@ -47,8 +54,9 @@ export class RoundSummary extends HTMLElement {
     renderResults(this.#$('.results-list'), this.#results);
 
     if (correct >= CONFETTI_MIN_SCORE) {
-      setTimeout(() => {
-        confetti(this.#$('.confetti'), { count: Math.min(60 + correct * 10, 220) });
+      this.#confettiTimeout = setTimeout(() => {
+        if (!this.isConnected) return;
+        this.#stopConfetti = confetti(this.#$('.confetti'), { count: Math.min(50 + correct * 8, 120) });
         feedback.fanfare();
       }, CONFETTI_DELAY_MS);
     }

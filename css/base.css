@@ -21,6 +21,10 @@ html, body {
   overscroll-behavior: none;
 }
 
+/* En partida el mesh se apaga: blur animado a pantalla completa tironea */
+body.in-game::before,
+body.in-game::after { content: none; }
+
 /* Fondo "mesh" animado y lento */
 body::before,
 body::after {

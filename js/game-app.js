@@ -29,8 +29,8 @@ function currentGame() {
   return app.querySelector('game-screen');
 }
 
-function showGame() {
-  lockLandscape();
+async function showGame() {
+  await lockLandscape();
   const game = document.createElement('game-screen');
   Object.assign(game, {
     deck: config.deck,
@@ -78,7 +78,7 @@ app.addEventListener('game-resumed', () => {
 window.addEventListener('popstate', () => {
   const view = history.state?.view;
   if (view === 'game-paused') currentGame()?.showPause();
-  else if (view === 'game') currentGame() ? currentGame().hidePause() : showGame();
+  else if (view === 'game') currentGame()?.hidePause(); // nunca crear partida desde popstate: resucitaba tras el resumen
   else goHome();
 });
 
