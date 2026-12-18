@@ -17,12 +17,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Copy Gradle wrapper from android
+        run: |
+          cp android/gradlew kotlin-app/gradlew
+          mkdir -p kotlin-app/gradle/wrapper
+          cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
+          cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
+          chmod +x kotlin-app/gradlew
       - name: Unit tests
         working-directory: kotlin-app
-        run: ./gradlew testDebugUnitTest --stacktrace
+        run: sh gradlew testDebugUnitTest --stacktrace
       - name: Build debug APK
         working-directory: kotlin-app
-        run: ./gradlew assembleDebug --stacktrace
+        run: sh gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: dilo-ya-kotlin-debug
