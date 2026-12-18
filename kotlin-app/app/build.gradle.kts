@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("io.github.takahirom.roborazzi")
 }
 android {
     namespace = "com.matsukiender.diloya"
@@ -21,6 +22,8 @@ android {
     buildFeatures { compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
+    // Capturas de pantalla en la JVM (Robolectric) para comparar con la 2.0.0.
+    testOptions { unitTests { isIncludeAndroidResources = true } }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 dependencies {
@@ -36,3 +39,9 @@ dependencies {
 }
 // org.json solo para pruebas JVM; en Android viene con el sistema.
 dependencies { testImplementation("org.json:json:20240303") }
+// Solo para pruebas: no entran en el APK.
+dependencies {
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.32.2")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.32.2")
+}

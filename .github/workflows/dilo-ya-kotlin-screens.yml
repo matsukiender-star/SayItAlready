@@ -1,0 +1,58 @@
+name: Kotlin screenshots
+
+# Captures the Kotlin home screen and the 2.0.0 web home at the same phone
+# size, so both can be compared side by side. Nothing is published.
+on:
+  push:
+    branches:
+      - muse/dilo-ya-kotlin-3.0.0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Copy Gradle wrapper from android
+        run: |
+          cp android/gradlew kotlin-app/gradlew
+          mkdir -p kotlin-app/gradle/wrapper
+          cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
+          cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
+          chmod +x kotlin-app/gradlew
+      - name: Kotlin screenshots
+        working-directory: kotlin-app
+        run: sh gradlew recordRoborazziDebug --tests '*ScreenshotTest*' --stacktrace
+      - name: 2.0.0 web screenshots
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+          git worktree add /tmp/web v2.0.0
+          python3 -m http.server 8000 -d /tmp/web > /dev/null 2>&1 &
+          sleep 2
+          mkdir -p shots
+          for h in 915 1800; do
+            google-chrome --headless=new --no-sandbox --hide-scrollbars \
+              --window-size=412,$h --force-device-scale-factor=2.625 \
+              --virtual-time-budget=6000 \
+              --screenshot="$PWD/shots/web-home-$h.png" http://localhost:8000/index.html
+          done
+      - name: Collect
+        run: |
+          mkdir -p shots
+          find kotlin-app -path '*build/screens/*.png' -exec cp {} shots/ \;
+          find kotlin-app -path '*outputs/roborazzi/*.png' -exec cp {} shots/ \;
+          ls -la shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dilo-ya-screens
+          path: shots/
+          retention-days: 3
