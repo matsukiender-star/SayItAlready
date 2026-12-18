@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
 
+env:
+  VERSION: 3.0.0-rc2
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,45 +35,48 @@ jobs:
       - name: Build debug APK
         working-directory: kotlin-app
         run: sh gradlew assembleDebug --stacktrace
-      - name: Rename APK
+      - name: Rename APK and write checksum
         run: |
           mkdir -p dist
-          cp kotlin-app/app/build/outputs/apk/debug/*.apk dist/DiloYa-v3.0.0-rc1.apk
+          cp kotlin-app/app/build/outputs/apk/debug/*.apk "dist/DiloYa-v${VERSION}.apk"
+          cd dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: dilo-ya-kotlin-debug
-          path: dist/DiloYa-v3.0.0-rc1.apk
+          path: dist/
           retention-days: 3
       - name: Publish prerelease
         if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.0-rc1
+          tag_name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
-          name: ¡Dilo Ya! v3.0.0-rc1
+          name: ¡Dilo Ya! v${{ env.VERSION }}
           prerelease: true
           make_latest: false
-          files: dist/DiloYa-v3.0.0-rc1.apk
+          files: |
+            dist/DiloYa-v${{ env.VERSION }}.apk
+            dist/DiloYa-v${{ env.VERSION }}.apk.sha256
           body: |
-            ## ¡Dilo Ya! v3.0.0-rc1 (versión de prueba en Kotlin)
+            ## ¡Dilo Ya! v${{ env.VERSION }} (versión de prueba en Kotlin)
 
-            Primera versión de prueba de la reescritura en Kotlin. Es un esqueleto jugable para checar fluidez y lo visual, todavía no es la 3.0.0 final.
+            Segunda versión de prueba de la reescritura en Kotlin. Regresa la estética de la 2.0.0 a la pantalla de inicio, sin el lag del WebView. Todavía no es la 3.0.0 final.
 
-            ### Qué trae
-            - 27 mazos en español con 1,677 palabras, los mismos de la app actual.
-            - Partida completa: elegir mazo, cuenta 3-2-1, palabra enorme, botones con texto y resumen con estrellas.
-            - Inclinación por gravedad, sin giroscopio, con los mismos umbrales de la app actual.
-            - Efectos sin desenfoque, confeti y estrellas dibujados con código.
-            - Convive con la app actual, se instala aparte por el sufijo .debug y no borra tus datos.
+            ### Qué hay de nuevo desde la rc1
+            - Inicio como en la 2.0.0: logo, título con degradado, ¡Sorpréndeme!, búsqueda por mazo o palabra y categorías con emoji.
+            - Tarjetas de mazo con brillo, estrella de favoritos y entrada animada.
+            - Fondo animado con desenfoque real en Android 12 o superior. En Android 7 a 11 se ve el mismo fondo con degradados suaves.
+            - Cambios de pantalla con desvanecido sobre un solo fondo, sin destellos.
+            - Ajustes con interruptor de efectos visuales y pantalla de ayuda.
 
             ### Qué probar
-            1. Fluidez al abrir tarjetas, jugar y terminar la partida, sin cortes de animación.
-            2. Modo avión desde el primer arranque, todo debe funcionar sin internet.
-            3. Inclinación para acertar y pasar, y botones como respaldo.
+            1. Que no haya destellos al entrar y salir de una partida.
+            2. Fluidez del fondo con blur y de las tarjetas en tu celular.
+            3. Modo avión desde el primer arranque, todo debe funcionar sin internet.
 
             ### Cómo instalar
-            1. Descarga **DiloYa-v3.0.0-rc1.apk** de abajo en tu celular Android.
+            1. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo en tu celular Android.
             2. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas» para tu navegador o el administrador de archivos.
-            3. Queda instalada junto a la app actual.
+            3. Queda instalada junto a la app actual por el sufijo .debug y no borra tus datos.
 
-            Requiere Android 7.0 o superior. Sin llave nueva todavía, esa va en la 3.0.0 final según el plan.
+            Para revisar la descarga, el archivo .sha256 trae su huella SHA-256. Requiere Android 7.0 o superior.
