@@ -1,6 +1,6 @@
 // Service worker de la versión web (PWA). En la app de Android no se registra.
 // La lista de archivos a guardar (precache.json) la genera scripts/build-web.mjs.
-const CACHE_NAME = 'diloya-v2.1.0-rc1';
+const CACHE_NAME = 'diloya-v2.1.0-rc2';
 const FALLBACK_URLS = ['./', './index.html', './game.html'];
 
 async function precacheList() {

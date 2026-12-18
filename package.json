@@ -1,6 +1,6 @@
 {
   "name": "dilo-ya",
-  "version": "2.1.0-rc1",
+  "version": "2.1.0-rc2",
   "private": true,
   "type": "module",
   "description": "¡Dilo Ya! — juego de adivinar palabras con el teléfono en la frente (Android + PWA).",

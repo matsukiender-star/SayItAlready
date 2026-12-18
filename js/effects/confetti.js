@@ -10,7 +10,7 @@ export function confetti(canvas, { count = 140, duration = 3800 } = {}) {
   if (!canvas?.getContext) return;
   if (prefersReducedMotion()) return;
   const ctx = canvas.getContext('2d');
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
   const resize = () => {
     canvas.width = canvas.clientWidth * dpr;
     canvas.height = canvas.clientHeight * dpr;

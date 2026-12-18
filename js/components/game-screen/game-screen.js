@@ -39,6 +39,7 @@ export class GameScreen extends HTMLElement {
   #unbindKeys = () => {};
   #state = 'countdown'; // 'countdown' | 'playing' | 'ended'
   #paused = false;
+  #endTimeout = null;
 
   #$(sel) { return this.#root.querySelector(sel); }
 
@@ -57,6 +58,7 @@ export class GameScreen extends HTMLElement {
   }
 
   disconnectedCallback() {
+    clearTimeout(this.#endTimeout);
     this.#timer?.stop();
     this.#tilt?.stop();
     this.#unbindKeys();
@@ -92,18 +94,20 @@ export class GameScreen extends HTMLElement {
     this.#stage.flash(correct ? 'correct' : 'skip');
     if (correct) this.#hud.setScore(this.#queue.correctCount);
     this.#stage.show(this.#queue.current, correct ? 'exit-correct' : 'exit-skip');
-    if (this.#queue.done) this.#endRound();
+    if (this.#queue.done) this.#endRound('done');
   }
 
-  #endRound() {
+  #endRound(cause = 'time') {
     if (this.#state === 'ended') return;
     this.#state = 'ended';
     this.#timer?.stop();
     this.#tilt?.stop();
     this.#queue.finish();
-    feedback.timesUp();
-    this.#$('.timesup-overlay').classList.add('visible');
-    setTimeout(() => emit(this, 'round-end', { deck: this.deck, results: this.#queue.results }), TIMES_UP_MS);
+    const overlay = this.#$('.timesup-overlay');
+    overlay.querySelector('span').textContent = cause === 'done' ? '¡Terminaste!' : '¡Tiempo!';
+    if (cause === 'time') feedback.timesUp();
+    overlay.classList.add('visible');
+    this.#endTimeout = setTimeout(() => emit(this, 'round-end', { deck: this.deck, results: this.#queue.results }), TIMES_UP_MS);
   }
 
   /* ---- Controles ---- */
