@@ -1,0 +1,30 @@
+name: Kotlin test build
+
+on:
+  push:
+    branches:
+      - muse/dilo-ya-kotlin-3.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Unit tests
+        working-directory: kotlin-app
+        run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Build debug APK
+        working-directory: kotlin-app
+        run: ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dilo-ya-kotlin-debug
+          path: kotlin-app/app/build/outputs/apk/debug/*.apk
+          retention-days: 3
