@@ -195,7 +195,7 @@ fun GameScreen(
             }
             override fun onAccuracyChanged(s: Sensor?, a: Int) = Unit
         }
-        if (listening && sensor != null) sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
+        if (listening && sensor != null) sm?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
         onDispose { sm?.unregisterListener(listener) }
     }
 

@@ -51,6 +51,7 @@ import com.matsukiender.diloya.ui.glow
 import com.matsukiender.diloya.ui.pressScale
 import com.matsukiender.diloya.ui.textShadow
 import kotlin.math.min
+import kotlinx.coroutines.launch
 
 /**
  * <game-countdown>: «¡Ponte el teléfono en la frente!», aro que se expande,
@@ -68,8 +69,8 @@ fun CountdownOverlay(deck: Deck, text: String, final: Boolean, tick: Int, hidden
         if (tick > 0 && motion) {
             ring.snapTo(0f); num.snapTo(0f)
             kotlinx.coroutines.coroutineScope {
-                kotlinx.coroutines.launch { ring.animateTo(1f, tween(900, easing = Motion.EaseOut)) }
-                kotlinx.coroutines.launch { num.animateTo(1f, tween(900, easing = androidx.compose.animation.core.LinearEasing)) }
+                launch { ring.animateTo(1f, tween(900, easing = Motion.EaseOut)) }
+                launch { num.animateTo(1f, tween(900, easing = androidx.compose.animation.core.LinearEasing)) }
             }
         }
     }

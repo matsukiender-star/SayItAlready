@@ -77,6 +77,7 @@ fun DialogLayer(
     val safe = LocalSafeArea.current
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
+        val maxH = maxHeight
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer { this.alpha = backdrop }
@@ -103,7 +104,7 @@ fun DialogLayer(
                     .clickable(remember { MutableInteractionSource() }, null) {},
             ) {
                 Column(
-                    Modifier.heightIn(max = maxHeight - 32.dp - safe.top - safe.bottom)
+                    Modifier.heightIn(max = maxH - 32.dp - safe.top - safe.bottom)
                         .verticalScroll(rememberScrollState())
                         .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 20.dp),
                     content = panel,
@@ -111,7 +112,7 @@ fun DialogLayer(
             }
         } else {
             val shape = RoundedCornerShape(topStart = DiloShapes.RadiusLg, topEnd = DiloShapes.RadiusLg)
-            val h = maxHeight
+            val h = maxH
             Box(
                 Modifier.align(Alignment.BottomCenter)
                     .widthIn(max = 480.dp).fillMaxWidth()
