@@ -12,11 +12,33 @@ android {
         minSdk = 24
         targetSdk = 35
         versionCode = 300
-        versionName = "3.0.0-rc3"
+        versionName = "3.0.0-rc4"
+    }
+    // Llave privada de Dilo Ya (plan 3.2, punto 8). Solo existe en los secrets de
+    // GitHub y en el respaldo de Matsuki; aquí solo se leen variables de entorno.
+    val keystore = System.getenv("DILOYA_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (keystore != null) create("diloya") {
+            storeFile = keystore
+            storePassword = System.getenv("DILOYA_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("DILOYA_KEY_ALIAS")
+            keyPassword = System.getenv("DILOYA_KEY_PASSWORD")
+        }
     }
     buildTypes {
+        // Artefactos privados de CI: firma de prueba del runner, conviven con todo.
         debug { applicationIdSuffix = ".debug"; versionNameSuffix = "-debug" }
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("diloya")
+        }
+        // Versiones de prueba publicadas de la 3.0.0: misma llave privada que la
+        // final, así se actualizan desde la app, y otro paquete para convivir con la 2.0.0.
+        create("beta") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".beta"
+            matchingFallbacks += "release"
+        }
     }
     sourceSets { getByName("main") { assets.srcDir("../../packs") } }
     buildFeatures { compose = true }

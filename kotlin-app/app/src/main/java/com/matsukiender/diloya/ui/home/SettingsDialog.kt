@@ -50,6 +50,10 @@ import com.matsukiender.diloya.ui.Motion
 import com.matsukiender.diloya.ui.Pill
 import com.matsukiender.diloya.ui.Segmented
 import com.matsukiender.diloya.ui.pressScale
+import com.matsukiender.diloya.ui.BtnKind
+import com.matsukiender.diloya.ui.DiloButton
+import com.matsukiender.diloya.ui.update.StatusPill
+import com.matsukiender.diloya.ui.update.UpdateController
 
 /** ¿Hay sensor para inclinar? (isTiltUsable de la 2.0.0). */
 fun tiltAvailable(context: Context): Boolean {
@@ -72,10 +76,11 @@ private fun SectionTitle(text: String) {
 
 /** <settings-dialog>: controles, sensibilidad, duración y preferencias. Guarda al instante. */
 @Composable
-fun SettingsDialog(visible: Boolean, store: Store, onDismiss: () -> Unit) {
+fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, onDismiss: () -> Unit) {
     DialogLayer(visible, onDismiss) {
         val context = LocalContext.current
         val gyroOk = remember { tiltAvailable(context) }
+        val updater = updates
         var s by remember { mutableStateOf(store.settings) }
         fun update(change: (com.matsukiender.diloya.data.Settings) -> com.matsukiender.diloya.data.Settings) {
             store.updateSettings(change); s = store.settings
@@ -98,10 +103,16 @@ fun SettingsDialog(visible: Boolean, store: Store, onDismiss: () -> Unit) {
                         Text("v${remember { appVersion(context) }}", style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim)
                     }
                     Spacer(Modifier.weight(1f))
-                    Text(
-                        "Instalada", style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DiloColors.Success,
-                        modifier = Modifier.clip(Pill).background(DiloColors.Success.copy(alpha = 0.15f)).padding(horizontal = 10.dp, vertical = 4.dp),
-                    )
+                    // .about-status: «Actualizada» o «vX — actualizar», e «Instalada».
+                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val rel = updater.release
+                        when {
+                            rel != null -> StatusPill("v${rel.version} — actualizar", action = true) { onDismiss(); updater.open() }
+                            updater.checking -> StatusPill("Buscando…", action = false)
+                            updater.checkedOnce -> StatusPill("Actualizada", action = false)
+                        }
+                        StatusPill("Instalada", action = false)
+                    }
                 }
 
                 Column(Modifier.padding(top = 20.dp)) {
@@ -145,6 +156,25 @@ fun SettingsDialog(visible: Boolean, store: Store, onDismiss: () -> Unit) {
                     SwitchRow("🔊 Efectos de sonido", s.soundEnabled, true) { v -> update { it.copy(soundEnabled = v) } }
                     SwitchRow("📳 Vibración", s.vibrationEnabled, true) { v -> update { it.copy(vibrationEnabled = v) } }
                     SwitchRow("🐞 Modo depuración del giroscopio", s.debugOverlay, false) { v -> update { it.copy(debugOverlay = v) } }
+                }
+
+                // Actualizador interno (plan 3.2): la única conexión de la app.
+                Column(Modifier.padding(top = 20.dp)) {
+                    SectionTitle("Actualizaciones")
+                    SwitchRow("🔄 Buscar actualizaciones al abrir", s.updateOnOpen, true) { v -> update { it.copy(updateOnOpen = v) } }
+                    SwitchRow("🧪 Recibir versiones de prueba", s.betaUpdates, false) { v ->
+                        update { it.copy(betaUpdates = v) }
+                        updater.resetChannel()
+                    }
+                    DiloButton(
+                        if (updater.checking) "Buscando…" else "Buscar actualización",
+                        Modifier.fillMaxWidth().padding(top = 8.dp), kind = BtnKind.Ghost,
+                    ) { updater.manualCheck() }
+                    Text(
+                        updater.message ?: "Solo consulta las versiones de Dilo Ya en GitHub, sin cuentas ni rastreo. Sin internet no hace nada.",
+                        style = BodyStyle, fontSize = 12.8.sp, color = if (updater.message != null) DiloColors.Text else DiloColors.TextDim,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
                 }
             }
             CloseButton(onDismiss, Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-12).dp))

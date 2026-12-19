@@ -2,14 +2,12 @@ package com.matsukiender.diloya.ui.home
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -32,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,8 +42,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -56,17 +50,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.WriterException
-import com.google.zxing.common.BitMatrix
-import com.google.zxing.qrcode.QRCodeWriter
-import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.data.DeckParser
 import com.matsukiender.diloya.data.DeckText
 import com.matsukiender.diloya.data.DeckValidation
-import com.matsukiender.diloya.data.Share
 import com.matsukiender.diloya.data.Word
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.BtnKind
@@ -78,11 +65,10 @@ import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.Fredoka
 import com.matsukiender.diloya.ui.Motion
+import com.matsukiender.diloya.ui.RepairNotice
 import com.matsukiender.diloya.ui.Segmented
 import com.matsukiender.diloya.ui.pressScale
 import com.matsukiender.diloya.ui.rise
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.json.JSONObject
 import kotlin.random.Random
 
@@ -136,7 +122,7 @@ private class FormState {
     }
 }
 
-/** <deck-editor>: crear, editar e importar mazos, con JSON y código QR. */
+/** <deck-editor>: crear, editar e importar mazos con JSON. El código QR está en reparación. */
 @Composable
 fun DeckEditor(
     request: EditorRequest?,
@@ -144,6 +130,8 @@ fun DeckEditor(
     onDismiss: () -> Unit,
     onSave: (Deck) -> Unit,
     onDelete: (Deck) -> Unit,
+    /** Solo para las capturas de prueba: la pestaña con la que abre. */
+    startTab: String = "editor",
 ) {
     DialogLayer(visible && request != null, onDismiss) {
         val req = request ?: return@DialogLayer
@@ -152,10 +140,9 @@ fun DeckEditor(
         var json by remember { mutableStateOf("") }
         var error by remember { mutableStateOf("") }
         var confirmDelete by remember { mutableStateOf(false) }
-        var qrDeck by remember { mutableStateOf<Deck?>(null) }
         val editing = (req as? EditorRequest.Edit)?.deck
         LaunchedEffect(req) {
-            form.reset(); json = ""; error = ""; tab = "editor"
+            form.reset(); json = ""; error = ""; tab = startTab
             when (req) {
                 is EditorRequest.Edit -> form.fill(req.deck, keepId = true)
                 is EditorRequest.Prefill -> form.fill(req.deck, keepId = false)
@@ -167,7 +154,6 @@ fun DeckEditor(
                 runCatching { form.fill(DeckParser.fromJson(JSONObject(json), true), keepId = editing != null) }
             }
             if (to == "json") json = DeckParser.toJson(form.read()).toString(2)
-            if (to == "qr") qrDeck = form.read()
             tab = to
         }
         fun save() {
@@ -197,7 +183,7 @@ fun DeckEditor(
                 when (tab) {
                     "editor" -> EditorPane(form, Modifier.rise(tab, durationMs = Motion.DUR))
                     "json" -> JsonPane(json, { json = it }, Modifier.rise(tab, durationMs = Motion.DUR))
-                    else -> qrDeck?.let { QrPane(it, Modifier.rise(tab, durationMs = Motion.DUR)) }
+                    else -> QrPane(Modifier.rise(tab, durationMs = Motion.DUR))
                 }
                 if (error.isNotEmpty()) {
                     Text(error, style = BodyStyle, fontSize = 14.08.sp, color = DiloColors.Danger, modifier = Modifier.padding(top = 8.dp))
@@ -375,60 +361,14 @@ private fun JsonPane(json: String, onJson: (String) -> Unit, modifier: Modifier)
     )
 }
 
+/** La pestaña «Código QR», en reparación: el código de la 2.0.0 llevaba a una web que nunca existió. */
 @Composable
-private fun QrPane(deck: Deck, modifier: Modifier) {
-    val (url, error) = remember(deck) {
-        when {
-            deck.name.isEmpty() -> "" to "Primero ponle un nombre"
-            deck.words.isEmpty() -> "" to "Primero agrega algunas palabras"
-            else -> Share.deckUrl(deck) to ""
-        }
-    }
-    val matrix: Result<BitMatrix>? = remember(url) {
-        if (url.isEmpty()) null else runCatching {
-            QRCodeWriter().encode(
-                url, BarcodeFormat.QR_CODE, 0, 0,
-                mapOf(EncodeHintType.MARGIN to 0, EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.L),
-            )
-        }
-    }
-    val clipboard = LocalClipboardManager.current
-    val scope = rememberCoroutineScope()
-    var copied by remember { mutableStateOf(false) }
-    Column(modifier.fillMaxWidth()) {
-        val bits = matrix?.getOrNull()
-        if (bits != null) {
-            Box(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(DiloShapes.Radius)).background(Color.White).padding(12.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Canvas(Modifier.widthIn(max = 280.dp).fillMaxWidth().aspectRatio(1f)) {
-                    val cell = size.width / bits.width
-                    for (y in 0 until bits.height) for (x in 0 until bits.width) {
-                        if (bits[x, y]) drawRect(Color.Black, Offset(x * cell, y * cell), Size(cell + 0.5f, cell + 0.5f))
-                    }
-                }
-            }
-            Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Field(url, {}, "", Modifier.weight(1f), readOnly = true)
-                Box(
-                    Modifier.height(46.dp).clip(RoundedCornerShape(DiloShapes.RadiusSm)).background(DiloColors.Surface2)
-                        .pressScale(0.94f) {
-                            clipboard.setText(AnnotatedString(url))
-                            copied = true
-                            scope.launch { delay(1500); copied = false }
-                        }
-                        .padding(horizontal = 14.dp),
-                    contentAlignment = Alignment.Center,
-                ) { Text(if (copied) "✓" else "📋", style = BodyStyle) }
-            }
-        }
-        val msg = when {
-            error.isNotEmpty() -> error
-            matrix?.exceptionOrNull() is WriterException -> "El mazo tiene demasiadas palabras para un código QR"
-            matrix?.isFailure == true -> "No se pudo generar el código QR"
-            else -> ""
-        }
-        if (msg.isNotEmpty()) Text(msg, style = BodyStyle, fontSize = 14.08.sp, color = DiloColors.Danger, modifier = Modifier.padding(top = 8.dp))
-    }
+private fun QrPane(modifier: Modifier) {
+    RepairNotice(
+        title = "Código QR en reparación",
+        message = "El código QR de la 2.0.0 llevaba a una página web que nunca se publicó, así que no servía. Va a volver para escanearse desde la app, sin internet.",
+        hint = "Mientras tanto: en la pestaña JSON copia el texto y mándalo por WhatsApp. Quien lo reciba lo pega en su pestaña JSON y toca Guardar.",
+        eta = "Llega en la 3.2.0",
+        modifier = modifier,
+    )
 }

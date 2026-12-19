@@ -59,6 +59,12 @@ class HomeScreenshotTest {
     @Test fun help2() = home("k-help2", "help:1")
     @Test fun help3() = home("k-help3", "help:2")
     @Test fun editor() = home("k-editor", "editor")
+    @Test fun editorQr() = home("k-editor-qr", "editor:qr")
+    @Test fun updateBanner() = home("k-update-banner", "update-banner")
+    @Test fun updateInfo() = home("k-update", "update")
+    @Test fun updatePermission() = home("k-update-permission", "update:permission")
+    @Test fun updateDownload() = home("k-update-download", "update:download")
+    @Test fun updateBadHash() = home("k-update-badhash", "update:badhash")
 
     @Test
     fun summary() {
@@ -100,4 +106,23 @@ class GameScreenshotTest {
     @Test fun buttons() = game("k-buttons", "playing", ControlMode.TOUCH)
     @Test fun paused() = game("k-paused", "paused")
     @Test fun timesUp() = game("k-timesup", "timesup")
+}
+
+/** Ajustes completos en una pantalla alta, para ver la sección de actualizaciones. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w412dp-h1500dp-xxhdpi")
+class TallScreenshotTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+
+    @Test
+    fun settingsFull() {
+        val decks = DeckParser.loadAll(app)
+        val store = Store(app)
+        captureRoboImage("build/screens/k-settings-full.png") {
+            CompositionLocalProvider(LocalMotion provides false, LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp)) {
+                DiloTheme { MeshBackground(true) { HomeScreen(decks, store, Feedback(app) { store.settings }, { _, _ -> }, "settings") } }
+            }
+        }
+    }
 }

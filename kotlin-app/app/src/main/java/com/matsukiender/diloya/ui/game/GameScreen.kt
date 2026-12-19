@@ -30,6 +30,14 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -212,9 +220,25 @@ fun GameScreen(
         onDispose { lifecycle.removeObserver(obs) }
     }
 
+    // Teclado (js/input/keyboard.js): Espacio/→/↓ acierto, Enter/←/↑ pasar, Esc/P pausa.
+    val keys = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { keys.requestFocus() } }
+
     val density = LocalDensity.current
     Box(
         Modifier.fillMaxSize()
+            .focusRequester(keys)
+            .focusable()
+            .onPreviewKeyEvent { e ->
+                if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                if (e.nativeKeyEvent.repeatCount > 0) return@onPreviewKeyEvent true
+                when (e.key) {
+                    Key.Escape, Key.P -> { togglePause(); true }
+                    Key.Spacebar, Key.DirectionRight, Key.DirectionDown -> { answerRef.value(Answer.CORRECT); true }
+                    Key.Enter, Key.NumPadEnter, Key.DirectionLeft, Key.DirectionUp -> { answerRef.value(Answer.SKIPPED); true }
+                    else -> false
+                }
+            }
             .then(
                 if (controlMode == ControlMode.SWIPE) Modifier.pointerInput(Unit) {
                     val minDx = with(density) { 60.dp.toPx() }

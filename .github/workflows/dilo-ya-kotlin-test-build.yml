@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.0.0-rc3
+  VERSION: 3.0.0-rc4
 
 jobs:
   build:
@@ -45,6 +45,29 @@ jobs:
           name: dilo-ya-kotlin-debug
           path: dist/
           retention-days: 3
+      # Published test builds are signed with the private Dilo Ya key so the
+      # in-app updater can install the next one on top. The key only lives in
+      # repository secrets; without them this step stops before publishing.
+      - name: Build signed beta APK
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: kotlin-app
+        env:
+          DILOYA_KEYSTORE_BASE64: ${{ secrets.DILOYA_KEYSTORE_BASE64 }}
+          DILOYA_KEYSTORE_PASSWORD: ${{ secrets.DILOYA_KEYSTORE_PASSWORD }}
+          DILOYA_KEY_ALIAS: ${{ secrets.DILOYA_KEY_ALIAS }}
+          DILOYA_KEY_PASSWORD: ${{ secrets.DILOYA_KEY_PASSWORD }}
+        run: |
+          if [ -z "$DILOYA_KEYSTORE_BASE64" ]; then
+            echo "::error::The Dilo Ya signing key is not in the repository secrets yet. Nothing was published."
+            exit 1
+          fi
+          echo "$DILOYA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/diloya.jks"
+          export DILOYA_KEYSTORE="$RUNNER_TEMP/diloya.jks"
+          sh gradlew assembleBeta --stacktrace
+          rm -f "$RUNNER_TEMP/diloya.jks"
+          rm -rf ../dist && mkdir -p ../dist
+          cp app/build/outputs/apk/beta/*.apk "../dist/DiloYa-v${VERSION}.apk"
+          cd ../dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256"
       - name: Publish prerelease
         if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
@@ -60,24 +83,19 @@ jobs:
           body: |
             ## ¡Dilo Ya! v${{ env.VERSION }} (versión de prueba en Kotlin)
 
-            Tercera versión de prueba de la reescritura en Kotlin. Ahora todas las pantallas se ven como en la 2.0.0, sin el lag del WebView. Todavía no es la 3.0.0 final.
+            Cuarta versión de prueba de la 3.0.0. Trae el actualizador: desde esta versión, las siguientes versiones de prueba se instalan desde la misma app.
 
-            ### Qué hay de nuevo desde la rc2
-            - Inicio, hoja del mazo, Ajustes, Cómo jugar y el editor de mazos (Editor, JSON y código QR) iguales a la 2.0.0.
-            - Ajustes completos: giroscopio, deslizar o botones, sensibilidad, duración de la ronda, sonido, vibración y modo depuración.
-            - Cuenta 3-2-1 con aro, partida con marcador, barra de tiempo, palabra en tarjeta de cristal, destellos, pausa y «¡Tiempo!».
-            - Resumen con anillo de aciertos, estadísticas, palabras de la ronda y confeti.
-            - Sonidos de la 2.0.0, generados en el teléfono.
-
-            ### Qué probar
-            1. Que no haya destellos al entrar y salir de una partida.
-            2. Fluidez del fondo con blur y de las tarjetas en tu celular.
-            3. Modo avión desde el primer arranque, todo debe funcionar sin internet.
+            ### Qué hay de nuevo desde la rc3
+            - Aviso en el inicio cuando hay una versión nueva, con sus notas y los botones «Actualizar» y «Ahora no».
+            - La descarga se revisa con su huella sha256 antes de instalar, y se instala con el instalador de Android.
+            - En Ajustes: «Buscar actualizaciones al abrir», «Recibir versiones de prueba» y el botón «Buscar actualización». Sin internet no hace nada.
+            - Compartir con código QR queda en reparación hasta la 3.2.0. Para pasar un mazo, copia su JSON.
+            - Controles con teclado, como en la 2.0.0.
 
             ### Cómo instalar
-            1. Si tienes una versión de prueba anterior (rc1 o rc2), desinstálala primero: cada una se firmó con otra llave de prueba y Android no deja instalar encima. La app de la 2.0.0 no se toca.
-            2. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo en tu celular Android.
-            3. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas» para tu navegador o el administrador de archivos.
-            4. Queda instalada junto a la app actual por el sufijo .debug y no borra tus datos.
+            1. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo en tu celular Android.
+            2. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas».
+            3. Se instala aparte de la 2.0.0 y de las versiones de prueba anteriores. Puedes desinstalar la rc1, rc2 o rc3.
+            4. En Ajustes, enciende «Recibir versiones de prueba» para que te lleguen las siguientes desde la app.
 
             Para revisar la descarga, el archivo .sha256 trae su huella SHA-256. Requiere Android 7.0 o superior.

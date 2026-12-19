@@ -6,13 +6,11 @@ import java.util.zip.Deflater
 import java.util.zip.Inflater
 import kotlin.random.Random
 
-/** Enlaces para compartir mazos (js/services/share.js y compress.js). */
+/**
+ * Compresión de mazos de js/services/compress.js. El enlace web de la 2.0.0
+ * se quitó porque esa web nunca se publicó; compartir vuelve en la 3.2.0.
+ */
 object Share {
-    /** Versión web publicada, la misma que usaba la app de Android 2.0.0. */
-    private const val WEB_URL = "https://matsukiender-star.github.io/SayItAlready/"
-
-    fun deckUrl(deck: Deck): String = "${WEB_URL}?view=edit&add=${compress(DeckParser.toJson(deck).toString())}"
-
     /** DeflateRaw + base64 apto para URL, sin «=». */
     fun compress(text: String): String {
         val deflater = Deflater(Deflater.DEFAULT_COMPRESSION, true)

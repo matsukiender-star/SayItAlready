@@ -23,6 +23,10 @@ data class Settings(
     val timerDuration: Int = 60,
     val tiltSensitivity: String = "media",
     val debugOverlay: Boolean = false,
+    /** Actualizador (plan 3.2): buscar al abrir, encendido por defecto. */
+    val updateOnOpen: Boolean = true,
+    /** «Recibir versiones de prueba»: también ofrece los prereleases. */
+    val betaUpdates: Boolean = false,
 )
 
 /**
@@ -39,6 +43,10 @@ class Store(context: Context) {
     var history: Map<String, Long> = emptyMap(); private set
     var helpSeen = false; private set
     var customDecks: List<Deck> = emptyList(); private set
+    /** Cuándo se consultaron los releases por última vez (ms). */
+    var lastUpdateCheck = 0L; private set
+    /** Última versión nueva encontrada, en JSON, para avisar sin volver a consultar. */
+    var pendingUpdate: String? = null; private set
 
     init {
         runCatching {
@@ -52,12 +60,16 @@ class Store(context: Context) {
                     timerDuration = s.optInt("timerDuration", 60),
                     tiltSensitivity = s.optString("tiltSensitivity", "media"),
                     debugOverlay = s.optBoolean("debugOverlay", false),
+                    updateOnOpen = s.optBoolean("updateOnOpen", true),
+                    betaUpdates = s.optBoolean("betaUpdates", false),
                 )
                 val favs = o.optJSONArray("favoritos") ?: JSONArray()
                 favorites = List(favs.length()) { favs.getString(it) }.toSet()
                 val h = o.optJSONObject("historial") ?: JSONObject()
                 history = h.keys().asSequence().associateWith { h.getLong(it) }
                 helpSeen = o.optBoolean("ayudaVista", false)
+                lastUpdateCheck = o.optLong("ultimaBusqueda", 0L)
+                pendingUpdate = o.optJSONObject("actualizacion")?.toString()
             }
         }
         runCatching {
@@ -82,6 +94,8 @@ class Store(context: Context) {
 
     fun recordPlay(id: String) { history = history + (id to System.currentTimeMillis()); save() }
 
+    fun recordUpdateCheck(at: Long, found: String?) { lastUpdateCheck = at; pendingUpdate = found; save() }
+
     fun markHelpSeen() { if (!helpSeen) { helpSeen = true; save() } }
 
     fun saveDeck(deck: Deck) {
@@ -102,11 +116,15 @@ class Store(context: Context) {
                     .put("controlMode", s.controlMode.id)
                     .put("timerDuration", s.timerDuration)
                     .put("tiltSensitivity", s.tiltSensitivity)
-                    .put("debugOverlay", s.debugOverlay),
+                    .put("debugOverlay", s.debugOverlay)
+                    .put("updateOnOpen", s.updateOnOpen)
+                    .put("betaUpdates", s.betaUpdates),
             )
             .put("favoritos", JSONArray(favorites.sorted()))
             .put("historial", JSONObject(history))
             .put("ayudaVista", helpSeen)
+            .put("ultimaBusqueda", lastUpdateCheck)
+        pendingUpdate?.let { o.put("actualizacion", JSONObject(it)) }
         write(file, o.toString())
     }
 

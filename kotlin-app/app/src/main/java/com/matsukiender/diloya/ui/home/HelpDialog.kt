@@ -106,7 +106,7 @@ private val pages = listOf(
         listOf(
             "**Toca la tarjeta ＋ Crear mazo** al final de la lista.",
             "**Ponle nombre, ícono y colores**, y agrega palabras de dificultad Fácil, Normal o Difícil.",
-            "**Comparte con QR** o copia el JSON para enviarlo por WhatsApp.",
+            "**Compártelos copiando el JSON** y mándalo por WhatsApp. El código QR está en reparación.",
             "**Edita o borra** tus mazos con el botón ✏️ de su tarjeta.",
         ).map(::rich),
     ),

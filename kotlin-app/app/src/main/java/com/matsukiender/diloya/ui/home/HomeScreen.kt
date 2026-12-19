@@ -35,6 +35,10 @@ import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.LocalSafeArea
 import com.matsukiender.diloya.ui.rise
+import com.matsukiender.diloya.ui.update.UpdateBanner
+import com.matsukiender.diloya.ui.update.UpdateController
+import com.matsukiender.diloya.ui.update.UpdateDialog
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -61,6 +65,10 @@ fun HomeScreen(
 ) {
     val safe = LocalSafeArea.current
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val updates = remember { UpdateController(context, store, scope, preview?.takeIf { it.startsWith("update") }) }
+    // Solo en el inicio: nunca durante una partida, y como máximo una vez al día.
+    LaunchedEffect(Unit) { if (preview == null) updates.autoCheck() }
     var customs by remember { mutableStateOf(store.customDecks) }
     var favorites by remember { mutableStateOf(store.favorites) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -69,8 +77,8 @@ fun HomeScreen(
     var sheetOpen by remember { mutableStateOf(sheetDeck != null) }
     var settingsOpen by remember { mutableStateOf(preview == "settings") }
     var helpOpen by remember { mutableStateOf(preview?.startsWith("help") == true) }
-    var editor by remember { mutableStateOf<EditorRequest?>(if (preview == "editor") EditorRequest.Create else null) }
-    var editorOpen by remember { mutableStateOf(preview == "editor") }
+    var editor by remember { mutableStateOf<EditorRequest?>(if (preview?.startsWith("editor") == true) EditorRequest.Create else null) }
+    var editorOpen by remember { mutableStateOf(preview?.startsWith("editor") == true) }
     var rolls by remember { mutableIntStateOf(0) }
     // Cada «render» de la web: la lista se arma de nuevo y las tarjetas entran.
     var renderAt by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -86,7 +94,7 @@ fun HomeScreen(
     fun openDeck(deck: Deck) { sheetDeck = deck; sheetOpen = true }
     fun openEditor(req: EditorRequest) { editor = req; editorOpen = true }
 
-    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen
+    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen
     BlurredWhen(anyOpen, modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val gap = if (maxWidth <= 360.dp) 10.dp else 12.dp
@@ -128,6 +136,11 @@ fun HomeScreen(
                         { category = it; render() },
                         Modifier.padding(bottom = 16.dp - gap).rise(Unit, 200),
                     )
+                }
+                if (updates.showBanner) {
+                    full("update") {
+                        UpdateBanner(updates.release?.version.orEmpty(), updates::open, Modifier.rise(updates.release?.version))
+                    }
                 }
                 var i = 0
                 if (showHelpCard) {
@@ -190,7 +203,7 @@ fun HomeScreen(
             onPlay(deck, difficulty)
         },
     )
-    SettingsDialog(settingsOpen, store, onDismiss = { settingsOpen = false })
+    SettingsDialog(settingsOpen, store, updates, onDismiss = { settingsOpen = false })
     HelpDialog(helpOpen, onDismiss = { helpOpen = false }, initialPage = preview?.removePrefix("help:")?.toIntOrNull() ?: 0)
     DeckEditor(
         request = editor,
@@ -198,7 +211,9 @@ fun HomeScreen(
         onDismiss = { editorOpen = false },
         onSave = { deck -> store.saveDeck(deck); customs = store.customDecks; render() },
         onDelete = { deck -> store.deleteDeck(deck.id); customs = store.customDecks; render() },
+        startTab = if (preview == "editor:qr") "qr" else "editor",
     )
+    UpdateDialog(updates)
 }
 
 private fun LazyGridScope.full(key: String, content: @Composable () -> Unit) {
