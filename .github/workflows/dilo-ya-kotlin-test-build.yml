@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.0.0-rc4
+  VERSION: 3.0.0-rc5
 
 jobs:
   build:
@@ -100,19 +100,14 @@ jobs:
           body: |
             ## ¡Dilo Ya! v${{ env.VERSION }} (versión de prueba en Kotlin)
 
-            Cuarta versión de prueba de la 3.0.0. Trae el actualizador: desde esta versión, las siguientes versiones de prueba se instalan desde la misma app.
+            Quinta versión de prueba de la 3.0.0. Es la primera que llega por el actualizador desde la rc4.
 
-            ### Qué hay de nuevo desde la rc3
-            - Aviso en el inicio cuando hay una versión nueva, con sus notas y los botones «Actualizar» y «Ahora no».
-            - La descarga se revisa con su huella sha256 antes de instalar, y se instala con el instalador de Android.
-            - En Ajustes: «Buscar actualizaciones al abrir», «Recibir versiones de prueba» y el botón «Buscar actualización». Sin internet no hace nada.
-            - Compartir con código QR queda en reparación hasta la 3.2.0. Para pasar un mazo, copia su JSON.
-            - Controles con teclado, como en la 2.0.0.
+            ### Qué hay de nuevo desde la rc4
+            - En Ajustes, la etiqueta de arriba ahora es un solo botón: «Actualizado ✅» cuando estás al día, o «Actualizable ⚠️» cuando hay una versión nueva. Al tocarlo se abre la actualización.
 
             ### Cómo instalar
-            1. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo en tu celular Android.
-            2. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas».
-            3. Se instala aparte de la 2.0.0 y de las versiones de prueba anteriores. Puedes desinstalar la rc1, rc2 o rc3.
-            4. En Ajustes, enciende «Recibir versiones de prueba» para que te lleguen las siguientes desde la app.
+            1. Si tienes la rc4 con «Recibir versiones de prueba» encendido, abre Ajustes y toca «Buscar actualización», o espera el aviso en el inicio.
+            2. Toca **Actualizar**. Android abre su instalador: toca **Actualizar** otra vez.
+            3. Si no tienes la rc4, descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo e instálalo. Se instala aparte de la 2.0.0.
 
             Para revisar la descarga, el archivo .sha256 trae su huella SHA-256. Requiere Android 7.0 o superior.
