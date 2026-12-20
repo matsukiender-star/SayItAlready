@@ -1,9 +1,13 @@
 name: Kotlin release
 
 # Final Dilo Ya releases from the Kotlin app: real package name, signed with
-# the private key from repository secrets. Runs only by hand. With
-# publish=false it only builds and checks the signature; nothing is published.
+# the private key from repository secrets. A push to the Kotlin branch, or a
+# manual run with publish=false, only builds and checks the signature.
+# Only a manual run with publish=true publishes.
 on:
+  push:
+    branches:
+      - muse/dilo-ya-kotlin-3.0.0
   workflow_dispatch:
     inputs:
       publish:
@@ -63,7 +67,7 @@ jobs:
           cp "$apk" "../dist/DiloYa-v${VERSION}.apk"
           cd ../dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256" && cat *.sha256
       - name: Publish release
-        if: inputs.publish
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
