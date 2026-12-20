@@ -56,7 +56,7 @@ Cada mazo trae ejemplos en la wiki: [Mazos](https://github.com/matsukiender-star
 
 Para Android 7.0 o superior. Descarga el archivo `DiloYa-vX.Y.Z.apk` de la [última versión](https://github.com/matsukiender-star/SayItAlready/releases/latest). Cada versión trae también un archivo `.sha256` para comprobar que la descarga está completa.
 
-También hay una versión web que se instala desde el navegador en cualquier teléfono. Necesita activarse una vez en GitHub Pages; los pasos están en [Publicar versiones](https://github.com/matsukiender-star/SayItAlready/wiki/Publicar-versiones).
+Desde la 3.0.0, ¡Dilo Ya! es una app nativa en Kotlin y ya no hay versión web.
 
 ## Instalar
 
@@ -70,17 +70,13 @@ También hay una versión web que se instala desde el navegador en cualquier tel
 
 Si Play Protect avisa que la app es desconocida, pulsa **Más detalles** y luego **Instalar de todas formas**. El aviso aparece porque la app no viene de Google Play.
 
-### Versión web
+### Pasar de la 2.0.0 a la 3.0.0 (solo una vez)
 
-1. Abre la página de la versión web en Chrome.
-2. Pulsa el menú ⋮ y luego **Agregar a la pantalla principal** o **Instalar app**.
+La 3.0.0 se firma con una llave nueva, así que Android no deja instalarla encima de la 2.0.0. Si hiciste mazos propios, copia su JSON desde el editor antes de desinstalar la 2.0.0 y pégalo después en la pestaña JSON de la 3.0.0.
 
 ### Actualizar
 
-| Dónde | Cómo |
-| --- | --- |
-| Android | Descarga el `.apk` nuevo e instálalo encima. Tus mazos, favoritos y ajustes se conservan. |
-| Web | Abre **⚙️ Ajustes**. Si hay versión nueva aparece **actualizar**; púlsalo. |
+¡Dilo Ya! se actualiza desde la app: cuando hay versión nueva aparece un aviso en el inicio y el botón **Actualizable ⚠️** en **⚙️ Ajustes**. La descarga se comprueba con su huella sha256 y se instala con el instalador de Android. Tus mazos, favoritos y ajustes se conservan. En Ajustes puedes apagar la búsqueda o recibir también las versiones de prueba.
 
 Más detalles y solución de problemas en [Instalación](https://github.com/matsukiender-star/SayItAlready/wiki/Instalacion).
 
@@ -104,24 +100,23 @@ Más detalles y solución de problemas en [Instalación](https://github.com/mats
 | [Preguntas frecuentes](https://github.com/matsukiender-star/SayItAlready/wiki/Preguntas-frecuentes) | Problemas comunes y cómo resolverlos |
 | [Desarrollo](https://github.com/matsukiender-star/SayItAlready/wiki/Desarrollo) | Compilar, probar y agregar mazos al código |
 | [Arquitectura](https://github.com/matsukiender-star/SayItAlready/wiki/Arquitectura) | Cómo está organizado el código |
-| [Publicar versiones](https://github.com/matsukiender-star/SayItAlready/wiki/Publicar-versiones) | Release del APK, firma y versión web |
+| [Publicar versiones](https://github.com/matsukiender-star/SayItAlready/wiki/Publicar-versiones) | Release del APK y firma |
 
 Las páginas de la wiki salen de la carpeta [`docs/wiki`](docs/wiki), así que también se pueden leer desde el código.
 
 ## Compilar
 
-Necesitas Node.js 22. Para compilar el APK también necesitas JDK 21 y el Android SDK, o puedes dejar que lo compile GitHub Actions.
+La app está en [`kotlin-app`](kotlin-app). Necesitas JDK 17 y el Android SDK, o puedes dejar que lo compile GitHub Actions.
 
 ```bash
-npm install
-npm test                 # pruebas, validación de mazos y límite de 800 líneas por archivo
-npm run build:web        # copia la web a www/
-npx serve www            # pruébala en http://localhost:3000
-npm run android:sync     # pasa www/ al proyecto Android
-cd android && ./gradlew assembleDebug   # APK de depuración
+cd kotlin-app
+./gradlew testDebugUnitTest   # pruebas: giroscopio, cola de palabras, mazos y actualizador
+./gradlew assembleDebug       # APK de depuración (paquete .debug)
 ```
 
-Cada cambio en GitHub corre las pruebas y compila un APK de depuración. Cada tag `v*` publica un Release con el APK firmado.
+Cada cambio en GitHub corre las pruebas y compila un APK de depuración privado. Los releases se publican a mano desde Actions con el workflow **Kotlin release**, firmados con la llave privada guardada en los secrets del repo.
+
+Los mazos viven en [`packs`](packs) y se validan con `npm test` (Node.js 22).
 
 ## Contribuir
 
