@@ -53,16 +53,20 @@ import com.matsukiender.diloya.ui.pressScale
 import com.matsukiender.diloya.ui.rise
 import java.util.Locale
 
-/** .status-pill de Ajustes: verde «ok» o con el degradado de la marca si se puede tocar. */
+enum class UpdateBadge { UpToDate, Available, Version }
+
+/** Botón de estado en píldora: verde al día, ámbar con versión nueva, o la versión con el degradado. */
 @Composable
-fun StatusPill(text: String, action: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+fun StatusPill(text: String, kind: UpdateBadge, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val base = if (onClick != null) modifier.pressScale(0.94f, onClick = onClick) else modifier
+    val (fg, bg) = when (kind) {
+        UpdateBadge.UpToDate -> DiloColors.Success to Modifier.background(DiloColors.Success.copy(alpha = 0.15f))
+        UpdateBadge.Available -> DiloColors.Skip to Modifier.background(DiloColors.Skip.copy(alpha = 0.18f))
+        UpdateBadge.Version -> Color.White to Modifier.background(Gradients.Brand)
+    }
     Text(
-        text, style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1,
-        color = if (action) Color.White else DiloColors.Success,
-        modifier = base.clip(Pill)
-            .then(if (action) Modifier.background(Gradients.Brand) else Modifier.background(DiloColors.Success.copy(alpha = 0.15f)))
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+        text, style = BodyStyle, fontSize = 13.6.sp, fontWeight = FontWeight.Bold, maxLines = 1, color = fg,
+        modifier = base.clip(Pill).then(bg).padding(horizontal = 12.dp, vertical = 6.dp),
     )
 }
 
@@ -112,7 +116,7 @@ fun UpdateDialog(update: UpdateController) {
                     fontSize = 25.6.sp, color = DiloColors.Text, modifier = Modifier.padding(end = 40.dp, bottom = 10.dp),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 16.dp)) {
-                    StatusPill("v${rel.version}", action = true)
+                    StatusPill("v${rel.version}", UpdateBadge.Version)
                     if (rel.prerelease) {
                         Text(
                             "Versión de prueba", style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DiloColors.Skip,

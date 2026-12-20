@@ -53,6 +53,7 @@ import com.matsukiender.diloya.ui.pressScale
 import com.matsukiender.diloya.ui.BtnKind
 import com.matsukiender.diloya.ui.DiloButton
 import com.matsukiender.diloya.ui.update.StatusPill
+import com.matsukiender.diloya.ui.update.UpdateBadge
 import com.matsukiender.diloya.ui.update.UpdateController
 
 /** ¿Hay sensor para inclinar? (isTiltUsable de la 2.0.0). */
@@ -103,15 +104,11 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
                         Text("v${remember { appVersion(context) }}", style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim)
                     }
                     Spacer(Modifier.weight(1f))
-                    // .about-status: «Actualizada» o «vX — actualizar», e «Instalada».
-                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        val rel = updater.release
-                        when {
-                            rel != null -> StatusPill("v${rel.version} — actualizar", action = true) { onDismiss(); updater.open() }
-                            updater.checking -> StatusPill("Buscando…", action = false)
-                            updater.checkedOnce -> StatusPill("Actualizada", action = false)
-                        }
-                        StatusPill("Instalada", action = false)
+                    // Un solo botón de estado: verde si está al día, ámbar si hay versión nueva.
+                    val rel = updater.release
+                    when {
+                        rel != null -> StatusPill("Actualizable ⚠️", UpdateBadge.Available) { onDismiss(); updater.open() }
+                        updater.checkedOnce -> StatusPill("Actualizado ✅", UpdateBadge.UpToDate)
                     }
                 }
 

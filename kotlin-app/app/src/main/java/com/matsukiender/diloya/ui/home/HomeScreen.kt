@@ -66,7 +66,7 @@ fun HomeScreen(
     val safe = LocalSafeArea.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val updates = remember { UpdateController(context, store, scope, preview?.takeIf { it.startsWith("update") }) }
+    val updates = remember { UpdateController(context, store, scope, if (preview == "settings:update") "update-banner" else preview?.takeIf { it.startsWith("update") }) }
     // Solo en el inicio: nunca durante una partida, y como máximo una vez al día.
     LaunchedEffect(Unit) { if (preview == null) updates.autoCheck() }
     var customs by remember { mutableStateOf(store.customDecks) }
@@ -75,7 +75,7 @@ fun HomeScreen(
     var category by rememberSaveable { mutableStateOf(Categories.ALL) }
     var sheetDeck by remember { mutableStateOf(preview?.takeIf { it.startsWith("sheet:") }?.let { id -> (builtIn + store.customDecks).firstOrNull { it.id == id.removePrefix("sheet:") } }) }
     var sheetOpen by remember { mutableStateOf(sheetDeck != null) }
-    var settingsOpen by remember { mutableStateOf(preview == "settings") }
+    var settingsOpen by remember { mutableStateOf(preview?.startsWith("settings") == true) }
     var helpOpen by remember { mutableStateOf(preview?.startsWith("help") == true) }
     var editor by remember { mutableStateOf<EditorRequest?>(if (preview?.startsWith("editor") == true) EditorRequest.Create else null) }
     var editorOpen by remember { mutableStateOf(preview?.startsWith("editor") == true) }

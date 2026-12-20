@@ -43,9 +43,10 @@ class HomeScreenshotTest {
         }
     }
 
-    private fun home(name: String, preview: String? = null) {
+    private fun home(name: String, preview: String? = null, checked: Boolean = false) {
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
+        if (checked) store.recordUpdateCheck(1L, null)
         val feedback = Feedback(app) { store.settings }
         captureRoboImage("build/screens/$name.png") {
             Frame { HomeScreen(decks, store, feedback, { _, _ -> }, preview) }
@@ -54,7 +55,8 @@ class HomeScreenshotTest {
 
     @Test fun home() = home("k-home")
     @Test fun sheet() = home("k-sheet", "sheet:peliculas")
-    @Test fun settings() = home("k-settings", "settings")
+    @Test fun settings() = home("k-settings", "settings", checked = true)
+    @Test fun settingsUpdate() = home("k-settings-update", "settings:update")
     @Test fun help1() = home("k-help1", "help:0")
     @Test fun help2() = home("k-help2", "help:1")
     @Test fun help3() = home("k-help3", "help:2")
