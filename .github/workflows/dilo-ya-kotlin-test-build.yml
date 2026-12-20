@@ -48,26 +48,40 @@ jobs:
       # Published test builds are signed with the private Dilo Ya key so the
       # in-app updater can install the next one on top. The key only lives in
       # repository secrets; without them this step stops before publishing.
+      # Published test builds are signed with the private Dilo Ya key so the
+      # in-app updater can install the next one on top. The key only lives in
+      # repository secrets. On a push this only checks that the key works and
+      # prints its public fingerprint; publishing stops if the key is missing.
       - name: Build signed beta APK
-        if: github.event_name == 'workflow_dispatch'
         working-directory: kotlin-app
         env:
           DILOYA_KEYSTORE_BASE64: ${{ secrets.DILOYA_KEYSTORE_BASE64 }}
           DILOYA_KEYSTORE_PASSWORD: ${{ secrets.DILOYA_KEYSTORE_PASSWORD }}
           DILOYA_KEY_ALIAS: ${{ secrets.DILOYA_KEY_ALIAS }}
           DILOYA_KEY_PASSWORD: ${{ secrets.DILOYA_KEY_PASSWORD }}
+          EVENT: ${{ github.event_name }}
         run: |
           if [ -z "$DILOYA_KEYSTORE_BASE64" ]; then
-            echo "::error::The Dilo Ya signing key is not in the repository secrets yet. Nothing was published."
-            exit 1
+            if [ "$EVENT" = "workflow_dispatch" ]; then
+              echo "::error::The Dilo Ya signing key is not in the repository secrets yet. Nothing was published."
+              exit 1
+            fi
+            echo "No signing key in secrets; skipping the signed build."
+            exit 0
           fi
           echo "$DILOYA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/diloya.jks"
           export DILOYA_KEYSTORE="$RUNNER_TEMP/diloya.jks"
           sh gradlew assembleBeta --stacktrace
           rm -f "$RUNNER_TEMP/diloya.jks"
-          rm -rf ../dist && mkdir -p ../dist
-          cp app/build/outputs/apk/beta/*.apk "../dist/DiloYa-v${VERSION}.apk"
-          cd ../dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256"
+          apk=$(ls app/build/outputs/apk/beta/*.apk)
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$signer" verify --print-certs "$apk" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          "$ANDROID_HOME"/build-tools/*/aapt2 dump badging "$apk" 2>/dev/null | head -1 || true
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            rm -rf ../dist && mkdir -p ../dist
+            cp "$apk" "../dist/DiloYa-v${VERSION}.apk"
+            cd ../dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256"
+          fi
       - name: Publish prerelease
         if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
