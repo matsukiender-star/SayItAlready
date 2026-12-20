@@ -1,0 +1,113 @@
+name: Kotlin test build
+
+on:
+  push:
+    branches:
+      - muse/dilo-ya-kotlin-3.0.0
+  # The prerelease is only published when someone runs this by hand.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  VERSION: 3.0.0-rc6
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Copy Gradle wrapper from android
+        run: |
+          cp android/gradlew kotlin-app/gradlew
+          mkdir -p kotlin-app/gradle/wrapper
+          cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
+          cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
+          chmod +x kotlin-app/gradlew
+      - name: Unit tests
+        working-directory: kotlin-app
+        run: sh gradlew testDebugUnitTest --stacktrace
+      - name: Build debug APK
+        working-directory: kotlin-app
+        run: sh gradlew assembleDebug --stacktrace
+      - name: Rename APK and write checksum
+        run: |
+          mkdir -p dist
+          cp kotlin-app/app/build/outputs/apk/debug/*.apk "dist/DiloYa-v${VERSION}.apk"
+          cd dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dilo-ya-kotlin-debug
+          path: dist/
+          retention-days: 3
+      # Published test builds are signed with the private Dilo Ya key so the
+      # in-app updater can install the next one on top. The key only lives in
+      # repository secrets; without them this step stops before publishing.
+      # Published test builds are signed with the private Dilo Ya key so the
+      # in-app updater can install the next one on top. The key only lives in
+      # repository secrets. On a push this only checks that the key works and
+      # prints its public fingerprint; publishing stops if the key is missing.
+      - name: Build signed beta APK
+        working-directory: kotlin-app
+        env:
+          DILOYA_KEYSTORE_BASE64: ${{ secrets.DILOYA_KEYSTORE_BASE64 }}
+          DILOYA_KEYSTORE_PASSWORD: ${{ secrets.DILOYA_KEYSTORE_PASSWORD }}
+          DILOYA_KEY_ALIAS: ${{ secrets.DILOYA_KEY_ALIAS }}
+          DILOYA_KEY_PASSWORD: ${{ secrets.DILOYA_KEY_PASSWORD }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -z "$DILOYA_KEYSTORE_BASE64" ]; then
+            if [ "$EVENT" = "workflow_dispatch" ]; then
+              echo "::error::The Dilo Ya signing key is not in the repository secrets yet. Nothing was published."
+              exit 1
+            fi
+            echo "No signing key in secrets; skipping the signed build."
+            exit 0
+          fi
+          echo "$DILOYA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/diloya.jks"
+          export DILOYA_KEYSTORE="$RUNNER_TEMP/diloya.jks"
+          sh gradlew assembleBeta --stacktrace
+          rm -f "$RUNNER_TEMP/diloya.jks"
+          ls -la app/build/outputs/apk/beta/
+          apk=$(ls app/build/outputs/apk/beta/*.apk | head -1)
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          echo "Using $tools"
+          "${tools}apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1 || { cat /tmp/certs.txt; exit 1; }
+          grep -E "certificate (DN|SHA-256)" /tmp/certs.txt
+          "${tools}aapt2" dump badging "$apk" | head -1
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            rm -rf ../dist && mkdir -p ../dist
+            cp "$apk" "../dist/DiloYa-v${VERSION}.apk"
+            cd ../dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256"
+          fi
+      - name: Publish prerelease
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: ¡Dilo Ya! v${{ env.VERSION }}
+          prerelease: true
+          make_latest: false
+          files: |
+            dist/DiloYa-v${{ env.VERSION }}.apk
+            dist/DiloYa-v${{ env.VERSION }}.apk.sha256
+          body: |
+            ## ¡Dilo Ya! v${{ env.VERSION }} (versión de prueba en Kotlin)
+
+            Quinta versión de prueba de la 3.0.0. Es la primera que llega por el actualizador desde la rc4.
+
+            ### Qué hay de nuevo desde la rc4
+            - En Ajustes, la etiqueta de arriba ahora es un solo botón: «Actualizado ✅» cuando estás al día, o «Actualizable ⚠️» cuando hay una versión nueva. Al tocarlo se abre la actualización.
+
+            ### Cómo instalar
+            1. Si tienes la rc4 con «Recibir versiones de prueba» encendido, abre Ajustes y toca «Buscar actualización», o espera el aviso en el inicio.
+            2. Toca **Actualizar**. Android abre su instalador: toca **Actualizar** otra vez.
+            3. Si no tienes la rc4, descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo e instálalo. Se instala aparte de la 2.0.0.
+
+            Para revisar la descarga, el archivo .sha256 trae su huella SHA-256. Requiere Android 7.0 o superior.

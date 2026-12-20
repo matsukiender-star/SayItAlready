@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const MAX_LINES = 800;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DIRS = ['js', 'css', 'scripts', 'tests', 'android/app/src/main/java', '.github/workflows'];
-const EXTENSIONS = new Set(['.js', '.mjs', '.css', '.html', '.java', '.yml']);
-const IGNORED = ['js/vendor/']; // código de terceros
+const DIRS = ['scripts', 'kotlin-app/app/src', '.github/workflows'];
+const EXTENSIONS = new Set(['.mjs', '.kt', '.kts', '.yml']);
+const IGNORED = [];
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>

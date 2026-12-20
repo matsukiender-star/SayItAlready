@@ -1,0 +1,74 @@
+name: Kotlin screenshots
+
+# Captures the Kotlin home screen and the 2.0.0 web home at the same phone
+# size, so both can be compared side by side. Nothing is published.
+on:
+  push:
+    branches:
+      - muse/dilo-ya-kotlin-3.0.0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Copy Gradle wrapper from android
+        run: |
+          cp android/gradlew kotlin-app/gradlew
+          mkdir -p kotlin-app/gradle/wrapper
+          cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
+          cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
+          chmod +x kotlin-app/gradlew
+      - name: Kotlin screenshots
+        working-directory: kotlin-app
+        continue-on-error: true
+        run: sh gradlew recordRoborazziDebug --tests '*ScreenshotTest*' --stacktrace
+      - name: 2.0.0 web screenshots
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+          git worktree add /tmp/web v2.0.0
+          python3 -m http.server 8000 -d /tmp/web > /dev/null 2>&1 &
+          sleep 2
+          mkdir -p shots
+          shot() { # name width height budget path
+            google-chrome --headless=new --no-sandbox --hide-scrollbars \
+              --window-size=$2,$3 --force-device-scale-factor=2.625 \
+              --virtual-time-budget=$4 \
+              --screenshot="$PWD/shots/$1.png" "http://localhost:8000/$5" 2>/dev/null
+          }
+          shot w-home 412 915 6000 'index.html'
+          shot w-sheet 412 915 6000 'index.html?view=deck&deck=peliculas'
+          shot w-settings 412 915 6000 'index.html?view=settings'
+          shot w-help1 412 915 6000 'index.html?view=help'
+          shot w-editor 412 915 6000 'index.html?view=edit'
+          shot w-countdown 915 412 1300 'game.html?deck=anime&difficulty=2'
+          shot w-playing 915 412 7000 'game.html?deck=anime&difficulty=2'
+      - name: Collect
+        run: |
+          mkdir -p shots
+          find kotlin-app -path '*build/screens/*.png' -exec cp {} shots/ \;
+          find kotlin-app -path '*outputs/roborazzi/*.png' -exec cp {} shots/ \;
+          ls -la shots
+      - name: Print screenshots into the log
+        run: |
+          command -v convert > /dev/null || sudo apt-get install -y -qq imagemagick > /dev/null
+          for f in shots/*.png; do
+            n=$(basename "$f" .png)
+            convert "$f" -resize 600x -quality 85 "/tmp/$n.jpg"
+            base64 -w 4000 "/tmp/$n.jpg" | sed "s/^/SHOT $n /"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dilo-ya-screens
+          path: shots/
+          retention-days: 3

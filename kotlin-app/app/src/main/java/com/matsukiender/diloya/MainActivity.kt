@@ -1,0 +1,136 @@
+package com.matsukiender.diloya
+
+import android.app.Activity
+import android.content.pm.ActivityInfo
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import com.matsukiender.diloya.audio.Feedback
+import com.matsukiender.diloya.data.ControlMode
+import com.matsukiender.diloya.data.Deck
+import com.matsukiender.diloya.data.DeckParser
+import com.matsukiender.diloya.data.Store
+import com.matsukiender.diloya.game.PlayedWord
+import com.matsukiender.diloya.ui.DiloTheme
+import com.matsukiender.diloya.ui.LocalMotion
+import com.matsukiender.diloya.ui.LocalSafeArea
+import com.matsukiender.diloya.ui.MeshBackground
+import com.matsukiender.diloya.ui.SafeArea
+import com.matsukiender.diloya.ui.animationsDisabled
+import com.matsukiender.diloya.ui.game.GameScreen
+import com.matsukiender.diloya.ui.game.SummaryScreen
+import com.matsukiender.diloya.ui.home.HomeScreen
+import com.matsukiender.diloya.ui.home.tiltAvailable
+
+/** Las «páginas» de la 2.0.0: index.html y game.html (partida y resumen). */
+private sealed interface Screen {
+    data object Home : Screen
+    data class Game(val deck: Deck, val difficulty: Int, val mode: ControlMode, val round: Int) : Screen
+    data class Summary(val deck: Deck, val difficulty: Int, val mode: ControlMode, val results: List<PlayedWord>) : Screen
+}
+
+class MainActivity : ComponentActivity() {
+    private val insets = mutableStateOf(WindowInsetsCompat.CONSUMED)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        val decks = DeckParser.loadAll(this)
+        val store = Store(this)
+        val feedback = Feedback(this) { store.settings }
+        // env(safe-area-inset-*): se leen de la ventana directamente.
+        ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, w ->
+            insets.value = w
+            ViewCompat.onApplyWindowInsets(v, w)
+        }
+        setContent {
+            val density = LocalDensity.current
+            val bars = insets.value.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val safe = with(density) { SafeArea(bars.top.toDp(), bars.bottom.toDp(), bars.left.toDp(), bars.right.toDp()) }
+            CompositionLocalProvider(LocalSafeArea provides safe, LocalMotion provides !animationsDisabled()) {
+                DiloTheme { DiloYaApp(decks, store, feedback) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback) {
+    var screen by remember { mutableStateOf<Screen>(Screen.Home) }
+    val inGame = screen is Screen.Game
+    val context = LocalContext.current
+
+    // Partida: horizontal, pantalla encendida y sin barras (lockLandscape, keepAwake, setImmersive).
+    val activity = context as? Activity
+    DisposableEffect(inGame) {
+        val window = activity?.window
+        activity?.requestedOrientation =
+            if (inGame) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        if (window != null) {
+            val bars = WindowCompat.getInsetsController(window, window.decorView)
+            if (inGame) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                bars.hide(WindowInsetsCompat.Type.systemBars())
+            } else {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                bars.show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+        onDispose { }
+    }
+
+    // Un solo fondo para toda la app: entre pantallas nunca queda un cuadro vacío.
+    MeshBackground(animated = screen !is Screen.Game) {
+        AnimatedContent(
+            targetState = screen,
+            transitionSpec = { fadeIn(tween(250)) togetherWith fadeOut(tween(250)) },
+            contentKey = { s -> if (s is Screen.Game) "game-${s.round}" else s::class.simpleName },
+            label = "pantallas",
+        ) { current ->
+            when (current) {
+                Screen.Home -> HomeScreen(decks, store, feedback, onPlay = { deck, difficulty ->
+                    var mode = store.settings.controlMode
+                    if (mode == ControlMode.GYRO && !tiltAvailable(context)) mode = ControlMode.TOUCH // sin sensor → botones
+                    screen = Screen.Game(deck, difficulty, mode, 0)
+                })
+                is Screen.Game -> GameScreen(
+                    deck = current.deck,
+                    difficulty = current.difficulty,
+                    controlMode = current.mode,
+                    settings = store.settings,
+                    feedback = feedback,
+                    onRoundEnd = { results -> screen = Screen.Summary(current.deck, current.difficulty, current.mode, results) },
+                    onHome = { screen = Screen.Home },
+                )
+                is Screen.Summary -> SummaryScreen(
+                    deck = current.deck,
+                    results = current.results,
+                    feedback = feedback,
+                    onReplay = { screen = Screen.Game(current.deck, current.difficulty, current.mode, System.identityHashCode(current) + 1) },
+                    onHome = { screen = Screen.Home },
+                )
+            }
+        }
+    }
+}

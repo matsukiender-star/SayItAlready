@@ -1,50 +1,41 @@
 name: CI
 
-# Valida los mazos, corre las pruebas y compila un APK de depuración en cada cambio.
+# Kotlin app: unit tests (gyroscope, word queue, decks and the updater) and a
+# private debug APK on every change. Nothing is published here.
 on:
   push:
     branches: ['**']
     tags-ignore: ['v*']
   pull_request:
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Pruebas del giroscopio y validación de mazos
-        run: npm test
+permissions:
+  contents: read
 
-  android-debug:
-    needs: test
+jobs:
+  kotlin:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-          cache: gradle
-      - run: npm ci
-      - run: npm run android:sync
-      - name: Compilar APK de depuración
-        working-directory: android
+          java-version: '17'
+      - name: Copy Gradle wrapper from android
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp android/gradlew kotlin-app/gradlew
+          mkdir -p kotlin-app/gradle/wrapper
+          cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
+          cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
+          chmod +x kotlin-app/gradlew
+      - name: Unit tests
+        working-directory: kotlin-app
+        run: sh gradlew testDebugUnitTest --stacktrace
+      - name: Build debug APK
+        working-directory: kotlin-app
+        run: sh gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: DiloYa-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
+          path: kotlin-app/app/build/outputs/apk/debug/*.apk
+          retention-days: 3

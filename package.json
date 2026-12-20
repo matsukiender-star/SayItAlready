@@ -1,21 +1,16 @@
 {
   "name": "dilo-ya",
-  "version": "2.1.0-rc2",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "¡Dilo Ya! — juego de adivinar palabras con el teléfono en la frente (Android + PWA).",
+  "description": "¡Dilo Ya! — juego de adivinar palabras con el teléfono en la frente (Android, Kotlin). Node solo genera y valida los mazos y la wiki.",
   "license": "MIT",
   "scripts": {
-    "fonts": "node scripts/copy-fonts.mjs",
-    "build:web": "node scripts/build-web.mjs",
     "build:packs": "node scripts/decks-src/build-packs.mjs",
     "validate": "node scripts/validate-packs.mjs",
-    "test": "node --test tests/*.test.mjs && node scripts/validate-packs.mjs && node scripts/check-file-size.mjs",
+    "test": "node scripts/validate-packs.mjs && node scripts/check-file-size.mjs",
     "check:size": "node scripts/check-file-size.mjs",
-    "icons": "node scripts/generate-icons.mjs",
-    "serve": "npx serve www -l 3000",
-    "android:sync": "npm run build:web && npx cap sync android",
-    "android:open": "npx cap open android"
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.1",

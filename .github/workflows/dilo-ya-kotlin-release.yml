@@ -1,0 +1,97 @@
+name: Kotlin release
+
+# Final Dilo Ya releases from the Kotlin app: real package name, signed with
+# the private key from repository secrets. A push to the Kotlin branch, or a
+# manual run with publish=false, only builds and checks the signature.
+# Only a manual run with publish=true publishes.
+on:
+  push:
+    branches:
+      - muse/dilo-ya-kotlin-3.0.0
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the GitHub release
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  VERSION: 3.0.0
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Copy Gradle wrapper from android
+        run: |
+          cp android/gradlew kotlin-app/gradlew
+          mkdir -p kotlin-app/gradle/wrapper
+          cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
+          cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
+          chmod +x kotlin-app/gradlew
+      - name: Check the version matches
+        run: grep -q "versionName = \"${VERSION}\"" kotlin-app/app/build.gradle.kts
+      - name: Unit tests
+        working-directory: kotlin-app
+        run: sh gradlew testDebugUnitTest --stacktrace
+      - name: Build signed release APK
+        working-directory: kotlin-app
+        env:
+          DILOYA_KEYSTORE_BASE64: ${{ secrets.DILOYA_KEYSTORE_BASE64 }}
+          DILOYA_KEYSTORE_PASSWORD: ${{ secrets.DILOYA_KEYSTORE_PASSWORD }}
+          DILOYA_KEY_ALIAS: ${{ secrets.DILOYA_KEY_ALIAS }}
+          DILOYA_KEY_PASSWORD: ${{ secrets.DILOYA_KEY_PASSWORD }}
+        run: |
+          if [ -z "$DILOYA_KEYSTORE_BASE64" ]; then
+            echo "::error::The Dilo Ya signing key is not in the repository secrets."
+            exit 1
+          fi
+          echo "$DILOYA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/diloya.jks"
+          export DILOYA_KEYSTORE="$RUNNER_TEMP/diloya.jks"
+          sh gradlew assembleRelease --stacktrace
+          rm -f "$RUNNER_TEMP/diloya.jks"
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "${tools}apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1 || { cat /tmp/certs.txt; exit 1; }
+          grep -E "certificate (DN|SHA-256)" /tmp/certs.txt
+          "${tools}aapt2" dump badging "$apk" | head -1
+          rm -rf ../dist && mkdir -p ../dist
+          cp "$apk" "../dist/DiloYa-v${VERSION}.apk"
+          cd ../dist && sha256sum "DiloYa-v${VERSION}.apk" > "DiloYa-v${VERSION}.apk.sha256" && cat *.sha256
+      - name: Publish release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: ¡Dilo Ya! v${{ env.VERSION }}
+          prerelease: false
+          make_latest: true
+          files: |
+            dist/DiloYa-v${{ env.VERSION }}.apk
+            dist/DiloYa-v${{ env.VERSION }}.apk.sha256
+          body: |
+            ## ¡Dilo Ya! v${{ env.VERSION }}
+
+            Dilo Ya reescrito en Kotlin. Se ve igual que la 2.0.0, pero ya es una app nativa y no una página web adentro de una app, así que va mucho más fluido.
+
+            ### Qué hay de nuevo
+            - Las mismas pantallas, mazos y efectos de la 2.0.0, sin el lag.
+            - Se actualiza desde la app: avisa en el inicio cuando hay versión nueva, revisa la descarga con su huella sha256 y la instala con el instalador de Android. En Ajustes puedes apagarlo.
+            - Sigue funcionando sin internet. La única conexión es para buscar actualizaciones.
+            - Compartir con código QR queda en reparación hasta la 3.2.0. Mientras tanto, pasa tus mazos copiando su JSON.
+
+            ### Antes de instalar (solo esta vez)
+            1. Si hiciste mazos propios en la 2.0.0, ábrelos en el editor, ve a la pestaña JSON y copia el texto a una nota. Después lo pegas en la pestaña JSON de la 3.0.0.
+            2. Desinstala la 2.0.0 y cualquier versión de prueba. La 3.0.0 se firma con una llave nueva y Android no deja instalarla encima. Los favoritos y ajustes de la 2.0.0 no pasan a la nueva.
+            3. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo, ábrelo y permite «Instalar apps desconocidas» si Android lo pide.
+
+            Desde esta versión, las siguientes llegan desde la misma app. El archivo .sha256 trae la huella SHA-256 de la descarga. Requiere Android 7.0 o superior.
