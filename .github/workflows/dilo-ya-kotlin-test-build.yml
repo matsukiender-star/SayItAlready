@@ -73,10 +73,13 @@ jobs:
           export DILOYA_KEYSTORE="$RUNNER_TEMP/diloya.jks"
           sh gradlew assembleBeta --stacktrace
           rm -f "$RUNNER_TEMP/diloya.jks"
-          apk=$(ls app/build/outputs/apk/beta/*.apk)
-          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-          "$signer" verify --print-certs "$apk" | grep -E "Signer #1 certificate (DN|SHA-256)"
-          "$ANDROID_HOME"/build-tools/*/aapt2 dump badging "$apk" 2>/dev/null | head -1 || true
+          ls -la app/build/outputs/apk/beta/
+          apk=$(ls app/build/outputs/apk/beta/*.apk | head -1)
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          echo "Using $tools"
+          "${tools}apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1 || { cat /tmp/certs.txt; exit 1; }
+          grep -E "certificate (DN|SHA-256)" /tmp/certs.txt
+          "${tools}aapt2" dump badging "$apk" | head -1
           if [ "$EVENT" = "workflow_dispatch" ]; then
             rm -rf ../dist && mkdir -p ../dist
             cp "$apk" "../dist/DiloYa-v${VERSION}.apk"
