@@ -118,7 +118,7 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
                 Column(Modifier.padding(top = 20.dp)) {
                     SectionTitle(t("Idioma", "Language"))
                     Segmented(
-                        listOf(Lang.ES to "🇲🇽 Español", Lang.EN to "🇺🇸 English"), s.language,
+                        listOf(Lang.ES to "🇲🇽 Español", Lang.EN to "🇺🇸 English"), Lang.code,
                         { v -> update { it.copy(language = v) }; Lang.code = v },
                     )
                     Text(

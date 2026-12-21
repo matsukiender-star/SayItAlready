@@ -2,7 +2,7 @@
   "id": "banderas",
   "name": "Banderas del mundo",
   "description": "Tus amigos ven la bandera y te dan pistas del país. El primer mazo con imágenes.",
-  "icon": "🏳️",
+  "icon": "🌍",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #12c2e9, #c471ed)",
   "words": [
