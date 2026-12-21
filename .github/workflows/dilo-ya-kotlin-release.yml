@@ -1,13 +1,15 @@
 name: Kotlin release
 
-# Final Dilo Ya releases from the Kotlin app: real package name, signed with
-# the private key from repository secrets. A push to the Kotlin branch, or a
-# manual run with publish=false, only builds and checks the signature.
-# Only a manual run with publish=true publishes.
+# Dilo Ya releases from the Kotlin app: real package name, signed with the
+# private key from repository secrets. A push to a release branch, or a manual
+# run with publish=false, only builds and checks the signature. Only a manual
+# run with publish=true publishes. A VERSION with "-rc" is published as a
+# prerelease, so it only reaches phones with «Recibir versiones de prueba» on.
 on:
   push:
     branches:
       - muse/dilo-ya-kotlin-3.0.0
+      - dilo-ya-3.1.0
   workflow_dispatch:
     inputs:
       publish:
@@ -19,7 +21,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.0.0
+  VERSION: 3.1.0-rc1
 
 jobs:
   release:
@@ -73,25 +75,19 @@ jobs:
           tag_name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
           name: ¡Dilo Ya! v${{ env.VERSION }}
-          prerelease: false
-          make_latest: true
+          prerelease: ${{ contains(env.VERSION, '-') }}
+          make_latest: ${{ !contains(env.VERSION, '-') }}
           files: |
             dist/DiloYa-v${{ env.VERSION }}.apk
             dist/DiloYa-v${{ env.VERSION }}.apk.sha256
           body: |
             ## ¡Dilo Ya! v${{ env.VERSION }}
 
-            Dilo Ya reescrito en Kotlin. Se ve igual que la 2.0.0, pero ya es una app nativa y no una página web adentro de una app, así que va mucho más fluido.
+            ${{ contains(env.VERSION, '-') && '> Versión de prueba. Solo les llega a quienes tienen encendido «Recibir versiones de prueba» en Ajustes.' || '' }}
 
             ### Qué hay de nuevo
-            - Las mismas pantallas, mazos y efectos de la 2.0.0, sin el lag.
-            - Se actualiza desde la app: avisa en el inicio cuando hay versión nueva, revisa la descarga con su huella sha256 y la instala con el instalador de Android. En Ajustes puedes apagarlo.
-            - Sigue funcionando sin internet. La única conexión es para buscar actualizaciones.
-            - Compartir con código QR queda en reparación hasta la 3.2.0. Mientras tanto, pasa tus mazos copiando su JSON.
+            - **Inglés:** en Ajustes → Idioma puedes cambiar la app a inglés. Cambia al instante. Los mazos siguen en español.
+            - **Cartas con imagen:** ahora una carta puede traer imagen junto a la palabra, sin internet.
+            - **Mazo nuevo, Banderas del mundo:** 25 banderas para que tus amigos te den pistas del país.
 
-            ### Antes de instalar (solo esta vez)
-            1. Si hiciste mazos propios en la 2.0.0, ábrelos en el editor, ve a la pestaña JSON y copia el texto a una nota. Después lo pegas en la pestaña JSON de la 3.0.0.
-            2. Desinstala la 2.0.0 y cualquier versión de prueba. La 3.0.0 se firma con una llave nueva y Android no deja instalarla encima. Los favoritos y ajustes de la 2.0.0 no pasan a la nueva.
-            3. Descarga **DiloYa-v${{ env.VERSION }}.apk** de abajo, ábrelo y permite «Instalar apps desconocidas» si Android lo pide.
-
-            Desde esta versión, las siguientes llegan desde la misma app. El archivo .sha256 trae la huella SHA-256 de la descarga. Requiere Android 7.0 o superior.
+            Se actualiza encima de la 3.0.0 desde la misma app, sin desinstalar nada. El archivo .sha256 trae la huella SHA-256 de la descarga. Requiere Android 7.0 o superior.

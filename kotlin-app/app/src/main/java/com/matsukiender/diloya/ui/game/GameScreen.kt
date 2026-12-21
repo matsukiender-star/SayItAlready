@@ -298,7 +298,7 @@ fun GameScreen(
         PauseButton(
             Modifier.align(Alignment.TopEnd).padding(top = 12.dp + safe.top, end = max(14.dp, safe.right))
                 .pressScale(0.88f) { togglePause() }.size(46.dp)
-                .semantics { contentDescription = t("Pausa", "Pause") },
+                .then(t("Pausa", "Pause").let { l -> Modifier.semantics { contentDescription = l } }),
         )
         PauseOverlay(paused, onResume = { paused = false }, onQuit = { state = GameState.ENDED; onHome() })
         TimesUpOverlay(timesUp)

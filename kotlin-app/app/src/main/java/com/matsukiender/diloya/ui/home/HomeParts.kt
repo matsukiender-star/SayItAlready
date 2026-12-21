@@ -276,7 +276,7 @@ fun SearchBox(query: String, onQuery: (String) -> Unit, modifier: Modifier = Mod
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
                 modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }
-                    .semantics { contentDescription = t("Buscar mazos", "Search decks") },
+                    .then(t("Buscar mazos", "Search decks").let { l -> Modifier.semantics { contentDescription = l } }),
             )
         }
         if (query.isNotEmpty()) {

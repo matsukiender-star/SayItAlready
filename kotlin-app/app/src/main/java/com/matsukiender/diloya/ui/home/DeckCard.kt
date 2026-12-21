@@ -126,7 +126,7 @@ fun DeckCard(
                 val edge = Path().apply { op(outer, inner, PathOperation.Difference) }
                 drawPath(edge, Color.White.copy(alpha = 0.25f))
             }
-            .semantics { role = Role.Button; contentDescription = "${deck.name}, ${wordsCount(deck.words.size)}" },
+            .then("${deck.name}, ${wordsCount(deck.words.size)}".let { l -> Modifier.semantics { role = Role.Button; contentDescription = l } }),
     ) {
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Text(
@@ -185,7 +185,7 @@ private fun FavoriteStar(active: Boolean, onToggle: () -> Unit, modifier: Modifi
                 if (pops > 0) { scaleX = s; scaleY = s; rotationZ = r }
             }
             .size(34.dp).clip(CircleShape).background(bg)
-            .semantics { contentDescription = if (active) t("Quitar de favoritos", "Remove from favorites") else t("Agregar a favoritos", "Add to favorites"); role = Role.Button },
+            .then((if (active) t("Quitar de favoritos", "Remove from favorites") else t("Agregar a favoritos", "Add to favorites")).let { l -> Modifier.semantics { contentDescription = l; role = Role.Button } }),
         contentAlignment = Alignment.Center,
     ) {
         Text(
