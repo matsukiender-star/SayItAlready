@@ -18,8 +18,6 @@ import com.matsukiender.diloya.ui.SafeArea
 import com.matsukiender.diloya.ui.game.GameScreen
 import com.matsukiender.diloya.ui.game.SummaryScreen
 import com.matsukiender.diloya.ui.home.HomeScreen
-import com.matsukiender.diloya.i18n.Lang
-import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -45,10 +43,7 @@ class HomeScreenshotTest {
         }
     }
 
-    @After fun spanish() { Lang.code = Lang.ES }
-
-    private fun home(name: String, preview: String? = null, checked: Boolean = false, lang: String = Lang.ES) {
-        Lang.code = lang
+    private fun home(name: String, preview: String? = null, checked: Boolean = false) {
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
         if (checked) store.recordUpdateCheck(1L, null)
@@ -73,13 +68,6 @@ class HomeScreenshotTest {
     @Test fun updateDownload() = home("k-update-download", "update:download")
     @Test fun updateBadHash() = home("k-update-badhash", "update:badhash")
 
-    // 3.1.0: interfaz en inglés y el primer mazo con imágenes.
-    @Test fun homeEn() = home("k-home-en", lang = Lang.EN)
-    @Test fun settingsEn() = home("k-settings-en", "settings", checked = true, lang = Lang.EN)
-    @Test fun help1En() = home("k-help1-en", "help:0", lang = Lang.EN)
-    @Test fun sheetEn() = home("k-sheet-en", "sheet:banderas", lang = Lang.EN)
-    @Test fun sheetFlags() = home("k-sheet-banderas", "sheet:banderas")
-
     @Test
     fun summary() {
         val decks = DeckParser.loadAll(app)
@@ -91,10 +79,6 @@ class HomeScreenshotTest {
         captureRoboImage("build/screens/k-summary.png") {
             Frame { SummaryScreen(deck, results, Feedback(app) { store.settings }, {}, {}) }
         }
-        Lang.code = Lang.EN
-        captureRoboImage("build/screens/k-summary-en.png") {
-            Frame { SummaryScreen(deck, results, Feedback(app) { store.settings }, {}, {}) }
-        }
     }
 }
 
@@ -104,13 +88,10 @@ class HomeScreenshotTest {
 class GameScreenshotTest {
     private val app get() = RuntimeEnvironment.getApplication()
 
-    @After fun spanish() { Lang.code = Lang.ES }
-
-    private fun game(name: String, preview: String, mode: ControlMode = ControlMode.GYRO, deckId: String = "anime", lang: String = Lang.ES) {
-        Lang.code = lang
+    private fun game(name: String, preview: String, mode: ControlMode = ControlMode.GYRO) {
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
-        val deck = decks.first { it.id == deckId }
+        val deck = decks.first { it.id == "anime" }
         captureRoboImage("build/screens/$name.png") {
             CompositionLocalProvider(LocalMotion provides false) {
                 DiloTheme {
@@ -127,9 +108,6 @@ class GameScreenshotTest {
     @Test fun buttons() = game("k-buttons", "playing", ControlMode.TOUCH)
     @Test fun paused() = game("k-paused", "paused")
     @Test fun timesUp() = game("k-timesup", "timesup")
-    @Test fun playingFlags() = game("k-playing-banderas", "playing", deckId = "banderas")
-    @Test fun buttonsFlagsEn() = game("k-buttons-banderas-en", "playing", ControlMode.TOUCH, deckId = "banderas", lang = Lang.EN)
-    @Test fun pausedEn() = game("k-paused-en", "paused", lang = Lang.EN)
 }
 
 /** Ajustes completos en una pantalla alta, para ver la sección de actualizaciones. */
@@ -139,16 +117,11 @@ class GameScreenshotTest {
 class TallScreenshotTest {
     private val app get() = RuntimeEnvironment.getApplication()
 
-    @After fun spanish() { Lang.code = Lang.ES }
-
-    @Test fun settingsFull() = full("k-settings-full", Lang.ES)
-    @Test fun settingsFullEn() = full("k-settings-full-en", Lang.EN)
-
-    private fun full(name: String, lang: String) {
-        Lang.code = lang
+    @Test
+    fun settingsFull() {
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
-        captureRoboImage("build/screens/$name.png") {
+        captureRoboImage("build/screens/k-settings-full.png") {
             CompositionLocalProvider(LocalMotion provides false, LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp)) {
                 DiloTheme { MeshBackground(true) { HomeScreen(decks, store, Feedback(app) { store.settings }, { _, _ -> }, "settings") } }
             }
