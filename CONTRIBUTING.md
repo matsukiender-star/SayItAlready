@@ -11,21 +11,21 @@
 ## Preparar el proyecto
 
 ```bash
-npm install
-npm test
-npm run build:web && npx serve www
+cd kotlin-app
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
 ```
 
 Los detalles están en la wiki: [Desarrollo](https://github.com/matsukiender-star/SayItAlready/wiki/Desarrollo).
 
 ## Reglas del código
 
-- **Una responsabilidad por archivo.** Cada componente tiene su carpeta con lógica (`.js`), plantilla (`.template.js`) y estilos (`.css`) por separado.
+- **Una responsabilidad por archivo**, en Kotlin con Jetpack Compose.
 - **Máximo 800 líneas por archivo.** `npm test` falla si alguno se pasa.
-- **Sin frameworks ni bundler:** JavaScript con módulos ES, Web Components y CSS.
+- **Todo dentro del APK y sin internet**, salvo el actualizador. Nada se descarga después.
 - **Interfaz en español latino**, con acentos y signos de apertura (¡ ¿).
-- **Animaciones solo con `transform` y `opacity`**, respetando `prefers-reduced-motion`.
-- **La lógica pura va en `js/models/`** y lleva pruebas en `tests/`.
+- **Animaciones que respetan** el ajuste de Android para quitarlas.
+- **La lógica pura va en `game/`, `data/` o `update/`** y lleva pruebas en `kotlin-app/app/src/test/`.
 
 ## Mazos
 
@@ -38,7 +38,7 @@ Los detalles están en la wiki: [Desarrollo](https://github.com/matsukiender-sta
 
 1. Crea una rama desde `main`.
 2. Haz commits pequeños con mensajes claros en español.
-3. Corre `npm test` y prueba la app en el navegador, y si puedes en un Android.
+3. Corre `./gradlew testDebugUnitTest` en `kotlin-app` y prueba la app en un Android.
 4. Describe qué cambiaste y por qué. Si cambia la interfaz, agrega una captura.
 
 ## Código de conducta
