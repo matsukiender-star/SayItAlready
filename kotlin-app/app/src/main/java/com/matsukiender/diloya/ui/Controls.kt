@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -173,7 +174,7 @@ fun CloseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .clip(CircleShape)
             .background(Color.White.copy(alpha = 0.1f))
             .clickable(source, null, onClick = onClick)
-            .semantics { contentDescription = "Cerrar"; role = Role.Button },
+            .semantics { contentDescription = t("Cerrar", "Close"); role = Role.Button },
         contentAlignment = Alignment.Center,
     ) { StrokeIcon(DiloIcons.Close, 20.dp, DiloColors.Text) }
 }

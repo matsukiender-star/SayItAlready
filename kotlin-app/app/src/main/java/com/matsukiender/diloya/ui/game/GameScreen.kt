@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.game
 
+import com.matsukiender.diloya.i18n.t
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -39,6 +40,10 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.produceState
+import com.matsukiender.diloya.data.DeckImages
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -90,6 +95,13 @@ fun GameScreen(
     val duration = settings.timerDuration
     val queue = remember { WordQueue(deck.words, difficulty) }
     val stage = remember { WordStageState() }
+    // Imágenes de las cartas: se decodifican fuera del hilo principal durante la
+    // cuenta 3-2-1; en las capturas de prueba, al momento.
+    val imgContext = LocalContext.current
+    val images by produceState(
+        initialValue = if (preview != null || deck.words.none { it.image != null }) DeckImages.load(imgContext, deck) else emptyMap(),
+        deck,
+    ) { if (value.isEmpty() && deck.words.any { it.image != null }) value = withContext(Dispatchers.IO) { DeckImages.load(imgContext, deck) } }
     val skipCountdown = preview != null && preview != "countdown"
     var state by remember { mutableStateOf(if (skipCountdown) GameState.PLAYING else GameState.COUNTDOWN) }
     var paused by remember { mutableStateOf(preview == "paused") }
@@ -109,7 +121,7 @@ fun GameScreen(
     var cdFinal by remember { mutableStateOf(false) }
     var cdTick by remember { mutableIntStateOf(0) }
     var cdHidden by remember { mutableStateOf(skipCountdown) }
-    if (skipCountdown) remember { stage.show(queue.current); true }
+    if (skipCountdown) remember { stage.show(queue.currentWord); true }
     if (preview == "timesup") remember { timesUp = true; true }
 
     val tilt = remember(controlMode) {
@@ -129,7 +141,7 @@ fun GameScreen(
         queue.answer(result)
         val correct = result == Answer.CORRECT
         if (correct) { feedback.correct(); flashCorrect++; burst++; score = queue.correctCount; bump++ } else { feedback.skip(); flashSkip++ }
-        stage.show(queue.current, if (correct) Exit.CORRECT else Exit.SKIP)
+        stage.show(queue.currentWord, if (correct) Exit.CORRECT else Exit.SKIP)
         if (queue.done) endRound()
     }
     val answerRef = rememberUpdatedState(::answer)
@@ -142,7 +154,7 @@ fun GameScreen(
     // ---- Cuenta 3-2-1-¡Ya! ----
     LaunchedEffect(Unit) {
         if (skipCountdown) return@LaunchedEffect
-        for ((i, step) in listOf("3", "2", "1", "¡Ya!").withIndex()) {
+        for ((i, step) in listOf("3", "2", "1", t("¡Ya!", "Go!")).withIndex()) {
             while (paused) delay(200)
             val final = i == 3
             cdText = step; cdFinal = final; cdTick++
@@ -153,7 +165,7 @@ fun GameScreen(
         cdHidden = true
         if (state == GameState.ENDED) return@LaunchedEffect
         state = GameState.PLAYING
-        stage.show(queue.current)
+        stage.show(queue.currentWord)
         tilt?.calibrateFromReadings()
     }
 
@@ -273,7 +285,7 @@ fun GameScreen(
                     Box(Modifier.weight(1f).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) { HudDeck(deck) }
                     HudPill("✅", "$score", 0, bump, false)
                 }
-                WordStage(stage, Modifier.weight(1f).fillMaxWidth())
+                WordStage(stage, Modifier.weight(1f).fillMaxWidth(), images)
             }
             TimerBar({ remaining / duration }, warning, Modifier.align(Alignment.TopStart))
             if (controlMode == ControlMode.TOUCH) TapZones({ answer(Answer.SKIPPED) }, { answer(Answer.CORRECT) })
@@ -286,7 +298,7 @@ fun GameScreen(
         PauseButton(
             Modifier.align(Alignment.TopEnd).padding(top = 12.dp + safe.top, end = max(14.dp, safe.right))
                 .pressScale(0.88f) { togglePause() }.size(46.dp)
-                .semantics { contentDescription = "Pausa" },
+                .semantics { contentDescription = t("Pausa", "Pause") },
         )
         PauseOverlay(paused, onResume = { paused = false }, onQuit = { state = GameState.ENDED; onHome() })
         TimesUpOverlay(timesUp)

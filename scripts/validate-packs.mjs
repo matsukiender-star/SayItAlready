@@ -1,6 +1,6 @@
 // Valida los mazos de packs/: esquema, ids, duplicados, dificultades e índice.
 // Uso: node scripts/validate-packs.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,6 +49,12 @@ for (const file of files) {
   const perLevel = [0, 0, 0];
   for (const w of deck.words) {
     if (typeof w?.text !== 'string' || !w.text.trim()) { err(file, 'palabra sin "text"'); continue; }
+    if (w.image !== undefined) {
+      const img = resolve(packsDir, 'img', file.replace(/\.json$/, ''), String(w.image));
+      if (!/^[a-z0-9-]+\.webp$/.test(String(w.image))) err(file, `imagen "${w.image}" debe ser .webp en kebab-case`);
+      else if (!existsSync(img)) err(file, `falta la imagen img/${file.replace(/\.json$/, '')}/${w.image}`);
+      else if (statSync(img).size > 60000) err(file, `la imagen ${w.image} pasa de 60 KB`);
+    }
     if (w.text !== w.text.trim()) err(file, `espacios sobrantes en "${w.text}"`);
     if (/[�“”]/.test(w.text)) err(file, `caracteres extraños en "${w.text}"`);
     const key = w.text.toLocaleLowerCase('es');

@@ -1,9 +1,15 @@
 package com.matsukiender.diloya.ui.game
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -34,10 +40,12 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
@@ -45,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.matsukiender.diloya.data.Word
 import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.Fredoka
 import com.matsukiender.diloya.ui.LocalMotion
@@ -58,7 +67,7 @@ import kotlin.random.Random
 
 enum class Exit { CORRECT, SKIP, FADE }
 
-class StageCard(val id: Int, val text: String) {
+class StageCard(val id: Int, val text: String, val image: String? = null) {
     var exit by mutableStateOf<Exit?>(null)
 }
 
@@ -67,10 +76,10 @@ class WordStageState {
     val cards = mutableStateListOf<StageCard>()
     private var next = 0
 
-    /** show() de word-stage.js: saca la tarjeta actual y pone [text]. */
-    fun show(text: String?, exit: Exit = Exit.FADE) {
+    /** show() de word-stage.js: saca la tarjeta actual y pone [word]. */
+    fun show(word: Word?, exit: Exit = Exit.FADE) {
         cards.lastOrNull { it.exit == null }?.exit = exit
-        if (text != null) cards.add(StageCard(next++, text))
+        if (word != null) cards.add(StageCard(next++, word.text, word.image))
     }
 }
 
@@ -86,7 +95,7 @@ private fun ease(t: Float) = Motion.EaseInOut.transform(t.coerceIn(0f, 1f))
 
 /** .stage con sus .word-card de cristal. */
 @Composable
-fun WordStage(state: WordStageState, modifier: Modifier = Modifier) {
+fun WordStage(state: WordStageState, modifier: Modifier = Modifier, images: Map<String, ImageBitmap> = emptyMap()) {
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val screenW = maxWidth
         val vmin = min(maxWidth.value, maxHeight.value)
@@ -95,14 +104,14 @@ fun WordStage(state: WordStageState, modifier: Modifier = Modifier) {
         val baseSize = (vmin * 0.11f).coerceIn(41.6f, 102.4f)
         for (card in state.cards) {
             key(card.id) {
-                WordCard(card, cardW, minH, baseSize) { state.cards.remove(card) }
+                WordCard(card, card.image?.let { images[it] }, cardW, minH, baseSize) { state.cards.remove(card) }
             }
         }
     }
 }
 
 @Composable
-private fun WordCard(card: StageCard, width: androidx.compose.ui.unit.Dp, minHeight: androidx.compose.ui.unit.Dp, baseSize: Float, onGone: () -> Unit) {
+private fun WordCard(card: StageCard, image: ImageBitmap?, width: androidx.compose.ui.unit.Dp, minHeight: androidx.compose.ui.unit.Dp, baseSize: Float, onGone: () -> Unit) {
     val motion = LocalMotion.current
     val enter = remember { Animatable(if (motion) 0f else 1f) }
     val leave = remember { Animatable(0f) }
@@ -183,9 +192,30 @@ private fun WordCard(card: StageCard, width: androidx.compose.ui.unit.Dp, minHei
             .padding(horizontal = 32.dp, vertical = 24.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val size = baseSize * fontScale(card.text)
+        // Con imagen: la imagen a la izquierda y la palabra a la derecha, más chica.
+        val size = baseSize * fontScale(card.text) * (if (image != null) 0.8f else 1f)
+        if (image != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                val imgShape = RoundedCornerShape(18.dp)
+                Image(
+                    image, contentDescription = null, contentScale = ContentScale.Fit,
+                    modifier = Modifier.height(minHeight - 64.dp)
+                        .aspectRatio(image.width.toFloat() / image.height.coerceAtLeast(1))
+                        .clip(imgShape).border(1.dp, Color.White.copy(alpha = 0.28f), imgShape),
+                )
+                WordText(card.text, size, Modifier.weight(1f))
+            }
+        } else {
+            WordText(card.text, size)
+        }
+    }
+}
+
+@Composable
+private fun WordText(text: String, size: Float, modifier: Modifier = Modifier) {
         Text(
-            card.text,
+            text,
+            modifier = modifier,
             style = TextStyle(
                 fontFamily = Fredoka,
                 shadow = textShadow(Color.Black.copy(alpha = 0.35f), 4.dp, 24.dp),
@@ -194,15 +224,14 @@ private fun WordCard(card: StageCard, width: androidx.compose.ui.unit.Dp, minHei
             fontWeight = FontWeight.Bold, fontSize = size.sp, lineHeight = (size * 1.05f).sp,
             letterSpacing = (-0.01).em, textAlign = TextAlign.Center, color = DiloColors.Text,
         )
-    }
 }
 
 /** .flash correct / skip: destello de color a pantalla completa con el texto. */
 @Composable
 fun FlashLayer(correct: Int, skip: Int, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize()) {
-        Flash(correct, "¡Correcto!", Color(31, 224, 160).copy(alpha = 0.85f), Color(0, 160, 110).copy(alpha = 0.9f))
-        Flash(skip, "¡Paso!", Color(255, 176, 32).copy(alpha = 0.85f), Color(220, 110, 0).copy(alpha = 0.9f))
+        Flash(correct, t("¡Correcto!", "Correct!"), Color(31, 224, 160).copy(alpha = 0.85f), Color(0, 160, 110).copy(alpha = 0.9f))
+        Flash(skip, t("¡Paso!", "Pass!"), Color(255, 176, 32).copy(alpha = 0.85f), Color(220, 110, 0).copy(alpha = 0.9f))
     }
 }
 

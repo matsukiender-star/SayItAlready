@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -56,8 +57,8 @@ fun ColorPickerDialog(initial: Long, onPick: (Long) -> Unit, onDismiss: () -> Un
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DiloColors.Bg2,
-        confirmButton = { TextButton({ onPick(current) }) { Text("Listo", color = DiloColors.Brand1) } },
-        dismissButton = { TextButton(onDismiss) { Text("Cancelar", color = DiloColors.TextMuted) } },
+        confirmButton = { TextButton({ onPick(current) }) { Text(t("Listo", "Done"), color = DiloColors.Brand1) } },
+        dismissButton = { TextButton(onDismiss) { Text(t("Cancelar", "Cancel"), color = DiloColors.TextMuted) } },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(12.dp)).background(Color(current)))
@@ -74,16 +75,16 @@ fun ColorPickerDialog(initial: Long, onPick: (Long) -> Unit, onDismiss: () -> Un
                         }
                     }
                 }
-                Text("Tono", style = BodyStyle, color = DiloColors.TextMuted)
+                Text(t("Tono", "Hue"), style = BodyStyle, color = DiloColors.TextMuted)
                 Box(
                     Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(
                         Brush.horizontalGradient((0..6).map { Color(hsv(it * 60f, 1f, 1f)) }),
                     ),
                 )
                 Slider(h, { h = it }, valueRange = 0f..360f, colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = Color.Transparent, inactiveTrackColor = Color.Transparent))
-                Text("Saturación", style = BodyStyle, color = DiloColors.TextMuted)
+                Text(t("Saturación", "Saturation"), style = BodyStyle, color = DiloColors.TextMuted)
                 Slider(s, { s = it }, colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = DiloColors.Brand1))
-                Text("Brillo", style = BodyStyle, color = DiloColors.TextMuted)
+                Text(t("Brillo", "Brightness"), style = BodyStyle, color = DiloColors.TextMuted)
                 Slider(v, { v = it }, colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = DiloColors.Brand1))
             }
         },

@@ -1,11 +1,14 @@
 package com.matsukiender.diloya.data
 
+import com.matsukiender.diloya.i18n.t
 import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
 
 /** Categoría de los filtros del inicio (js/models/categories.js). */
-data class Category(val id: String, val label: String, val icon: String)
+data class Category(val id: String, private val labelEs: String, val icon: String, private val labelEn: String = labelEs) {
+    val label: String get() = t(labelEs, labelEn)
+}
 
 object Categories {
     const val ALL = "todos"
@@ -13,13 +16,13 @@ object Categories {
     const val MINE = "mios"
 
     val list = listOf(
-        Category(ALL, "Todos", "✨"),
-        Category(FAVORITES, "Favoritos", "★"),
-        Category("clasicos", "Clásicos", "🧩"),
-        Category("entretenimiento", "Entretenimiento", "🎬"),
-        Category("cultura-pop", "Cultura pop", "🔥"),
-        Category("mimica", "Mímica", "🎭"),
-        Category(MINE, "Mis mazos", "🛠️"),
+        Category(ALL, "Todos", "✨", "All"),
+        Category(FAVORITES, "Favoritos", "★", "Favorites"),
+        Category("clasicos", "Clásicos", "🧩", "Classics"),
+        Category("entretenimiento", "Entretenimiento", "🎬", "Entertainment"),
+        Category("cultura-pop", "Cultura pop", "🔥", "Pop culture"),
+        Category("mimica", "Mímica", "🎭", "Charades"),
+        Category(MINE, "Mis mazos", "🛠️", "My decks"),
     )
 
     fun inCategory(deck: Deck, category: String, favorites: Set<String>): Boolean = when (category) {

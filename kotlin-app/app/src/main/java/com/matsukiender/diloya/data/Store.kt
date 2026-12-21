@@ -3,12 +3,17 @@ package com.matsukiender.diloya.data
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
+import com.matsukiender.diloya.i18n.Lang
+import com.matsukiender.diloya.i18n.t
 import java.io.File
 
-enum class ControlMode(val id: String, val label: String, val hint: String) {
-    GYRO("gyro", "📱 Giroscopio", "Inclina hacia abajo ✅ · hacia arriba ⏭"),
-    SWIPE("swipe", "👆 Deslizar", "Desliza → ✅ · ← ⏭"),
-    TOUCH("touch", "🔘 Botones", "Toca derecha ✅ · izquierda ⏭");
+enum class ControlMode(val id: String, private val labelEs: String, private val labelEn: String, private val hintEs: String, private val hintEn: String) {
+    GYRO("gyro", "📱 Giroscopio", "📱 Gyroscope", "Inclina hacia abajo ✅ · hacia arriba ⏭", "Tilt down ✅ · up ⏭"),
+    SWIPE("swipe", "👆 Deslizar", "👆 Swipe", "Desliza → ✅ · ← ⏭", "Swipe → ✅ · ← ⏭"),
+    TOUCH("touch", "🔘 Botones", "🔘 Buttons", "Toca derecha ✅ · izquierda ⏭", "Tap right ✅ · left ⏭");
+
+    val label: String get() = t(labelEs, labelEn)
+    val hint: String get() = t(hintEs, hintEn)
 
     companion object {
         fun of(id: String?) = entries.firstOrNull { it.id == id } ?: GYRO
@@ -27,6 +32,8 @@ data class Settings(
     val updateOnOpen: Boolean = true,
     /** «Recibir versiones de prueba»: también ofrece los prereleases. */
     val betaUpdates: Boolean = false,
+    /** Idioma de la interfaz: "es" (por defecto) o "en". */
+    val language: String = Lang.ES,
 )
 
 /**
@@ -62,6 +69,7 @@ class Store(context: Context) {
                     debugOverlay = s.optBoolean("debugOverlay", false),
                     updateOnOpen = s.optBoolean("updateOnOpen", true),
                     betaUpdates = s.optBoolean("betaUpdates", false),
+                    language = Lang.of(s.optString("language")),
                 )
                 val favs = o.optJSONArray("favoritos") ?: JSONArray()
                 favorites = List(favs.length()) { favs.getString(it) }.toSet()
@@ -118,7 +126,8 @@ class Store(context: Context) {
                     .put("tiltSensitivity", s.tiltSensitivity)
                     .put("debugOverlay", s.debugOverlay)
                     .put("updateOnOpen", s.updateOnOpen)
-                    .put("betaUpdates", s.betaUpdates),
+                    .put("betaUpdates", s.betaUpdates)
+                    .put("language", s.language),
             )
             .put("favoritos", JSONArray(favorites.sorted()))
             .put("historial", JSONObject(history))

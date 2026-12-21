@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.game
 
+import com.matsukiender.diloya.i18n.t
 import com.matsukiender.diloya.data.Word
 import kotlin.random.Random
 
@@ -21,7 +22,8 @@ class WordQueue(words: List<Word>, private val maxDifficulty: Int, random: Rando
     private val played = mutableListOf<PlayedWord>()
 
     val done: Boolean get() = index >= words.size
-    val current: String? get() = if (done) null else words[index].text
+    val current: String? get() = currentWord?.text
+    val currentWord: Word? get() = if (done) null else words[index]
     val results: List<PlayedWord> get() = played.toList()
     val correctCount: Int get() = played.count { it.answer == Answer.CORRECT }
 
@@ -61,13 +63,13 @@ class WordQueue(words: List<Word>, private val maxDifficulty: Int, random: Rando
 
 /** js/models/verdict.js: mensaje del resumen según la puntuación. */
 fun verdict(correct: Int, total: Int): Pair<String, String> {
-    if (correct == 0) return "😅" to "¡Calentando motores!"
+    if (correct == 0) return "😅" to t("¡Calentando motores!", "Just warming up!")
     val ratio = if (total > 0) correct.toFloat() / total else 0f
     return when {
-        correct >= 15 || (correct >= 10 && ratio >= 0.8f) -> "🏆" to "¡Eres una leyenda!"
-        correct >= 10 -> "🔥" to "¡Estás que ardes!"
-        correct >= 6 -> "🎉" to "¡Muy bien jugado!"
-        correct >= 3 -> "👏" to "¡Nada mal!"
-        else -> "💪" to "¡La próxima es la buena!"
+        correct >= 15 || (correct >= 10 && ratio >= 0.8f) -> "🏆" to t("¡Eres una leyenda!", "You're a legend!")
+        correct >= 10 -> "🔥" to t("¡Estás que ardes!", "You're on fire!")
+        correct >= 6 -> "🎉" to t("¡Muy bien jugado!", "Well played!")
+        correct >= 3 -> "👏" to t("¡Nada mal!", "Not bad!")
+        else -> "💪" to t("¡La próxima es la buena!", "Next one's the one!")
     }
 }

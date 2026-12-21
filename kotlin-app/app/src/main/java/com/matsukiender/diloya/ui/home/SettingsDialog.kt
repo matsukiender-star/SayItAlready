@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.matsukiender.diloya.data.ControlMode
+import com.matsukiender.diloya.i18n.Lang
+import com.matsukiender.diloya.i18n.t
 import com.matsukiender.diloya.data.Store
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.CloseButton
@@ -107,21 +109,34 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
                     // Un solo botón de estado: verde si está al día, ámbar si hay versión nueva.
                     val rel = updater.release
                     when {
-                        rel != null -> StatusPill("Actualizable ⚠️", UpdateBadge.Available) { onDismiss(); updater.open() }
-                        updater.checkedOnce -> StatusPill("Actualizado ✅", UpdateBadge.UpToDate)
+                        rel != null -> StatusPill(t("Actualizable ⚠️", "Update ⚠️"), UpdateBadge.Available) { onDismiss(); updater.open() }
+                        updater.checkedOnce -> StatusPill(t("Actualizado ✅", "Up to date ✅"), UpdateBadge.UpToDate)
                     }
                 }
 
+                // Idioma de la interfaz: cambia al instante, sin reiniciar.
                 Column(Modifier.padding(top = 20.dp)) {
-                    SectionTitle("Controles")
+                    SectionTitle(t("Idioma", "Language"))
+                    Segmented(
+                        listOf(Lang.ES to "🇲🇽 Español", Lang.EN to "🇺🇸 English"), s.language,
+                        { v -> update { it.copy(language = v) }; Lang.code = v },
+                    )
+                    Text(
+                        t("Los mazos incluidos siguen en español.", "The built-in decks stay in Spanish."),
+                        style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim, modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
+
+                Column(Modifier.padding(top = 20.dp)) {
+                    SectionTitle(t("Controles", "Controls"))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ControlTile("📱", "Giroscopio", if (gyroOk) "" else "No disponible", s.controlMode == ControlMode.GYRO, gyroOk) {
+                        ControlTile("📱", t("Giroscopio", "Gyroscope"), if (gyroOk) "" else t("No disponible", "Not available"), s.controlMode == ControlMode.GYRO, gyroOk) {
                             update { it.copy(controlMode = ControlMode.GYRO) }
                         }
-                        ControlTile("👆", "Deslizar", "", s.controlMode == ControlMode.SWIPE, true) {
+                        ControlTile("👆", t("Deslizar", "Swipe"), "", s.controlMode == ControlMode.SWIPE, true) {
                             update { it.copy(controlMode = ControlMode.SWIPE) }
                         }
-                        ControlTile("🔘", "Botones", "", s.controlMode == ControlMode.TOUCH, true) {
+                        ControlTile("🔘", t("Botones", "Buttons"), "", s.controlMode == ControlMode.TOUCH, true) {
                             update { it.copy(controlMode = ControlMode.TOUCH) }
                         }
                     }
@@ -129,19 +144,19 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
 
                 val dim by animateFloatAsState(if (s.controlMode == ControlMode.GYRO) 1f else 0.4f, tween(Motion.DUR), label = "dim")
                 Column(Modifier.padding(top = 20.dp).graphicsLayer { alpha = dim }) {
-                    SectionTitle("Sensibilidad del giroscopio")
+                    SectionTitle(t("Sensibilidad del giroscopio", "Gyroscope sensitivity"))
                     Segmented(
-                        listOf("baja" to "Baja", "media" to "Media", "alta" to "Alta"), s.tiltSensitivity,
+                        listOf("baja" to t("Baja", "Low"), "media" to t("Media", "Medium"), "alta" to t("Alta", "High")), s.tiltSensitivity,
                         { v -> update { it.copy(tiltSensitivity = v) } },
                     )
                     Text(
-                        "Alta = basta con inclinar un poco. Baja = hay que inclinar más.",
+                        t("Alta = basta con inclinar un poco. Baja = hay que inclinar más.", "High = a small tilt is enough. Low = you have to tilt more."),
                         style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim, modifier = Modifier.padding(top = 8.dp),
                     )
                 }
 
                 Column(Modifier.padding(top = 20.dp)) {
-                    SectionTitle("Duración de la ronda")
+                    SectionTitle(t("Duración de la ronda", "Round length"))
                     Segmented(
                         listOf(30 to "30 s", 60 to "60 s", 90 to "90 s", 120 to "2 min"), s.timerDuration,
                         { v -> update { it.copy(timerDuration = v) } },
@@ -149,26 +164,26 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
                 }
 
                 Column(Modifier.padding(top = 20.dp)) {
-                    SectionTitle("Preferencias")
-                    SwitchRow("🔊 Efectos de sonido", s.soundEnabled, true) { v -> update { it.copy(soundEnabled = v) } }
-                    SwitchRow("📳 Vibración", s.vibrationEnabled, true) { v -> update { it.copy(vibrationEnabled = v) } }
-                    SwitchRow("🐞 Modo depuración del giroscopio", s.debugOverlay, false) { v -> update { it.copy(debugOverlay = v) } }
+                    SectionTitle(t("Preferencias", "Preferences"))
+                    SwitchRow(t("🔊 Efectos de sonido", "🔊 Sound effects"), s.soundEnabled, true) { v -> update { it.copy(soundEnabled = v) } }
+                    SwitchRow(t("📳 Vibración", "📳 Vibration"), s.vibrationEnabled, true) { v -> update { it.copy(vibrationEnabled = v) } }
+                    SwitchRow(t("🐞 Modo depuración del giroscopio", "🐞 Gyroscope debug mode"), s.debugOverlay, false) { v -> update { it.copy(debugOverlay = v) } }
                 }
 
                 // Actualizador interno (plan 3.2): la única conexión de la app.
                 Column(Modifier.padding(top = 20.dp)) {
-                    SectionTitle("Actualizaciones")
-                    SwitchRow("🔄 Buscar actualizaciones al abrir", s.updateOnOpen, true) { v -> update { it.copy(updateOnOpen = v) } }
-                    SwitchRow("🧪 Recibir versiones de prueba", s.betaUpdates, false) { v ->
+                    SectionTitle(t("Actualizaciones", "Updates"))
+                    SwitchRow(t("🔄 Buscar actualizaciones al abrir", "🔄 Check for updates on launch"), s.updateOnOpen, true) { v -> update { it.copy(updateOnOpen = v) } }
+                    SwitchRow(t("🧪 Recibir versiones de prueba", "🧪 Get test versions"), s.betaUpdates, false) { v ->
                         update { it.copy(betaUpdates = v) }
                         updater.resetChannel()
                     }
                     DiloButton(
-                        if (updater.checking) "Buscando…" else "Buscar actualización",
+                        if (updater.checking) t("Buscando…", "Checking…") else t("Buscar actualización", "Check for updates"),
                         Modifier.fillMaxWidth().padding(top = 8.dp), kind = BtnKind.Ghost,
                     ) { updater.manualCheck() }
                     Text(
-                        updater.message ?: "Solo consulta las versiones de Dilo Ya en GitHub, sin cuentas ni rastreo. Sin internet no hace nada.",
+                        updater.message ?: t("Solo consulta las versiones de Dilo Ya en GitHub, sin cuentas ni rastreo. Sin internet no hace nada.", "It only checks Dilo Ya's versions on GitHub, with no accounts or tracking. Offline it does nothing."),
                         style = BodyStyle, fontSize = 12.8.sp, color = if (updater.message != null) DiloColors.Text else DiloColors.TextDim,
                         modifier = Modifier.padding(top = 8.dp),
                     )

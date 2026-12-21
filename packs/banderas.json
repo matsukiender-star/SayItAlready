@@ -1,0 +1,185 @@
+{
+  "id": "banderas",
+  "name": "Banderas del mundo",
+  "description": "Tus amigos ven la bandera y te dan pistas del país. El primer mazo con imágenes.",
+  "icon": "🏳️",
+  "category": "clasicos",
+  "background": "linear-gradient(135deg, #12c2e9, #c471ed)",
+  "words": [
+    {
+      "text": "Japón",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "japon.webp"
+    },
+    {
+      "text": "Francia",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "francia.webp"
+    },
+    {
+      "text": "Italia",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "italia.webp"
+    },
+    {
+      "text": "Alemania",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "alemania.webp"
+    },
+    {
+      "text": "Estados Unidos",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "estados-unidos.webp"
+    },
+    {
+      "text": "China",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "china.webp"
+    },
+    {
+      "text": "Colombia",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "colombia.webp"
+    },
+    {
+      "text": "Suiza",
+      "tags": [
+        "difficulty:0"
+      ],
+      "image": "suiza.webp"
+    },
+    {
+      "text": "España",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "espana.webp"
+    },
+    {
+      "text": "Argentina",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "argentina.webp"
+    },
+    {
+      "text": "Reino Unido",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "reino-unido.webp"
+    },
+    {
+      "text": "Suecia",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "suecia.webp"
+    },
+    {
+      "text": "Rusia",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "rusia.webp"
+    },
+    {
+      "text": "Grecia",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "grecia.webp"
+    },
+    {
+      "text": "Chile",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "chile.webp"
+    },
+    {
+      "text": "Irlanda",
+      "tags": [
+        "difficulty:1"
+      ],
+      "image": "irlanda.webp"
+    },
+    {
+      "text": "Bélgica",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "belgica.webp"
+    },
+    {
+      "text": "Países Bajos",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "paises-bajos.webp"
+    },
+    {
+      "text": "Austria",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "austria.webp"
+    },
+    {
+      "text": "Polonia",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "polonia.webp"
+    },
+    {
+      "text": "Ucrania",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "ucrania.webp"
+    },
+    {
+      "text": "Finlandia",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "finlandia.webp"
+    },
+    {
+      "text": "Noruega",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "noruega.webp"
+    },
+    {
+      "text": "Dinamarca",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "dinamarca.webp"
+    },
+    {
+      "text": "Perú",
+      "tags": [
+        "difficulty:2"
+      ],
+      "image": "peru.webp"
+    }
+  ]
+}
