@@ -5,7 +5,6 @@
 | Plataforma | Requisito |
 | --- | --- |
 | Android | Android 7.0 (Nougat) o superior. El giroscopio es opcional: sin él se juega con botones. |
-| Web | Chrome, Edge, Firefox o Safari recientes. Para usar el giroscopio, la página debe abrirse con `https`. |
 
 ## Android
 
@@ -31,20 +30,24 @@ Debe decir `OK`.
 
 ## Actualizar
 
-Descarga el `.apk` nuevo e instálalo encima del anterior. Tus mazos propios, favoritos y ajustes se conservan.
+Desde la 3.0.0, ¡Dilo Ya! se actualiza desde la app:
 
-> [!WARNING]
-> Si una versión se firmó con otra llave, Android responde «La app no se instaló» o «conflicto con un paquete existente». En ese caso desinstala la versión anterior. Al hacerlo se borran tus mazos propios, así que antes cópialos desde la pestaña **JSON** del editor.
+1. Cuando hay versión nueva aparece un aviso en el inicio y el botón **Actualizable ⚠️** en **⚙️ Ajustes**.
+2. Toca **Actualizar**. La app descarga el APK y revisa su huella sha256 antes de instalar. Si no coincide, lo borra y no instala nada.
+3. La primera vez, Android pide permitir **Instalar apps desconocidas** para ¡Dilo Ya!. Actívalo, regresa y toca **Actualizar** otra vez.
+4. Se abre el instalador de Android: toca **Actualizar**. Tus mazos propios, favoritos y ajustes se conservan.
 
-## Versión web
+Nunca busca durante una partida ni sin internet. Puedes apagarlo en [Ajustes](Ajustes#actualizaciones).
 
-La versión web es la misma app y se puede instalar como una app más.
+### Pasar de la 2.0.0 a la 3.0.0 (solo una vez)
 
-1. Abre la página de la versión web (ver [Publicar versiones](Publicar-versiones) para activarla).
-2. En Android con Chrome: menú ⋮ → **Instalar app** o **Agregar a la pantalla principal**.
-3. En iPhone con Safari: botón **Compartir** → **Agregar a inicio**.
+La 3.0.0 se firma con una llave nueva, así que Android no deja instalarla encima de la 2.0.0 y responde «La app no se instaló» o «conflicto con un paquete existente».
 
-Para actualizarla, abre **⚙️ Ajustes**. Si hay una versión nueva aparece el botón **actualizar**.
+1. Si hiciste mazos propios, ábrelos en el editor de la 2.0.0, ve a la pestaña **JSON** y copia el texto a una nota.
+2. Desinstala la 2.0.0 y cualquier versión de prueba.
+3. Instala la 3.0.0 y pega cada mazo en la pestaña **JSON** de su editor.
+
+Los favoritos y ajustes de la 2.0.0 no pasan a la 3.0.0.
 
 ## Desinstalar
 

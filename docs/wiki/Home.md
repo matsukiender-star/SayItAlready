@@ -12,12 +12,12 @@ Esta wiki reúne toda la documentación del proyecto, para quienes juegan y para
 
 | Página | De qué trata |
 | --- | --- |
-| [Instalación](Instalacion) | Descargar el APK, instalarlo, actualizar y la versión web |
+| [Instalación](Instalacion) | Descargar el APK, instalarlo y actualizar desde la app |
 | [Cómo jugar](Como-jugar) | Reglas, variantes para grupos, puntuación y dificultad |
 | [Controles y giroscopio](Controles-y-giroscopio) | Inclinar, deslizar, botones, teclado, calibración y sensibilidad |
 | [Ajustes](Ajustes) | Cada opción de ⚙️ Ajustes |
 | [Mazos](Mazos) | Los 26 mazos incluidos, con ejemplos |
-| [Crear y compartir mazos](Crear-y-compartir-mazos) | Editor de mazos, formato JSON y códigos QR |
+| [Crear y compartir mazos](Crear-y-compartir-mazos) | Editor de mazos y formato JSON |
 | [Preguntas frecuentes](Preguntas-frecuentes) | Problemas comunes y cómo resolverlos |
 
 ## Para desarrollar
@@ -26,7 +26,7 @@ Esta wiki reúne toda la documentación del proyecto, para quienes juegan y para
 | --- | --- |
 | [Desarrollo](Desarrollo) | Preparar el proyecto, probar y agregar mazos |
 | [Arquitectura](Arquitectura) | Estructura del código y comunicación entre componentes |
-| [Publicar versiones](Publicar-versiones) | Release del APK, firma y versión web |
+| [Publicar versiones](Publicar-versiones) | Release del APK y firma |
 | [Contribuir](Contribuir) | Reglas del código y cómo mandar cambios |
 | [Privacidad](Privacidad) | Qué datos se guardan y dónde |
 

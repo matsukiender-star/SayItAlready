@@ -45,14 +45,14 @@ jobs:
           name: dilo-ya-kotlin-debug
           path: dist/
           retention-days: 3
-      # Published test builds are signed with the private Dilo Ya key so the
-      # in-app updater can install the next one on top. The key only lives in
+      # Since 3.0.0, published test builds use the real package and the private
+      # Dilo Ya key, so the in-app updater can install them on top of 3.0.0. The key only lives in
       # repository secrets; without them this step stops before publishing.
-      # Published test builds are signed with the private Dilo Ya key so the
-      # in-app updater can install the next one on top. The key only lives in
+      # Since 3.0.0, published test builds use the real package and the private
+      # Dilo Ya key, so the in-app updater can install them on top of 3.0.0. The key only lives in
       # repository secrets. On a push this only checks that the key works and
       # prints its public fingerprint; publishing stops if the key is missing.
-      - name: Build signed beta APK
+      - name: Build signed test APK
         working-directory: kotlin-app
         env:
           DILOYA_KEYSTORE_BASE64: ${{ secrets.DILOYA_KEYSTORE_BASE64 }}
@@ -71,10 +71,10 @@ jobs:
           fi
           echo "$DILOYA_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/diloya.jks"
           export DILOYA_KEYSTORE="$RUNNER_TEMP/diloya.jks"
-          sh gradlew assembleBeta --stacktrace
+          sh gradlew assembleRelease --stacktrace
           rm -f "$RUNNER_TEMP/diloya.jks"
-          ls -la app/build/outputs/apk/beta/
-          apk=$(ls app/build/outputs/apk/beta/*.apk | head -1)
+          ls -la app/build/outputs/apk/release/
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
           tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
           echo "Using $tools"
           "${tools}apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1 || { cat /tmp/certs.txt; exit 1; }
