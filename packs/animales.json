@@ -1,7 +1,9 @@
 {
   "id": "animales",
   "name": "Animales",
+  "name_en": "Animals",
   "description": "¡Ruge, ladra o aletea para que lo adivinen!",
+  "description_en": "Roar, bark or flap so they guess it!",
   "icon": "🦁",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #0f9b58, #2bd9a0)",
@@ -10,427 +12,498 @@
       "text": "Perro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dog"
     },
     {
       "text": "Gato",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cat"
     },
     {
       "text": "León",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Lion"
     },
     {
       "text": "Elefante",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Elephant"
     },
     {
       "text": "Jirafa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Giraffe"
     },
     {
       "text": "Caballo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Horse"
     },
     {
       "text": "Vaca",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cow"
     },
     {
       "text": "Cerdo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pig"
     },
     {
       "text": "Gallina",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hen"
     },
     {
       "text": "Pato",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Duck"
     },
     {
       "text": "Conejo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rabbit"
     },
     {
       "text": "Mono",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Monkey"
     },
     {
       "text": "Tigre",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tiger"
     },
     {
       "text": "Oso",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bear"
     },
     {
       "text": "Pez",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fish"
     },
     {
       "text": "Tiburón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shark"
     },
     {
       "text": "Serpiente",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Snake"
     },
     {
       "text": "Rana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Frog"
     },
     {
       "text": "Mariposa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Butterfly"
     },
     {
       "text": "Abeja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bee"
     },
     {
       "text": "Ratón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mouse"
     },
     {
       "text": "Oveja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sheep"
     },
     {
       "text": "Tortuga",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Turtle"
     },
     {
       "text": "Delfín",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dolphin"
     },
     {
       "text": "Pájaro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bird"
     },
     {
       "text": "Burro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Donkey"
     },
     {
       "text": "Pingüino",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Penguin"
     },
     {
       "text": "Canguro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Kangaroo"
     },
     {
       "text": "Cocodrilo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Crocodile"
     },
     {
       "text": "Hipopótamo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hippo"
     },
     {
       "text": "Rinoceronte",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rhino"
     },
     {
       "text": "Cebra",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Zebra"
     },
     {
       "text": "Koala",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Koala"
     },
     {
       "text": "Panda",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Panda"
     },
     {
       "text": "Búho",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Owl"
     },
     {
       "text": "Loro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Parrot"
     },
     {
       "text": "Pulpo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Octopus"
     },
     {
       "text": "Ballena",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Whale"
     },
     {
       "text": "Camello",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Camel"
     },
     {
       "text": "Murciélago",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bat"
     },
     {
       "text": "Ardilla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Squirrel"
     },
     {
       "text": "Lobo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wolf"
     },
     {
       "text": "Zorro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fox"
     },
     {
       "text": "Águila",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Eagle"
     },
     {
       "text": "Flamenco",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Flamingo"
     },
     {
       "text": "Caracol",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Snail"
     },
     {
       "text": "Araña",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spider"
     },
     {
       "text": "Hormiga",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ant"
     },
     {
       "text": "Jaguar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jaguar"
     },
     {
       "text": "Medusa",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jellyfish"
     },
     {
       "text": "Cangrejo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Crab"
     },
     {
       "text": "Ornitorrinco",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Platypus"
     },
     {
       "text": "Ajolote",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Axolotl"
     },
     {
       "text": "Perezoso",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sloth"
     },
     {
       "text": "Mapache",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Raccoon"
     },
     {
       "text": "Armadillo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Armadillo"
     },
     {
       "text": "Camaleón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chameleon"
     },
     {
       "text": "Tucán",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Toucan"
     },
     {
       "text": "Erizo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hedgehog"
     },
     {
       "text": "Narval",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Narwhal"
     },
     {
       "text": "Manatí",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Manatee"
     },
     {
       "text": "Suricata",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Meerkat"
     },
     {
       "text": "Quetzal",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Quetzal"
     },
     {
       "text": "Tlacuache",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Opossum"
     },
     {
       "text": "Iguana",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Iguana"
     },
     {
       "text": "Alpaca",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Alpaca"
     },
     {
       "text": "Hiena",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hyena"
     },
     {
       "text": "Tapir",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tapir"
     },
     {
       "text": "Caballito de mar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Seahorse"
     },
     {
       "text": "Mantarraya",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Stingray"
     },
     {
       "text": "Colibrí",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hummingbird"
     }
   ]
 }

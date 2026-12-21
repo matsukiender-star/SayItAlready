@@ -1,7 +1,9 @@
 {
   "id": "caricaturas",
   "name": "Caricaturas",
+  "name_en": "Cartoons",
   "description": "Personajes y series animadas de toda la vida.",
+  "description_en": "Cartoon characters and shows everyone grew up with.",
   "icon": "🐭",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #fbc02d, #ff7043)",
@@ -10,391 +12,456 @@
       "text": "Mickey Mouse",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mickey Mouse"
     },
     {
       "text": "Bob Esponja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "SpongeBob"
     },
     {
       "text": "Patricio",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Patrick Star"
     },
     {
       "text": "Homero Simpson",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Homer Simpson"
     },
     {
       "text": "Bart Simpson",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bart Simpson"
     },
     {
       "text": "Scooby-Doo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Scooby-Doo"
     },
     {
       "text": "Bugs Bunny",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bugs Bunny"
     },
     {
       "text": "Pato Donald",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Donald Duck"
     },
     {
       "text": "Goofy",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Goofy"
     },
     {
       "text": "Pikachu",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pikachu"
     },
     {
       "text": "Garfield",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Garfield"
     },
     {
       "text": "Tom y Jerry",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tom and Jerry"
     },
     {
       "text": "Piolín",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tweety"
     },
     {
       "text": "Pantera Rosa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Pink Panther"
     },
     {
       "text": "Pedro Picapiedra",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fred Flintstone"
     },
     {
       "text": "Calamardo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Squidward"
     },
     {
       "text": "Pepa Pig",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Peppa Pig"
     },
     {
       "text": "Bluey",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bluey"
     },
     {
       "text": "Dora la exploradora",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dora the Explorer"
     },
     {
       "text": "Snoopy",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Snoopy"
     },
     {
       "text": "Correcaminos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Road Runner"
     },
     {
       "text": "Coyote",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wile E. Coyote"
     },
     {
       "text": "Taz",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Taz"
     },
     {
       "text": "Pato Lucas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Daffy Duck"
     },
     {
       "text": "Popeye",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Popeye"
     },
     {
       "text": "Don Gato",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Top Cat"
     },
     {
       "text": "Johnny Bravo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Johnny Bravo"
     },
     {
       "text": "Las Chicas Superpoderosas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Powerpuff Girls"
     },
     {
       "text": "Dexter",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dexter"
     },
     {
       "text": "Coraje el perro cobarde",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Courage the Cowardly Dog"
     },
     {
       "text": "Finn y Jake",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Finn and Jake"
     },
     {
       "text": "Ben 10",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ben 10"
     },
     {
       "text": "Kim Possible",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Kim Possible"
     },
     {
       "text": "Jimmy Neutrón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jimmy Neutron"
     },
     {
       "text": "Los Padrinos Mágicos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Fairly OddParents"
     },
     {
       "text": "Rugrats",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rugrats"
     },
     {
       "text": "Hey Arnold",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hey Arnold!"
     },
     {
       "text": "Doug",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Doug"
     },
     {
       "text": "Ed, Edd y Eddy",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ed, Edd n Eddy"
     },
     {
       "text": "Gumball",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Amazing World of Gumball"
     },
     {
       "text": "Steven Universe",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Steven Universe"
     },
     {
       "text": "Los Thornberrys",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Wild Thornberrys"
     },
     {
       "text": "Danny Phantom",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Danny Phantom"
     },
     {
       "text": "Avatar Aang",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Avatar Aang"
     },
     {
       "text": "Hello Kitty",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hello Kitty"
     },
     {
       "text": "Invasor Zim",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Invader Zim"
     },
     {
       "text": "Billy y Mandy",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Billy & Mandy"
     },
     {
       "text": "Mansión Foster",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Foster's Home for Imaginary Friends"
     },
     {
       "text": "Los chicos del barrio",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kids Next Door"
     },
     {
       "text": "La vaca y el pollito",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cow and Chicken"
     },
     {
       "text": "Soy la comadreja",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "I Am Weasel"
     },
     {
       "text": "Samurai Jack",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Samurai Jack"
     },
     {
       "text": "Gravity Falls",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gravity Falls"
     },
     {
       "text": "Hora de aventura",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Adventure Time"
     },
     {
       "text": "Rick y Morty",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rick and Morty"
     },
     {
       "text": "Bojack Horseman",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "BoJack Horseman"
     },
     {
       "text": "Los Supersónicos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Jetsons"
     },
     {
       "text": "El Chavo animado",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "El Chavo animado"
     },
     {
       "text": "Animaniacs",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Animaniacs"
     },
     {
       "text": "Pinky y Cerebro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pinky and the Brain"
     },
     {
       "text": "Las aventuras de Tintín",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Adventures of Tintin"
     },
     {
       "text": "Mafalda",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mafalda"
     },
     {
       "text": "Condorito",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Condorito"
     },
     {
       "text": "Memín",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Memín"
     },
     {
       "text": "Kalimán",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kalimán"
     }
   ]
 }

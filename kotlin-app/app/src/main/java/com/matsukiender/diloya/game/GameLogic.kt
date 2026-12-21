@@ -30,7 +30,7 @@ class WordQueue(words: List<Word>, private val maxDifficulty: Int, random: Rando
     fun answer(result: Answer) {
         if (done) return
         val w = words[index]
-        played += PlayedWord(w.text, w.difficulty, result)
+        played += PlayedWord(w.shown, w.difficulty, result)
         advance()
     }
 

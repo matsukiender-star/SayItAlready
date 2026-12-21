@@ -1,7 +1,9 @@
 {
   "id": "sagas",
   "name": "Sagas épicas",
+  "name_en": "Epic sagas",
   "description": "Hogwarts, la Tierra Media y una galaxia muy, muy lejana.",
+  "description_en": "Hogwarts, Middle-earth and a galaxy far, far away.",
   "icon": "🧙",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #263238, #ffd54f)",
@@ -10,361 +12,421 @@
       "text": "Harry Potter",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Harry Potter"
     },
     {
       "text": "Hermione",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hermione"
     },
     {
       "text": "Ron Weasley",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ron Weasley"
     },
     {
       "text": "Voldemort",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Voldemort"
     },
     {
       "text": "Dumbledore",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dumbledore"
     },
     {
       "text": "Hogwarts",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hogwarts"
     },
     {
       "text": "Darth Vader",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Darth Vader"
     },
     {
       "text": "Luke Skywalker",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Luke Skywalker"
     },
     {
       "text": "Yoda",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Yoda"
     },
     {
       "text": "Princesa Leia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Princess Leia"
     },
     {
       "text": "Sable de luz",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Lightsaber"
     },
     {
       "text": "Frodo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Frodo"
     },
     {
       "text": "Gandalf",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Gandalf"
     },
     {
       "text": "Gollum",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Gollum"
     },
     {
       "text": "El Anillo Único",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The One Ring"
     },
     {
       "text": "Chewbacca",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Chewbacca"
     },
     {
       "text": "R2-D2",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "R2-D2"
     },
     {
       "text": "Hagrid",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hagrid"
     },
     {
       "text": "Varita mágica",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Magic wand"
     },
     {
       "text": "Escoba voladora",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Flying broomstick"
     },
     {
       "text": "Snape",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Snape"
     },
     {
       "text": "Draco Malfoy",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Draco Malfoy"
     },
     {
       "text": "Dobby",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dobby"
     },
     {
       "text": "Quidditch",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Quidditch"
     },
     {
       "text": "Sombrero Seleccionador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sorting Hat"
     },
     {
       "text": "Snitch dorada",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Golden Snitch"
     },
     {
       "text": "Han Solo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Han Solo"
     },
     {
       "text": "Obi-Wan Kenobi",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Obi-Wan Kenobi"
     },
     {
       "text": "Stormtrooper",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Stormtrooper"
     },
     {
       "text": "Estrella de la Muerte",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Death Star"
     },
     {
       "text": "Baby Yoda",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Baby Yoda"
     },
     {
       "text": "Aragorn",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Aragorn"
     },
     {
       "text": "Legolas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Legolas"
     },
     {
       "text": "Sauron",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sauron"
     },
     {
       "text": "Mordor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mordor"
     },
     {
       "text": "Hobbit",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hobbit"
     },
     {
       "text": "Sam Gamyi",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Samwise Gamgee"
     },
     {
       "text": "Katniss Everdeen",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Katniss Everdeen"
     },
     {
       "text": "Los Juegos del Hambre",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Hunger Games"
     },
     {
       "text": "Crepúsculo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Twilight"
     },
     {
       "text": "Horrocrux",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Horcrux"
     },
     {
       "text": "Patronus",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Patronus"
     },
     {
       "text": "Bellatrix",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bellatrix"
     },
     {
       "text": "Sirius Black",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sirius Black"
     },
     {
       "text": "Profesora McGonagall",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Professor McGonagall"
     },
     {
       "text": "Avada Kedavra",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Avada Kedavra"
     },
     {
       "text": "Palpatine",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Palpatine"
     },
     {
       "text": "Kylo Ren",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kylo Ren"
     },
     {
       "text": "Boba Fett",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Boba Fett"
     },
     {
       "text": "Jedi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Jedi"
     },
     {
       "text": "Sith",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sith"
     },
     {
       "text": "Halcón Milenario",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Millennium Falcon"
     },
     {
       "text": "Saruman",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Saruman"
     },
     {
       "text": "Bilbo Bolsón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bilbo Baggins"
     },
     {
       "text": "Rivendel",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rivendell"
     },
     {
       "text": "Narnia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Narnia"
     },
     {
       "text": "Percy Jackson",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Percy Jackson"
     },
     {
       "text": "Divergente",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Divergent"
     },
     {
       "text": "Maze Runner",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Maze Runner"
     },
     {
       "text": "Bella Swan",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bella Swan"
     }
   ]
 }

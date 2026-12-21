@@ -99,7 +99,7 @@ private fun SheetContent(
     var shuffleKey by remember(deck.id) { mutableIntStateOf(0) }
     val examples = remember(deck.id, difficulty, shuffleKey) {
         val pool = if (tagged) deck.words.filter { it.difficulty <= difficulty } else deck.words
-        pool.shuffled().take(EXAMPLE_COUNT).map { it.text }
+        pool.shuffled().take(EXAMPLE_COUNT).map { it.shown }
     }
     var launching by remember(deck.id) { mutableStateOf(false) }
     val launch = remember(deck.id) { Animatable(0f) }
@@ -131,14 +131,14 @@ private fun SheetContent(
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             ModalIcon(deck, visible && motion)
             Text(
-                deck.name,
+                deck.title,
                 style = TextStyle(fontFamily = Fredoka, shadow = textShadow(Color.Black.copy(alpha = 0.3f), 3.dp, 12.dp)),
                 fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 33.6.sp, color = DiloColors.Text,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
             )
-            if (deck.description.isNotEmpty()) {
+            if (deck.blurb.isNotEmpty()) {
                 Text(
-                    deck.description, style = BodyStyle, fontSize = 15.2.sp, color = DiloColors.Text.copy(alpha = 0.92f),
+                    deck.blurb, style = BodyStyle, fontSize = 15.2.sp, color = DiloColors.Text.copy(alpha = 0.92f),
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
                 )
             }

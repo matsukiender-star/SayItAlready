@@ -1,7 +1,9 @@
 {
   "id": "animadas",
   "name": "Pelis animadas",
+  "name_en": "Animated movies",
   "description": "Disney, Pixar, DreamWorks y más magia animada.",
+  "description_en": "Disney, Pixar, DreamWorks and more animated magic.",
   "icon": "🧸",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #1e88e5, #ab47bc)",
@@ -10,421 +12,491 @@
       "text": "Toy Story",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Toy Story"
     },
     {
       "text": "Frozen",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Frozen"
     },
     {
       "text": "Coco",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Coco"
     },
     {
       "text": "Shrek",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shrek"
     },
     {
       "text": "Moana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Moana"
     },
     {
       "text": "Cars",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cars"
     },
     {
       "text": "Up",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Up"
     },
     {
       "text": "Monsters Inc.",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Monsters, Inc."
     },
     {
       "text": "Aladdín",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Aladdin"
     },
     {
       "text": "La Sirenita",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Little Mermaid"
     },
     {
       "text": "Cenicienta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cinderella"
     },
     {
       "text": "Blancanieves",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Snow White"
     },
     {
       "text": "Bambi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bambi"
     },
     {
       "text": "Dumbo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dumbo"
     },
     {
       "text": "Pinocho",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pinocchio"
     },
     {
       "text": "Madagascar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Madagascar"
     },
     {
       "text": "La Era de Hielo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ice Age"
     },
     {
       "text": "Ratatouille",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ratatouille"
     },
     {
       "text": "Intensamente",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Inside Out"
     },
     {
       "text": "Mulán",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mulan"
     },
     {
       "text": "Tarzán",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tarzan"
     },
     {
       "text": "Hércules",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hercules"
     },
     {
       "text": "Zootopia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Zootopia"
     },
     {
       "text": "Minions",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Minions"
     },
     {
       "text": "Bob Esponja: La película",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The SpongeBob Movie"
     },
     {
       "text": "Enredados",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tangled"
     },
     {
       "text": "Valiente",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Brave"
     },
     {
       "text": "Wall-E",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wall-E"
     },
     {
       "text": "Bichos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "A Bug's Life"
     },
     {
       "text": "Los Increíbles",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Incredibles"
     },
     {
       "text": "Lilo y Stitch",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lilo & Stitch"
     },
     {
       "text": "La Bella y la Bestia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Beauty and the Beast"
     },
     {
       "text": "101 Dálmatas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "101 Dalmatians"
     },
     {
       "text": "El Libro de la Selva",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Jungle Book"
     },
     {
       "text": "Pocahontas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pocahontas"
     },
     {
       "text": "Shrek 2",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Shrek 2"
     },
     {
       "text": "Cómo entrenar a tu dragón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "How to Train Your Dragon"
     },
     {
       "text": "Kung Fu Panda",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Kung Fu Panda"
     },
     {
       "text": "Rio",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rio"
     },
     {
       "text": "Hotel Transylvania",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hotel Transylvania"
     },
     {
       "text": "Ralph el demoledor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wreck-It Ralph"
     },
     {
       "text": "Grandes héroes",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Big Hero 6"
     },
     {
       "text": "Luca",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Luca"
     },
     {
       "text": "Turning Red",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Turning Red"
     },
     {
       "text": "Trolls",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Trolls"
     },
     {
       "text": "Frozen 2",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Frozen 2"
     },
     {
       "text": "Sing",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sing"
     },
     {
       "text": "Gato con botas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Puss in Boots"
     },
     {
       "text": "Spider-Man: Un nuevo universo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spider-Man: Into the Spider-Verse"
     },
     {
       "text": "Sing 2",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sing 2"
     },
     {
       "text": "El viaje de Chihiro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Spirited Away"
     },
     {
       "text": "Mi vecino Totoro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "My Neighbor Totoro"
     },
     {
       "text": "El castillo vagabundo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Howl's Moving Castle"
     },
     {
       "text": "El jorobado de Notre Dame",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Hunchback of Notre Dame"
     },
     {
       "text": "Atlantis",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Atlantis: The Lost Empire"
     },
     {
       "text": "Las locuras del emperador",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Emperor's New Groove"
     },
     {
       "text": "Planeta del tesoro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Treasure Planet"
     },
     {
       "text": "Bolt",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bolt"
     },
     {
       "text": "Anastasia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Anastasia"
     },
     {
       "text": "El gigante de hierro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Iron Giant"
     },
     {
       "text": "El príncipe de Egipto",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Prince of Egypt"
     },
     {
       "text": "Kubo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kubo and the Two Strings"
     },
     {
       "text": "Los mitchells contra las máquinas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Mitchells vs. the Machines"
     },
     {
       "text": "Klaus",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Klaus"
     },
     {
       "text": "Pinocho de Guillermo del Toro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Guillermo del Toro's Pinocchio"
     },
     {
       "text": "La leyenda de la Nahuala",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Legend of the Nahuala"
     },
     {
       "text": "El libro de la vida",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Book of Life"
     },
     {
       "text": "Robot salvaje",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Wild Robot"
     },
     {
       "text": "Flow",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Flow"
     },
     {
       "text": "La princesa y el sapo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Princess and the Frog"
     }
   ]
 }

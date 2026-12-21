@@ -48,8 +48,9 @@ object Categories {
     fun matches(deck: Deck, query: String): Boolean {
         val q = normalize(query)
         if (q.isEmpty()) return true
-        if (normalize(deck.name).contains(q) || normalize(deck.description).contains(q)) return true
-        return deck.words.any { normalize(it.text).contains(q) }
+        val texts = listOfNotNull(deck.name, deck.description, deck.nameEn, deck.descriptionEn)
+        if (texts.any { normalize(it).contains(q) }) return true
+        return deck.words.any { w -> normalize(w.text).contains(q) || w.textEn?.let { normalize(it).contains(q) } == true }
     }
 
     fun filter(decks: List<Deck>, category: String, query: String, favorites: Set<String>): List<Deck> =
@@ -64,7 +65,7 @@ object Categories {
             val at = history[a.id] ?: 0L
             val bt = history[b.id] ?: 0L
             if (at != bt) return@sortedWith bt.compareTo(at)
-            collator.compare(a.name, b.name)
+            collator.compare(a.title, b.title)
         }
     }
 }

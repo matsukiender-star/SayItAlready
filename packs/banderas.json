@@ -1,7 +1,9 @@
 {
   "id": "banderas",
   "name": "Banderas del mundo",
+  "name_en": "Flags of the world",
   "description": "Tus amigos ven la bandera y te dan pistas del país. El primer mazo con imágenes.",
+  "description_en": "Your friends see the flag and give you clues about the country. The first deck with pictures.",
   "icon": "🌍",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #12c2e9, #c471ed)",
@@ -11,175 +13,200 @@
       "tags": [
         "difficulty:0"
       ],
-      "image": "japon.webp"
+      "image": "japon.webp",
+      "en": "Japan"
     },
     {
       "text": "Francia",
       "tags": [
         "difficulty:0"
       ],
-      "image": "francia.webp"
+      "image": "francia.webp",
+      "en": "France"
     },
     {
       "text": "Italia",
       "tags": [
         "difficulty:0"
       ],
-      "image": "italia.webp"
+      "image": "italia.webp",
+      "en": "Italy"
     },
     {
       "text": "Alemania",
       "tags": [
         "difficulty:0"
       ],
-      "image": "alemania.webp"
+      "image": "alemania.webp",
+      "en": "Germany"
     },
     {
       "text": "Estados Unidos",
       "tags": [
         "difficulty:0"
       ],
-      "image": "estados-unidos.webp"
+      "image": "estados-unidos.webp",
+      "en": "United States"
     },
     {
       "text": "China",
       "tags": [
         "difficulty:0"
       ],
-      "image": "china.webp"
+      "image": "china.webp",
+      "en": "China"
     },
     {
       "text": "Colombia",
       "tags": [
         "difficulty:0"
       ],
-      "image": "colombia.webp"
+      "image": "colombia.webp",
+      "en": "Colombia"
     },
     {
       "text": "Suiza",
       "tags": [
         "difficulty:0"
       ],
-      "image": "suiza.webp"
+      "image": "suiza.webp",
+      "en": "Switzerland"
     },
     {
       "text": "España",
       "tags": [
         "difficulty:1"
       ],
-      "image": "espana.webp"
+      "image": "espana.webp",
+      "en": "Spain"
     },
     {
       "text": "Argentina",
       "tags": [
         "difficulty:1"
       ],
-      "image": "argentina.webp"
+      "image": "argentina.webp",
+      "en": "Argentina"
     },
     {
       "text": "Reino Unido",
       "tags": [
         "difficulty:1"
       ],
-      "image": "reino-unido.webp"
+      "image": "reino-unido.webp",
+      "en": "United Kingdom"
     },
     {
       "text": "Suecia",
       "tags": [
         "difficulty:1"
       ],
-      "image": "suecia.webp"
+      "image": "suecia.webp",
+      "en": "Sweden"
     },
     {
       "text": "Rusia",
       "tags": [
         "difficulty:1"
       ],
-      "image": "rusia.webp"
+      "image": "rusia.webp",
+      "en": "Russia"
     },
     {
       "text": "Grecia",
       "tags": [
         "difficulty:1"
       ],
-      "image": "grecia.webp"
+      "image": "grecia.webp",
+      "en": "Greece"
     },
     {
       "text": "Chile",
       "tags": [
         "difficulty:1"
       ],
-      "image": "chile.webp"
+      "image": "chile.webp",
+      "en": "Chile"
     },
     {
       "text": "Irlanda",
       "tags": [
         "difficulty:1"
       ],
-      "image": "irlanda.webp"
+      "image": "irlanda.webp",
+      "en": "Ireland"
     },
     {
       "text": "Bélgica",
       "tags": [
         "difficulty:2"
       ],
-      "image": "belgica.webp"
+      "image": "belgica.webp",
+      "en": "Belgium"
     },
     {
       "text": "Países Bajos",
       "tags": [
         "difficulty:2"
       ],
-      "image": "paises-bajos.webp"
+      "image": "paises-bajos.webp",
+      "en": "Netherlands"
     },
     {
       "text": "Austria",
       "tags": [
         "difficulty:2"
       ],
-      "image": "austria.webp"
+      "image": "austria.webp",
+      "en": "Austria"
     },
     {
       "text": "Polonia",
       "tags": [
         "difficulty:2"
       ],
-      "image": "polonia.webp"
+      "image": "polonia.webp",
+      "en": "Poland"
     },
     {
       "text": "Ucrania",
       "tags": [
         "difficulty:2"
       ],
-      "image": "ucrania.webp"
+      "image": "ucrania.webp",
+      "en": "Ukraine"
     },
     {
       "text": "Finlandia",
       "tags": [
         "difficulty:2"
       ],
-      "image": "finlandia.webp"
+      "image": "finlandia.webp",
+      "en": "Finland"
     },
     {
       "text": "Noruega",
       "tags": [
         "difficulty:2"
       ],
-      "image": "noruega.webp"
+      "image": "noruega.webp",
+      "en": "Norway"
     },
     {
       "text": "Dinamarca",
       "tags": [
         "difficulty:2"
       ],
-      "image": "dinamarca.webp"
+      "image": "dinamarca.webp",
+      "en": "Denmark"
     },
     {
       "text": "Perú",
       "tags": [
         "difficulty:2"
       ],
-      "image": "peru.webp"
+      "image": "peru.webp",
+      "en": "Peru"
     }
   ]
 }

@@ -126,7 +126,7 @@ fun DeckCard(
                 val edge = Path().apply { op(outer, inner, PathOperation.Difference) }
                 drawPath(edge, Color.White.copy(alpha = 0.25f))
             }
-            .then("${deck.name}, ${wordsCount(deck.words.size)}".let { l -> Modifier.semantics { role = Role.Button; contentDescription = l } }),
+            .then("${deck.title}, ${wordsCount(deck.words.size)}".let { l -> Modifier.semantics { role = Role.Button; contentDescription = l } }),
     ) {
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Text(
@@ -136,7 +136,7 @@ fun DeckCard(
             )
             Box(Modifier.weight(1f))
             Text(
-                deck.name,
+                deck.title,
                 style = TextStyle(fontFamily = Fredoka, shadow = textShadow(Color.Black.copy(alpha = 0.3f), 2.dp, 8.dp)),
                 fontWeight = FontWeight.Bold, fontSize = 17.92.sp, lineHeight = 19.7.sp, color = DiloColors.Text,
             )

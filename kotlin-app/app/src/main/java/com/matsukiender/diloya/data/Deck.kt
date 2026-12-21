@@ -1,13 +1,17 @@
 package com.matsukiender.diloya.data
 
 import android.content.Context
+import com.matsukiender.diloya.i18n.Lang
 import com.matsukiender.diloya.i18n.t
 import org.json.JSONArray
 import org.json.JSONObject
 
 /** Palabra de un mazo. [tagged] dice si traía la etiqueta difficulty:N. */
 /** [image]: archivo WebP opcional en packs/img/<id del mazo>/ (plan, sección 3, desde la 3.1.0). */
-data class Word(val text: String, val difficulty: Int, val tagged: Boolean = true, val image: String? = null)
+data class Word(val text: String, val difficulty: Int, val tagged: Boolean = true, val image: String? = null, val textEn: String? = null) {
+    /** La palabra en el idioma de la app (los mazos propios no traen inglés). */
+    val shown: String get() = if (Lang.english) textEn ?: text else text
+}
 
 data class Deck(
     val id: String,
@@ -19,7 +23,13 @@ data class Deck(
     val colorB: Long,
     val words: List<Word>,
     val custom: Boolean = false,
+    val nameEn: String? = null,
+    val descriptionEn: String? = null,
 ) {
+    /** Nombre y descripción en el idioma de la app. */
+    val title: String get() = if (Lang.english) nameEn ?: name else name
+    val blurb: String get() = if (Lang.english) descriptionEn ?: description else description
+
     /** hasDifficultyTags() de js/models/deck.js. */
     val hasDifficultyTags: Boolean get() = words.any { it.tagged }
 }
@@ -54,7 +64,8 @@ object DeckParser {
                         .firstOrNull { it.startsWith("difficulty:") }
                         ?.removePrefix("difficulty:")?.toIntOrNull()
                     val image = w.optString("image").takeIf { it.isNotBlank() && !custom }
-                    Word(w.getString("text"), (diff ?: 0).coerceIn(0, 2), tagged = diff != null, image = image)
+                    val en = w.optString("en").takeIf { it.isNotBlank() }
+                    Word(w.getString("text"), (diff ?: 0).coerceIn(0, 2), tagged = diff != null, image = image, textEn = en)
                 }
                 else -> error("Cada palabra debe ser texto o {text, tags?}")
             }
@@ -69,6 +80,8 @@ object DeckParser {
             colorB = colors.getOrElse(1) { BRAND_2 },
             words = words,
             custom = custom,
+            nameEn = o.optString("name_en").takeIf { it.isNotBlank() },
+            descriptionEn = o.optString("description_en").takeIf { it.isNotBlank() },
         )
     }
 

@@ -1,7 +1,9 @@
 {
   "id": "anime",
   "name": "Anime",
+  "name_en": "Anime",
   "description": "Para los otakus del grupo.",
+  "description_en": "For the otakus in the group.",
   "icon": "🍥",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #ff4081, #7c4dff)",
@@ -10,361 +12,421 @@
       "text": "Goku",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Goku"
     },
     {
       "text": "Naruto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Naruto"
     },
     {
       "text": "Pikachu",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pikachu"
     },
     {
       "text": "Sailor Moon",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sailor Moon"
     },
     {
       "text": "Luffy",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Luffy"
     },
     {
       "text": "Doraemon",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Doraemon"
     },
     {
       "text": "Vegeta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Vegeta"
     },
     {
       "text": "Ash Ketchum",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ash Ketchum"
     },
     {
       "text": "Totoro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Totoro"
     },
     {
       "text": "Dragon Ball",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dragon Ball"
     },
     {
       "text": "One Piece",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "One Piece"
     },
     {
       "text": "Pokémon",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pokémon"
     },
     {
       "text": "Los Caballeros del Zodiaco",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Saint Seiya"
     },
     {
       "text": "Digimon",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Digimon"
     },
     {
       "text": "Hello Kitty",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hello Kitty"
     },
     {
       "text": "Gohan",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Gohan"
     },
     {
       "text": "Sasuke",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sasuke"
     },
     {
       "text": "Kakashi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Kakashi"
     },
     {
       "text": "Shin-chan",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shin-chan"
     },
     {
       "text": "Death Note",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Death Note"
     },
     {
       "text": "Attack on Titan",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Attack on Titan"
     },
     {
       "text": "Demon Slayer",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Demon Slayer"
     },
     {
       "text": "My Hero Academia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "My Hero Academia"
     },
     {
       "text": "Jujutsu Kaisen",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jujutsu Kaisen"
     },
     {
       "text": "Bleach",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bleach"
     },
     {
       "text": "Fullmetal Alchemist",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fullmetal Alchemist"
     },
     {
       "text": "One Punch Man",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "One Punch Man"
     },
     {
       "text": "Spy x Family",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spy x Family"
     },
     {
       "text": "Inuyasha",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Inuyasha"
     },
     {
       "text": "Ranma ½",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ranma ½"
     },
     {
       "text": "Supercampeones",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Captain Tsubasa"
     },
     {
       "text": "Sakura Card Captor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cardcaptor Sakura"
     },
     {
       "text": "Evangelion",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Evangelion"
     },
     {
       "text": "Tokyo Ghoul",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tokyo Ghoul"
     },
     {
       "text": "Haikyuu",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Haikyuu"
     },
     {
       "text": "Chainsaw Man",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Chainsaw Man"
     },
     {
       "text": "Hunter x Hunter",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hunter x Hunter"
     },
     {
       "text": "Yu-Gi-Oh!",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Yu-Gi-Oh!"
     },
     {
       "text": "Beyblade",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Beyblade"
     },
     {
       "text": "Candy Candy",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Candy Candy"
     },
     {
       "text": "Cowboy Bebop",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cowboy Bebop"
     },
     {
       "text": "Akira",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Akira"
     },
     {
       "text": "Steins;Gate",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Steins;Gate"
     },
     {
       "text": "Mob Psycho 100",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mob Psycho 100"
     },
     {
       "text": "Code Geass",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Code Geass"
     },
     {
       "text": "Dandadan",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dandadan"
     },
     {
       "text": "Vinland Saga",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Vinland Saga"
     },
     {
       "text": "Frieren",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Frieren"
     },
     {
       "text": "Ghost in the Shell",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ghost in the Shell"
     },
     {
       "text": "Berserk",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Berserk"
     },
     {
       "text": "JoJo's Bizarre Adventure",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "JoJo's Bizarre Adventure"
     },
     {
       "text": "Made in Abyss",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Made in Abyss"
     },
     {
       "text": "Violet Evergarden",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Violet Evergarden"
     },
     {
       "text": "Your Name",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Your Name"
     },
     {
       "text": "Sword Art Online",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sword Art Online"
     },
     {
       "text": "Black Clover",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Black Clover"
     },
     {
       "text": "Dr. Stone",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dr. Stone"
     },
     {
       "text": "Kaiju No. 8",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kaiju No. 8"
     },
     {
       "text": "Blue Lock",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Blue Lock"
     },
     {
       "text": "Oshi no Ko",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Oshi no Ko"
     }
   ]
 }

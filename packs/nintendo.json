@@ -1,7 +1,9 @@
 {
   "id": "nintendo",
   "name": "Personajes Nintendo",
+  "name_en": "Nintendo characters",
   "description": "Del Reino Champiñón a Hyrule.",
+  "description_en": "From the Mushroom Kingdom to Hyrule.",
   "icon": "🍄",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #e60012, #ff8f00)",
@@ -10,361 +12,421 @@
       "text": "Mario",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mario"
     },
     {
       "text": "Luigi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Luigi"
     },
     {
       "text": "Princesa Peach",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Princess Peach"
     },
     {
       "text": "Bowser",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bowser"
     },
     {
       "text": "Yoshi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Yoshi"
     },
     {
       "text": "Toad",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Toad"
     },
     {
       "text": "Donkey Kong",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Donkey Kong"
     },
     {
       "text": "Kirby",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Kirby"
     },
     {
       "text": "Link",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Link"
     },
     {
       "text": "Zelda",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Zelda"
     },
     {
       "text": "Pikachu",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pikachu"
     },
     {
       "text": "Hongo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mushroom"
     },
     {
       "text": "Estrella",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Star"
     },
     {
       "text": "Moneda",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Coin"
     },
     {
       "text": "Tubería verde",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Green pipe"
     },
     {
       "text": "Diddy Kong",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Diddy Kong"
     },
     {
       "text": "Wario",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Wario"
     },
     {
       "text": "Goomba",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Goomba"
     },
     {
       "text": "Concha azul",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Blue shell"
     },
     {
       "text": "Mario Kart",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mario Kart"
     },
     {
       "text": "Daisy",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Daisy"
     },
     {
       "text": "Rosalina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rosalina"
     },
     {
       "text": "Bowser Jr.",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bowser Jr."
     },
     {
       "text": "Koopa",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Koopa"
     },
     {
       "text": "Boo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Boo"
     },
     {
       "text": "Waluigi",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Waluigi"
     },
     {
       "text": "Planta piraña",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Piranha Plant"
     },
     {
       "text": "Shy Guy",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Shy Guy"
     },
     {
       "text": "Lakitu",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lakitu"
     },
     {
       "text": "Ganondorf",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ganondorf"
     },
     {
       "text": "Samus",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Samus"
     },
     {
       "text": "Fox McCloud",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fox McCloud"
     },
     {
       "text": "Ness",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ness"
     },
     {
       "text": "Pit",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pit"
     },
     {
       "text": "Villager",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Villager"
     },
     {
       "text": "Isabelle",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Isabelle"
     },
     {
       "text": "Inkling",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Inkling"
     },
     {
       "text": "Olimar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Olimar"
     },
     {
       "text": "Captain Falcon",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Captain Falcon"
     },
     {
       "text": "Toadette",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Toadette"
     },
     {
       "text": "Kamek",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kamek"
     },
     {
       "text": "Birdo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Birdo"
     },
     {
       "text": "Dry Bones",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dry Bones"
     },
     {
       "text": "Chain Chomp",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chain Chomp"
     },
     {
       "text": "Bob-omb",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bob-omb"
     },
     {
       "text": "Navi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Navi"
     },
     {
       "text": "Epona",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Epona"
     },
     {
       "text": "Midna",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Midna"
     },
     {
       "text": "Tingle",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tingle"
     },
     {
       "text": "King K. Rool",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "King K. Rool"
     },
     {
       "text": "Ridley",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ridley"
     },
     {
       "text": "Meta Knight",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Meta Knight"
     },
     {
       "text": "Rey Dedede",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "King Dedede"
     },
     {
       "text": "Marth",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Marth"
     },
     {
       "text": "Pauline",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pauline"
     },
     {
       "text": "Cappy",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cappy"
     },
     {
       "text": "Bullet Bill",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bullet Bill"
     },
     {
       "text": "Thwomp",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Thwomp"
     },
     {
       "text": "Spiny",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Spiny"
     },
     {
       "text": "Hammer Bro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hammer Bro"
     }
   ]
 }

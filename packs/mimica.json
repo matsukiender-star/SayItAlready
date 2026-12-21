@@ -1,7 +1,9 @@
 {
   "id": "mimica",
   "name": "Mímica",
+  "name_en": "Charades",
   "description": "¡Prohibido hablar! Solo actuar.",
+  "description_en": "No talking! Just act it out.",
   "icon": "🎭",
   "category": "mimica",
   "background": "linear-gradient(135deg, #00897b, #c0ca33)",
@@ -10,421 +12,491 @@
       "text": "Nadar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Swim"
     },
     {
       "text": "Bailar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dance"
     },
     {
       "text": "Dormir",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sleep"
     },
     {
       "text": "Comer",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Eat"
     },
     {
       "text": "Correr",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Run"
     },
     {
       "text": "Llorar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cry"
     },
     {
       "text": "Reír",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Laugh"
     },
     {
       "text": "Saltar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Jump"
     },
     {
       "text": "Cocinar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cook"
     },
     {
       "text": "Manejar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Drive"
     },
     {
       "text": "Leer",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Read"
     },
     {
       "text": "Escribir",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Write"
     },
     {
       "text": "Cantar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sing"
     },
     {
       "text": "Bostezar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Yawn"
     },
     {
       "text": "Estornudar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sneeze"
     },
     {
       "text": "Aplaudir",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Clap"
     },
     {
       "text": "Abrazar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hug"
     },
     {
       "text": "Volar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fly"
     },
     {
       "text": "Lavarse los dientes",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Brush your teeth"
     },
     {
       "text": "Peinarse",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Comb your hair"
     },
     {
       "text": "Pescar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Go fishing"
     },
     {
       "text": "Barrer",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sweep"
     },
     {
       "text": "Gritar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Scream"
     },
     {
       "text": "Tomar una foto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Take a photo"
     },
     {
       "text": "Pintar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Paint"
     },
     {
       "text": "Jugar boliche",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Go bowling"
     },
     {
       "text": "Hacer yoga",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Do yoga"
     },
     {
       "text": "Tejer",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Knit"
     },
     {
       "text": "Ordeñar una vaca",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Milk a cow"
     },
     {
       "text": "Patear un balón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Kick a ball"
     },
     {
       "text": "Andar en bicicleta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ride a bike"
     },
     {
       "text": "Esquiar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ski"
     },
     {
       "text": "Montar a caballo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ride a horse"
     },
     {
       "text": "Ponerse los zapatos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Put on your shoes"
     },
     {
       "text": "Inflar un globo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Blow up a balloon"
     },
     {
       "text": "Cambiar un pañal",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Change a diaper"
     },
     {
       "text": "Buscar las llaves",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Look for your keys"
     },
     {
       "text": "Hacer malabares",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Juggle"
     },
     {
       "text": "Lanzar una piedra",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Throw a rock"
     },
     {
       "text": "Remar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Row"
     },
     {
       "text": "Tocar la puerta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Knock on the door"
     },
     {
       "text": "Hacer lagartijas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Do push-ups"
     },
     {
       "text": "Planchar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Iron clothes"
     },
     {
       "text": "Escalar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Climb"
     },
     {
       "text": "Darse un baño",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Take a bath"
     },
     {
       "text": "Abrir un regalo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Open a present"
     },
     {
       "text": "Hacer un pastel",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bake a cake"
     },
     {
       "text": "Subir escaleras",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Climb the stairs"
     },
     {
       "text": "Comer espagueti",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Eat spaghetti"
     },
     {
       "text": "Tomar sopa caliente",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Eat hot soup"
     },
     {
       "text": "Desactivar una bomba",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Defuse a bomb"
     },
     {
       "text": "Cortar una cebolla",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chop an onion"
     },
     {
       "text": "Ser una estatua",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Be a statue"
     },
     {
       "text": "Caminar en la luna",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Walk on the moon"
     },
     {
       "text": "Perder el autobús",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Miss the bus"
     },
     {
       "text": "Pisar un chicle",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Step on gum"
     },
     {
       "text": "Tener hipo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Have the hiccups"
     },
     {
       "text": "Ver una película de terror",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Watch a horror movie"
     },
     {
       "text": "Ganar la lotería",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Win the lottery"
     },
     {
       "text": "Batear un jonrón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hit a home run"
     },
     {
       "text": "Domar un león",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tame a lion"
     },
     {
       "text": "Pelear con un mosquito",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Fight a mosquito"
     },
     {
       "text": "Atrapar una mosca",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Catch a fly"
     },
     {
       "text": "Subir a una montaña rusa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ride a roller coaster"
     },
     {
       "text": "Hacer una entrevista de trabajo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Go to a job interview"
     },
     {
       "text": "Cambiar una llanta",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Change a tire"
     },
     {
       "text": "Lavar un perro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Wash a dog"
     },
     {
       "text": "Despertarse tarde",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Oversleep"
     },
     {
       "text": "Bailar la Macarena",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dance the Macarena"
     },
     {
       "text": "Hacer surf",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Go surfing"
     }
   ]
 }

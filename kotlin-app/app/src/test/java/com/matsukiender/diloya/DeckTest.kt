@@ -47,6 +47,14 @@ class DeckTest {
                 assertTrue("duplicada en ${deck.id}: ${word.text}",
                     seen.add(word.text.lowercase()))
             }
+            // 3.1.0: cada mazo incluido trae su versión en inglés, sin repetidas.
+            assertTrue("${deck.id} sin name_en", !deck.nameEn.isNullOrBlank())
+            assertTrue("${deck.id} sin description_en", !deck.descriptionEn.isNullOrBlank())
+            val seenEn = mutableSetOf<String>()
+            for (word in deck.words) {
+                assertTrue("${deck.id}: ${word.text} sin inglés", !word.textEn.isNullOrBlank())
+                assertTrue("repetida en inglés en ${deck.id}: ${word.textEn}", seenEn.add(word.textEn!!.lowercase()))
+            }
             for (level in 0..2) {
                 assertTrue("${deck.id} nivel $level",
                     deck.words.count { it.difficulty == level } >= 8)

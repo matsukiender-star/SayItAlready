@@ -122,7 +122,7 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
                         { v -> update { it.copy(language = v) }; Lang.code = v },
                     )
                     Text(
-                        t("Los mazos incluidos siguen en español.", "The built-in decks stay in Spanish."),
+                        t("Los mazos incluidos también cambian de idioma. Tus mazos propios se quedan como los escribiste.", "The built-in decks switch language too. Your own decks stay as you wrote them."),
                         style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim, modifier = Modifier.padding(top = 8.dp),
                     )
                 }

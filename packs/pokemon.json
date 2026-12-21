@@ -1,7 +1,9 @@
 {
   "id": "pokemon",
   "name": "Pokémon",
+  "name_en": "Pokémon",
   "description": "¡Hay que atraparlos a todos!",
+  "description_en": "Gotta catch 'em all!",
   "icon": "⚡",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #ffcb05, #3d7dca)",
@@ -10,361 +12,421 @@
       "text": "Pikachu",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pikachu"
     },
     {
       "text": "Charmander",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Charmander"
     },
     {
       "text": "Bulbasaur",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bulbasaur"
     },
     {
       "text": "Squirtle",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Squirtle"
     },
     {
       "text": "Jigglypuff",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Jigglypuff"
     },
     {
       "text": "Meowth",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Meowth"
     },
     {
       "text": "Psyduck",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Psyduck"
     },
     {
       "text": "Snorlax",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Snorlax"
     },
     {
       "text": "Eevee",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Eevee"
     },
     {
       "text": "Mewtwo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mewtwo"
     },
     {
       "text": "Charizard",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Charizard"
     },
     {
       "text": "Gengar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Gengar"
     },
     {
       "text": "Togepi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Togepi"
     },
     {
       "text": "Pokébola",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Poké Ball"
     },
     {
       "text": "Ash",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ash"
     },
     {
       "text": "Misty",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Misty"
     },
     {
       "text": "Brock",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Brock"
     },
     {
       "text": "Equipo Rocket",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Team Rocket"
     },
     {
       "text": "Magikarp",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Magikarp"
     },
     {
       "text": "Mew",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mew"
     },
     {
       "text": "Lucario",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lucario"
     },
     {
       "text": "Gyarados",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gyarados"
     },
     {
       "text": "Onix",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Onix"
     },
     {
       "text": "Machamp",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Machamp"
     },
     {
       "text": "Vaporeon",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Vaporeon"
     },
     {
       "text": "Jolteon",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jolteon"
     },
     {
       "text": "Flareon",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Flareon"
     },
     {
       "text": "Dragonite",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dragonite"
     },
     {
       "text": "Lapras",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lapras"
     },
     {
       "text": "Ditto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ditto"
     },
     {
       "text": "Cubone",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cubone"
     },
     {
       "text": "Geodude",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Geodude"
     },
     {
       "text": "Pidgey",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pidgey"
     },
     {
       "text": "Rattata",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rattata"
     },
     {
       "text": "Caterpie",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Caterpie"
     },
     {
       "text": "Butterfree",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Butterfree"
     },
     {
       "text": "Vulpix",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Vulpix"
     },
     {
       "text": "Ninetales",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ninetales"
     },
     {
       "text": "Ekans",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ekans"
     },
     {
       "text": "Profesor Oak",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Professor Oak"
     },
     {
       "text": "Greninja",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Greninja"
     },
     {
       "text": "Garchomp",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Garchomp"
     },
     {
       "text": "Rayquaza",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rayquaza"
     },
     {
       "text": "Lugia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Lugia"
     },
     {
       "text": "Ho-Oh",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ho-Oh"
     },
     {
       "text": "Mimikyu",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mimikyu"
     },
     {
       "text": "Sylveon",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sylveon"
     },
     {
       "text": "Umbreon",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Umbreon"
     },
     {
       "text": "Espeon",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Espeon"
     },
     {
       "text": "Arceus",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Arceus"
     },
     {
       "text": "Zapdos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Zapdos"
     },
     {
       "text": "Articuno",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Articuno"
     },
     {
       "text": "Moltres",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Moltres"
     },
     {
       "text": "Celebi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Celebi"
     },
     {
       "text": "Blaziken",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Blaziken"
     },
     {
       "text": "Gardevoir",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gardevoir"
     },
     {
       "text": "Tyranitar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tyranitar"
     },
     {
       "text": "Scyther",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Scyther"
     },
     {
       "text": "Pokédex",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pokédex"
     },
     {
       "text": "Gimnasio Pokémon",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pokémon Gym"
     }
   ]
 }

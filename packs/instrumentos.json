@@ -1,7 +1,9 @@
 {
   "id": "instrumentos",
   "name": "Instrumentos musicales",
+  "name_en": "Musical instruments",
   "description": "¡Tócalo con las manos imaginarias!",
+  "description_en": "Play it with imaginary hands!",
   "icon": "🎸",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #6a1b9a, #ec407a)",
@@ -10,361 +12,421 @@
       "text": "Guitarra",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Guitar"
     },
     {
       "text": "Piano",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Piano"
     },
     {
       "text": "Batería",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Drum kit"
     },
     {
       "text": "Violín",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Violin"
     },
     {
       "text": "Flauta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Flute"
     },
     {
       "text": "Trompeta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Trumpet"
     },
     {
       "text": "Tambor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Drum"
     },
     {
       "text": "Micrófono",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Microphone"
     },
     {
       "text": "Maracas",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Maracas"
     },
     {
       "text": "Saxofón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Saxophone"
     },
     {
       "text": "Arpa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Harp"
     },
     {
       "text": "Guitarra eléctrica",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Electric guitar"
     },
     {
       "text": "Teclado",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Keyboard"
     },
     {
       "text": "Bajo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bass"
     },
     {
       "text": "Xilófono",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Xylophone"
     },
     {
       "text": "Pandero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tambourine"
     },
     {
       "text": "Armónica",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Harmonica"
     },
     {
       "text": "Silbato",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Whistle"
     },
     {
       "text": "Platillos",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cymbals"
     },
     {
       "text": "Campana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bell"
     },
     {
       "text": "Acordeón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Accordion"
     },
     {
       "text": "Violonchelo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cello"
     },
     {
       "text": "Clarinete",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Clarinet"
     },
     {
       "text": "Trombón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Trombone"
     },
     {
       "text": "Ukulele",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ukulele"
     },
     {
       "text": "Marimba",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Marimba"
     },
     {
       "text": "Bongós",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bongos"
     },
     {
       "text": "Güiro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Güiro"
     },
     {
       "text": "Tuba",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tuba"
     },
     {
       "text": "Gaita",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bagpipes"
     },
     {
       "text": "Triángulo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Triangle"
     },
     {
       "text": "Castañuelas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Castanets"
     },
     {
       "text": "Contrabajo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Double bass"
     },
     {
       "text": "Banjo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Banjo"
     },
     {
       "text": "Sintetizador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Synthesizer"
     },
     {
       "text": "Guitarrón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Guitarrón"
     },
     {
       "text": "Charango",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Charango"
     },
     {
       "text": "Cajón peruano",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Peruvian cajón"
     },
     {
       "text": "Órgano",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Organ"
     },
     {
       "text": "Corneta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cornet"
     },
     {
       "text": "Ocarina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ocarina"
     },
     {
       "text": "Oboe",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Oboe"
     },
     {
       "text": "Flauta dulce",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Recorder"
     },
     {
       "text": "Tornamesa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Turntable"
     },
     {
       "text": "Sitar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sitar"
     },
     {
       "text": "Cencerro",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cowbell"
     },
     {
       "text": "Kazoo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kazoo"
     },
     {
       "text": "Cuatro venezolano",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Venezuelan cuatro"
     },
     {
       "text": "Quena",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Quena"
     },
     {
       "text": "Zampoña",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pan flute"
     },
     {
       "text": "Bandoneón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bandoneon"
     },
     {
       "text": "Vihuela",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Vihuela"
     },
     {
       "text": "Piano de cola",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Grand piano"
     },
     {
       "text": "Campanas tubulares",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tubular bells"
     },
     {
       "text": "Congas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Congas"
     },
     {
       "text": "Cajón flamenco",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Flamenco cajón"
     },
     {
       "text": "Kalimba",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kalimba"
     },
     {
       "text": "Corno francés",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "French horn"
     },
     {
       "text": "Requinto",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Requinto guitar"
     },
     {
       "text": "Tamboril",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tamboril"
     }
   ]
 }

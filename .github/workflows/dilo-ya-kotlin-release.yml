@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.1.0-rc1
+  VERSION: 3.1.0-rc2
 
 jobs:
   release:
@@ -86,7 +86,7 @@ jobs:
             ${{ contains(env.VERSION, '-') && '> Versión de prueba. Solo les llega a quienes tienen encendido «Recibir versiones de prueba» en Ajustes.' || '' }}
 
             ### Qué hay de nuevo
-            - **Inglés:** en Ajustes → Idioma puedes cambiar la app a inglés. Cambia al instante. Los mazos siguen en español.
+            - **Inglés:** en Ajustes → Idioma puedes cambiar la app a inglés, con todo y mazos. Cambia al instante. Tus mazos propios se quedan como los escribiste.
             - **Cartas con imagen:** ahora una carta puede traer imagen junto a la palabra, sin internet.
             - **Mazo nuevo, Banderas del mundo:** 25 banderas para que tus amigos te den pistas del país.
 

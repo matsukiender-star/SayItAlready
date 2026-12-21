@@ -110,7 +110,7 @@ fun SummaryScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(deck.icon.ifEmpty { "🃏" }, fontSize = 14.4.sp)
-                        Text(deck.name, style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 14.4.sp)
+                        Text(deck.title, style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 14.4.sp)
                     }
                     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp)) {
                         val fs = (maxWidth.value * 0.08f).coerceIn(28.8f, 38.4f)

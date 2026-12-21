@@ -1,7 +1,9 @@
 {
   "id": "dosmil",
   "name": "Los años 2000",
+  "name_en": "The 2000s",
   "description": "Nostalgia pura: MSN, Tamagotchi y RBD.",
+  "description_en": "Pure nostalgia: MSN, Tamagotchi and RBD.",
   "icon": "💿",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #ec407a, #26c6da)",
@@ -10,361 +12,421 @@
       "text": "Tamagotchi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tamagotchi"
     },
     {
       "text": "MSN Messenger",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "MSN Messenger"
     },
     {
       "text": "iPod",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "iPod"
     },
     {
       "text": "Nokia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Nokia"
     },
     {
       "text": "Disco compacto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Compact disc"
     },
     {
       "text": "Blockbuster",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Blockbuster"
     },
     {
       "text": "MySpace",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "MySpace"
     },
     {
       "text": "Rebelde",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rebelde"
     },
     {
       "text": "High School Musical",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "High School Musical"
     },
     {
       "text": "Hannah Montana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hannah Montana"
     },
     {
       "text": "Crocs",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Crocs"
     },
     {
       "text": "Shrek",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shrek"
     },
     {
       "text": "Game Boy",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Game Boy"
     },
     {
       "text": "Bob Esponja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "SpongeBob"
     },
     {
       "text": "Beyblade",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Beyblade"
     },
     {
       "text": "Yu-Gi-Oh!",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Yu-Gi-Oh!"
     },
     {
       "text": "Harry Potter",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Harry Potter"
     },
     {
       "text": "Tazos",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pogs"
     },
     {
       "text": "Walkman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Walkman"
     },
     {
       "text": "Discman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Discman"
     },
     {
       "text": "Hi5",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hi5"
     },
     {
       "text": "Fotolog",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fotolog"
     },
     {
       "text": "Zumbido de MSN",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "MSN nudge"
     },
     {
       "text": "BlackBerry",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "BlackBerry"
     },
     {
       "text": "PSP",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "PSP"
     },
     {
       "text": "Nintendo DS",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Nintendo DS"
     },
     {
       "text": "Wii",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wii"
     },
     {
       "text": "Juegos de Friv",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Friv games"
     },
     {
       "text": "Club Penguin",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Club Penguin"
     },
     {
       "text": "Habbo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Habbo"
     },
     {
       "text": "Floricienta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Floricienta"
     },
     {
       "text": "Lizzie McGuire",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lizzie McGuire"
     },
     {
       "text": "Los Jonas Brothers",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Jonas Brothers"
     },
     {
       "text": "Avril Lavigne",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Avril Lavigne"
     },
     {
       "text": "Britney Spears",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Britney Spears"
     },
     {
       "text": "Gasolina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gasolina"
     },
     {
       "text": "La Academia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "La Academia"
     },
     {
       "text": "Big Brother",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Big Brother"
     },
     {
       "text": "Emo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Emo"
     },
     {
       "text": "Reggaetón viejito",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Old-school reggaeton"
     },
     {
       "text": "Ares",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ares"
     },
     {
       "text": "LimeWire",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "LimeWire"
     },
     {
       "text": "Ringtone polifónico",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Polyphonic ringtone"
     },
     {
       "text": "Motorola Razr",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Motorola Razr"
     },
     {
       "text": "Pantalla de tubo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tube TV"
     },
     {
       "text": "Metroflog",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Metroflog"
     },
     {
       "text": "Grabar CD",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Burning CDs"
     },
     {
       "text": "Módem de internet",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dial-up modem"
     },
     {
       "text": "Encarta",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Encarta"
     },
     {
       "text": "Paint",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "MS Paint"
     },
     {
       "text": "Buscaminas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Minesweeper"
     },
     {
       "text": "Pinball de Windows",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "3D Pinball"
     },
     {
       "text": "Winamp",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Winamp"
     },
     {
       "text": "DVD pirata",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bootleg DVD"
     },
     {
       "text": "Ciber café",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Internet café"
     },
     {
       "text": "Tarjeta de memoria",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Memory card"
     },
     {
       "text": "Correo de Hotmail",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hotmail account"
     },
     {
       "text": "Pokémon cristal",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pokémon Crystal"
     },
     {
       "text": "Tetris de 9999 juegos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "9999-in-1 brick game"
     },
     {
       "text": "Plantas contra zombis",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Plants vs. Zombies"
     }
   ]
 }

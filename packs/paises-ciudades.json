@@ -1,7 +1,9 @@
 {
   "id": "paises-ciudades",
   "name": "Países y ciudades",
+  "name_en": "Countries and cities",
   "description": "Un viaje alrededor del mundo sin salir de la sala.",
+  "description_en": "A trip around the world without leaving the couch.",
   "icon": "🌎",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #00695c, #26c6da)",
@@ -10,421 +12,491 @@
       "text": "México",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mexico"
     },
     {
       "text": "Estados Unidos",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "United States"
     },
     {
       "text": "España",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Spain"
     },
     {
       "text": "Brasil",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Brazil"
     },
     {
       "text": "Argentina",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Argentina"
     },
     {
       "text": "Japón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Japan"
     },
     {
       "text": "China",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "China"
     },
     {
       "text": "Francia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "France"
     },
     {
       "text": "Italia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Italy"
     },
     {
       "text": "Canadá",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Canada"
     },
     {
       "text": "Colombia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Colombia"
     },
     {
       "text": "Perú",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Peru"
     },
     {
       "text": "Chile",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Chile"
     },
     {
       "text": "Alemania",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Germany"
     },
     {
       "text": "Inglaterra",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "England"
     },
     {
       "text": "Rusia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Russia"
     },
     {
       "text": "Egipto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Egypt"
     },
     {
       "text": "India",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "India"
     },
     {
       "text": "Cuba",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cuba"
     },
     {
       "text": "Australia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Australia"
     },
     {
       "text": "París",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Paris"
     },
     {
       "text": "Nueva York",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "New York"
     },
     {
       "text": "Cancún",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cancun"
     },
     {
       "text": "Roma",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rome"
     },
     {
       "text": "Londres",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "London"
     },
     {
       "text": "Venezuela",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Venezuela"
     },
     {
       "text": "Ecuador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ecuador"
     },
     {
       "text": "Uruguay",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Uruguay"
     },
     {
       "text": "Paraguay",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Paraguay"
     },
     {
       "text": "Bolivia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bolivia"
     },
     {
       "text": "Guatemala",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Guatemala"
     },
     {
       "text": "Costa Rica",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Costa Rica"
     },
     {
       "text": "Puerto Rico",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Puerto Rico"
     },
     {
       "text": "Grecia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Greece"
     },
     {
       "text": "Portugal",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Portugal"
     },
     {
       "text": "Corea del Sur",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "South Korea"
     },
     {
       "text": "Holanda",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Netherlands"
     },
     {
       "text": "Suiza",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Switzerland"
     },
     {
       "text": "Turquía",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Turkey"
     },
     {
       "text": "Marruecos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Morocco"
     },
     {
       "text": "Las Vegas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Las Vegas"
     },
     {
       "text": "Tokio",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tokyo"
     },
     {
       "text": "Barcelona",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Barcelona"
     },
     {
       "text": "Buenos Aires",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Buenos Aires"
     },
     {
       "text": "Guadalajara",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Guadalajara"
     },
     {
       "text": "Monterrey",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Monterrey"
     },
     {
       "text": "Bogotá",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bogotá"
     },
     {
       "text": "Lima",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lima"
     },
     {
       "text": "Madrid",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Madrid"
     },
     {
       "text": "Río de Janeiro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rio de Janeiro"
     },
     {
       "text": "Dubái",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dubai"
     },
     {
       "text": "Oaxaca",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Oaxaca"
     },
     {
       "text": "Islandia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Iceland"
     },
     {
       "text": "Noruega",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Norway"
     },
     {
       "text": "Nueva Zelanda",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "New Zealand"
     },
     {
       "text": "Tailandia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Thailand"
     },
     {
       "text": "Vietnam",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Vietnam"
     },
     {
       "text": "Sudáfrica",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "South Africa"
     },
     {
       "text": "Kenia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kenya"
     },
     {
       "text": "Mongolia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mongolia"
     },
     {
       "text": "Finlandia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Finland"
     },
     {
       "text": "Croacia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Croatia"
     },
     {
       "text": "Machu Picchu",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Machu Picchu"
     },
     {
       "text": "Cartagena",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cartagena"
     },
     {
       "text": "Montevideo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Montevideo"
     },
     {
       "text": "Estambul",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Istanbul"
     },
     {
       "text": "Praga",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Prague"
     },
     {
       "text": "Ámsterdam",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Amsterdam"
     },
     {
       "text": "Singapur",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Singapore"
     },
     {
       "text": "Patagonia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Patagonia"
     }
   ]
 }

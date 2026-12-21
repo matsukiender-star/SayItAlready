@@ -79,7 +79,7 @@ class WordStageState {
     /** show() de word-stage.js: saca la tarjeta actual y pone [word]. */
     fun show(word: Word?, exit: Exit = Exit.FADE) {
         cards.lastOrNull { it.exit == null }?.exit = exit
-        if (word != null) cards.add(StageCard(next++, word.text, word.image))
+        if (word != null) cards.add(StageCard(next++, word.shown, word.image))
     }
 }
 
