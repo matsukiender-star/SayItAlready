@@ -1,8 +1,6 @@
 package com.matsukiender.diloya.i18n
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 
 /**
  * Idioma de la interfaz: español (por defecto) o inglés.
@@ -15,7 +13,19 @@ object Lang {
     const val ES = "es"
     const val EN = "en"
 
-    var code by mutableStateOf(ES)
+    private var state = mutableStateOf(ES)
+
+    /** Cambiarlo con la app abierta (Ajustes) redibuja el texto al momento. */
+    var code: String
+        get() = state.value
+        set(value) { state.value = value }
+
+    /**
+     * Idioma guardado, antes de dibujar nada (al abrir la app y en las capturas):
+     * crea el estado con ese valor en vez de escribirlo, así no queda ningún
+     * cambio pendiente que avisar.
+     */
+    fun start(id: String?) { state = mutableStateOf(of(id)) }
 
     val english: Boolean get() = code == EN
 

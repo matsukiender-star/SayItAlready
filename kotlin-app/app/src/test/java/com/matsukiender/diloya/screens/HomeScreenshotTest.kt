@@ -45,10 +45,10 @@ class HomeScreenshotTest {
         }
     }
 
-    @After fun spanish() { Lang.code = Lang.ES }
+    @After fun spanish() = Lang.start(Lang.ES)
 
     private fun home(name: String, preview: String? = null, checked: Boolean = false, lang: String = Lang.ES) {
-        Lang.code = lang
+        Lang.start(lang)
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
         if (checked) store.recordUpdateCheck(1L, null)
@@ -91,7 +91,7 @@ class HomeScreenshotTest {
         captureRoboImage("build/screens/k-summary.png") {
             Frame { SummaryScreen(deck, results, Feedback(app) { store.settings }, {}, {}) }
         }
-        Lang.code = Lang.EN
+        Lang.start(Lang.EN)
         captureRoboImage("build/screens/k-summary-en.png") {
             Frame { SummaryScreen(deck, results, Feedback(app) { store.settings }, {}, {}) }
         }
@@ -104,10 +104,10 @@ class HomeScreenshotTest {
 class GameScreenshotTest {
     private val app get() = RuntimeEnvironment.getApplication()
 
-    @After fun spanish() { Lang.code = Lang.ES }
+    @After fun spanish() = Lang.start(Lang.ES)
 
     private fun game(name: String, preview: String, mode: ControlMode = ControlMode.GYRO, deckId: String = "anime", lang: String = Lang.ES) {
-        Lang.code = lang
+        Lang.start(lang)
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
         val deck = decks.first { it.id == deckId }
@@ -139,13 +139,13 @@ class GameScreenshotTest {
 class TallScreenshotTest {
     private val app get() = RuntimeEnvironment.getApplication()
 
-    @After fun spanish() { Lang.code = Lang.ES }
+    @After fun spanish() = Lang.start(Lang.ES)
 
     @Test fun settingsFull() = full("k-settings-full", Lang.ES)
     @Test fun settingsFullEn() = full("k-settings-full-en", Lang.EN)
 
     private fun full(name: String, lang: String) {
-        Lang.code = lang
+        Lang.start(lang)
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
         captureRoboImage("build/screens/$name.png") {

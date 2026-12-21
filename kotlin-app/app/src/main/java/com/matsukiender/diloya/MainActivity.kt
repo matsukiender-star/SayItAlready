@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val decks = DeckParser.loadAll(this)
         val store = Store(this)
-        Lang.code = store.settings.language
+        Lang.start(store.settings.language)
         val feedback = Feedback(this) { store.settings }
         // env(safe-area-inset-*): se leen de la ventana directamente.
         ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, w ->
