@@ -15,7 +15,7 @@ object Lang {
     const val ES = "es"
     const val EN = "en"
 
-    var code by mutableStateOf(ES)
+    var code: String = ES
 
     val english: Boolean get() = code == EN
 
