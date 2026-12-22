@@ -7,10 +7,12 @@ import java.util.zip.Inflater
 import kotlin.random.Random
 
 /**
- * Compresión de mazos de js/services/compress.js. El enlace web de la 2.0.0
- * se quitó porque esa web nunca se publicó; compartir vuelve en la 3.2.0.
+ * Compresión de mazos de js/services/compress.js. La usa el código de mazo
+ * (DeckCode) del QR, el archivo .diloya y «Copiar código».
  */
 object Share {
+    class TooBig : Exception()
+
     /** DeflateRaw + base64 apto para URL, sin «=». */
     fun compress(text: String): String {
         val deflater = Deflater(Deflater.DEFAULT_COMPRESSION, true)
@@ -23,7 +25,8 @@ object Share {
         return Base64.encodeToString(out.toByteArray(), Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
     }
 
-    fun decompress(b64: String): String {
+    /** Al revés; [limit] corta los códigos que se inflan de más (bytes). */
+    fun decompress(b64: String, limit: Int = Int.MAX_VALUE): String {
         val bytes = Base64.decode(b64, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
         val inflater = Inflater(true)
         inflater.setInput(bytes)
@@ -33,6 +36,7 @@ object Share {
             val n = inflater.inflate(buf)
             if (n == 0 && (inflater.needsInput() || inflater.needsDictionary())) break
             out.write(buf, 0, n)
+            if (out.size() > limit) { inflater.end(); throw TooBig() }
         }
         inflater.end()
         return out.toString(Charsets.UTF_8.name())

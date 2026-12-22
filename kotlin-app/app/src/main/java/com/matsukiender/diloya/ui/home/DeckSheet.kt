@@ -58,6 +58,7 @@ import com.matsukiender.diloya.ui.Motion
 import com.matsukiender.diloya.ui.Pill
 import com.matsukiender.diloya.ui.SectionLabel
 import com.matsukiender.diloya.ui.Segmented
+import com.matsukiender.diloya.ui.BtnKind
 import com.matsukiender.diloya.ui.boxShadow
 import com.matsukiender.diloya.ui.deckBrush
 import com.matsukiender.diloya.ui.enterOnce
@@ -76,9 +77,11 @@ fun DeckSheet(
     settings: Settings,
     onDismiss: () -> Unit,
     onPlay: (Deck, Int) -> Unit,
+    /** Mazos propios: abre el editor en «Compartir». */
+    onShare: ((Deck) -> Unit)? = null,
 ) {
     DialogLayer(visible && deck != null, onDismiss, DialogStyle.Sheet) {
-        if (deck != null) SheetContent(deck, visible, settings, onDismiss, onPlay)
+        if (deck != null) SheetContent(deck, visible, settings, onDismiss, onPlay, onShare)
     }
 }
 
@@ -90,6 +93,7 @@ private fun SheetContent(
     settings: Settings,
     onDismiss: () -> Unit,
     onPlay: (Deck, Int) -> Unit,
+    onShare: ((Deck) -> Unit)?,
 ) {
     val motion = LocalMotion.current
     val safe = LocalSafeArea.current
@@ -142,6 +146,12 @@ private fun SheetContent(
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
                 )
             }
+            deck.sharedBy?.let { by ->
+                Text(
+                    t("Compartido por $by", "Shared by $by"), style = BodyStyle, fontSize = 13.6.sp,
+                    color = DiloColors.Text.copy(alpha = 0.92f), modifier = Modifier.padding(top = 6.dp),
+                )
+            }
             Text(
                 wordsCount(deck.words.size),
                 style = BodyStyle, fontSize = 12.48.sp, fontWeight = FontWeight.Bold, color = DiloColors.Text,
@@ -187,6 +197,9 @@ private fun SheetContent(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
             Text("⏱ ${settings.timerDuration} s", style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.TextMuted)
             Text(settings.controlMode.label, style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.TextMuted)
+        }
+        if (deck.custom && onShare != null) {
+            DiloButton(t("📤 Compartir mazo", "📤 Share deck"), Modifier.fillMaxWidth(), kind = BtnKind.Ghost) { onShare(deck) }
         }
         StartButton(launch.value, launching) {
             if (launching) return@StartButton

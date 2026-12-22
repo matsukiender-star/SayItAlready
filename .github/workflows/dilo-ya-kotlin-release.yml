@@ -10,6 +10,7 @@ on:
     branches:
       - muse/dilo-ya-kotlin-3.0.0
       - dilo-ya-3.1.0
+      - dilo-ya-3.2.0
   workflow_dispatch:
     inputs:
       publish:
@@ -21,7 +22,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.1.0
+  VERSION: 3.2.0-rc1
 
 jobs:
   release:
@@ -86,8 +87,8 @@ jobs:
             ${{ contains(env.VERSION, '-') && '> Versión de prueba. Solo les llega a quienes tienen encendido «Recibir versiones de prueba» en Ajustes.' || '' }}
 
             ### Qué hay de nuevo
-            - **Inglés:** en Ajustes → Idioma puedes cambiar la app a inglés, con todo y mazos. Cambia al instante. Tus mazos propios se quedan como los escribiste.
-            - **Cartas con imagen:** ahora una carta puede traer imagen junto a la palabra, sin internet.
-            - **Mazo nuevo, Banderas del mundo:** 25 banderas para que tus amigos te den pistas del país.
+            - **Comparte tus mazos:** en el editor, la pestaña Compartir trae el código QR del mazo, «Copiar código» y «Enviar archivo» (.diloya) para WhatsApp, Telegram o Quick Share. Si pones tu nombre, a quien lo reciba le sale «Compartido por» y tu nombre.
+            - **Recibe mazos:** en el inicio, «Recibir mazo» escanea el QR con la cámara sin salir de la app, abre el archivo o pega el código. El mazo llega con su animación y te pregunta si lo agregas; si ya tienes uno con el mismo nombre, lo reemplazas o guardas una copia.
+            - Todo funciona sin internet. La cámara solo se pide la primera vez que tocas «Escanear QR».
 
-            Se actualiza encima de la 3.0.0 desde la misma app, sin desinstalar nada. El archivo .sha256 trae la huella SHA-256 de la descarga. Requiere Android 7.0 o superior.
+            Se actualiza encima de la 3.1.0 desde la misma app, sin desinstalar nada. El archivo .sha256 trae la huella SHA-256 de la descarga. Requiere Android 7.0 o superior.

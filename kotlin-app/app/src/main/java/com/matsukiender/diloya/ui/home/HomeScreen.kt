@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.sp
 import com.matsukiender.diloya.audio.Feedback
 import com.matsukiender.diloya.data.Categories
 import com.matsukiender.diloya.data.Deck
+import com.matsukiender.diloya.data.DeckCode
+import com.matsukiender.diloya.data.DeckValidation
 import com.matsukiender.diloya.data.Store
 import com.matsukiender.diloya.ui.BlurredWhen
 import com.matsukiender.diloya.ui.BodyStyle
@@ -63,6 +65,11 @@ fun HomeScreen(
     onPlay: (Deck, Int) -> Unit,
     /** Solo para las capturas de prueba: abre un diálogo al empezar. */
     preview: String? = null,
+    /** Un mazo que llegó de fuera (QR con la cámara del sistema o un archivo .diloya). */
+    incoming: String? = null,
+    onIncomingHandled: () -> Unit = {},
+    /** Solo para las capturas de prueba: el mazo que acaba de llegar. */
+    previewReceived: DeckCode.Received? = null,
 ) {
     val safe = LocalSafeArea.current
     val scope = rememberCoroutineScope()
@@ -78,8 +85,26 @@ fun HomeScreen(
     var sheetOpen by remember { mutableStateOf(sheetDeck != null) }
     var settingsOpen by remember { mutableStateOf(preview?.startsWith("settings") == true) }
     var helpOpen by remember { mutableStateOf(preview?.startsWith("help") == true) }
-    var editor by remember { mutableStateOf<EditorRequest?>(if (preview?.startsWith("editor") == true) EditorRequest.Create else null) }
+    var editor by remember {
+        mutableStateOf<EditorRequest?>(
+            when {
+                preview == "editor:share" -> store.customDecks.firstOrNull()?.let { EditorRequest.Edit(it) } ?: EditorRequest.Create
+                preview?.startsWith("editor") == true -> EditorRequest.Create
+                else -> null
+            },
+        )
+    }
     var editorOpen by remember { mutableStateOf(preview?.startsWith("editor") == true) }
+    var editorTab by remember { mutableStateOf(if (preview == "editor:share") "share" else "editor") }
+    var sharerName by remember { mutableStateOf(store.settings.sharerName) }
+    // Recibir mazos: «Recibir mazo», el escáner y la llegada con su animación.
+    var receiveOpen by remember { mutableStateOf(preview?.startsWith("receive") == true) }
+    var receiveError by remember {
+        mutableStateOf(if (preview == "receive:error") runCatching { DeckCode.decode("hola") }.exceptionOrNull()?.message else null)
+    }
+    var scannerOpen by remember { mutableStateOf(preview == "scanner") }
+    var received by remember { mutableStateOf(previewReceived) }
+    var importOpen by remember { mutableStateOf(previewReceived != null) }
     var rolls by remember { mutableIntStateOf(0) }
     // Cada «render» de la web: la lista se arma de nuevo y las tarjetas entran.
     var renderAt by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -93,9 +118,31 @@ fun HomeScreen(
     val showAddCard = category == Categories.ALL || category == Categories.MINE
 
     fun openDeck(deck: Deck) { sheetDeck = deck; sheetOpen = true }
-    fun openEditor(req: EditorRequest) { editor = req; editorOpen = true }
+    fun openEditor(req: EditorRequest, tab: String = "editor") { editor = req; editorTab = tab; editorOpen = true }
 
-    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen
+    fun receive(text: String) {
+        try {
+            received = DeckCode.decode(text)
+            receiveError = null
+            receiveOpen = false
+            scannerOpen = false
+            importOpen = true
+        } catch (e: DeckValidation.InvalidDeck) {
+            receiveError = e.message
+            scannerOpen = false
+            receiveOpen = true
+        }
+    }
+    fun receiveFailed(message: String) { receiveError = message; scannerOpen = false; receiveOpen = true }
+    LaunchedEffect(incoming) {
+        if (incoming != null) {
+            sheetOpen = false; settingsOpen = false; helpOpen = false; editorOpen = false
+            receive(incoming)
+            onIncomingHandled()
+        }
+    }
+
+    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen || receiveOpen || scannerOpen || importOpen
     BlurredWhen(anyOpen, modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val gap = if (maxWidth <= 360.dp) 10.dp else 12.dp
@@ -173,6 +220,12 @@ fun HomeScreen(
                             Modifier.cardInAt(renderAt, (first + shown.size) * 45),
                         )
                     }
+                    item(key = "receive") {
+                        ReceiveDeckCard(
+                            { receiveError = null; receiveOpen = true },
+                            Modifier.cardInAt(renderAt, (first + shown.size + 1) * 45),
+                        )
+                    }
                 }
                 if (shown.isEmpty()) {
                     full("empty") {
@@ -203,6 +256,7 @@ fun HomeScreen(
             store.recordPlay(deck.id)
             onPlay(deck, difficulty)
         },
+        onShare = { deck -> sheetOpen = false; openEditor(EditorRequest.Edit(deck), "share") },
     )
     SettingsDialog(settingsOpen, store, updates, onDismiss = { settingsOpen = false })
     HelpDialog(helpOpen, onDismiss = { helpOpen = false }, initialPage = preview?.removePrefix("help:")?.toIntOrNull() ?: 0)
@@ -212,7 +266,48 @@ fun HomeScreen(
         onDismiss = { editorOpen = false },
         onSave = { deck -> store.saveDeck(deck); customs = store.customDecks; render() },
         onDelete = { deck -> store.deleteDeck(deck.id); customs = store.customDecks; render() },
-        startTab = if (preview == "editor:qr") "qr" else "editor",
+        sharerName = sharerName,
+        onSharerName = { name -> sharerName = name; store.updateSettings { it.copy(sharerName = name.trim()) } },
+        startTab = editorTab,
+    )
+    ReceiveDialog(
+        visible = receiveOpen,
+        error = receiveError,
+        onDismiss = { receiveOpen = false; receiveError = null },
+        onScan = { receiveError = null; receiveOpen = false; scannerOpen = true },
+        onText = ::receive,
+        onError = ::receiveFailed,
+    )
+    ScannerDialog(
+        visible = scannerOpen,
+        onDismiss = { scannerOpen = false; receiveOpen = true },
+        onCode = ::receive,
+        onCameraError = { receiveFailed(t("No se pudo abrir la cámara. Puedes abrir el archivo o pegar el código.", "Couldn't open the camera. You can open the file or paste the code.")) },
+        camera = preview == null,
+    )
+    val incomingDeck = received
+    ImportDialog(
+        received = incomingDeck,
+        visible = importOpen,
+        existing = incomingDeck?.let { DeckCode.sameName(it.deck.name, customs) },
+        onDismiss = { importOpen = false },
+        onChoose = { choice ->
+            val r = incomingDeck
+            if (r != null) {
+                val deck = when (choice) {
+                    ImportChoice.Add -> r.deck
+                    ImportChoice.Replace -> r.deck.copy(id = DeckCode.sameName(r.deck.name, customs)?.id ?: r.deck.id)
+                    ImportChoice.Copy -> r.deck.copy(name = DeckCode.copyName(r.deck.name, customs.map { it.name }))
+                }
+                store.saveDeck(deck)
+                customs = store.customDecks
+                feedback.tap()
+                category = Categories.ALL
+                query = ""
+                render()
+            }
+            importOpen = false
+        },
     )
     UpdateDialog(updates)
 }

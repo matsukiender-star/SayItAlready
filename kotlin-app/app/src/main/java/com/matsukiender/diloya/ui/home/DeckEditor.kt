@@ -66,7 +66,6 @@ import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.Fredoka
 import com.matsukiender.diloya.ui.Motion
-import com.matsukiender.diloya.ui.RepairNotice
 import com.matsukiender.diloya.ui.Segmented
 import com.matsukiender.diloya.ui.pressScale
 import com.matsukiender.diloya.ui.rise
@@ -81,6 +80,7 @@ private class WordRow(val key: Long, text: String, difficulty: Int) {
 /** DeckForm de la 2.0.0: campos del editor ⇄ mazo. */
 private class FormState {
     var editingId: String? = null
+    var sharedBy: String? = null
     var icon by mutableStateOf("")
     var name by mutableStateOf("")
     var desc by mutableStateOf("")
@@ -90,13 +90,14 @@ private class FormState {
     private var nextKey = 0L
 
     fun reset() {
-        editingId = null; icon = ""; name = ""; desc = ""
+        editingId = null; sharedBy = null; icon = ""; name = ""; desc = ""
         color1 = DeckText.randomVividColor(); color2 = DeckText.randomVividColor()
         words.clear()
     }
 
     fun fill(deck: Deck, keepId: Boolean) {
         if (keepId) editingId = deck.id
+        sharedBy = deck.sharedBy
         icon = deck.icon; name = deck.name; desc = deck.description
         color1 = deck.colorA; color2 = deck.colorB
         words.clear()
@@ -119,11 +120,12 @@ private class FormState {
             colorB = color2,
             words = words.map { Word(it.text.trim(), it.difficulty) }.filter { it.text.isNotEmpty() },
             custom = true,
+            sharedBy = sharedBy,
         )
     }
 }
 
-/** <deck-editor>: crear, editar e importar mazos con JSON. El código QR está en reparación. */
+/** <deck-editor>: crear, editar e importar mazos con JSON, y compartirlos (QR, código o archivo). */
 @Composable
 fun DeckEditor(
     request: EditorRequest?,
@@ -131,7 +133,9 @@ fun DeckEditor(
     onDismiss: () -> Unit,
     onSave: (Deck) -> Unit,
     onDelete: (Deck) -> Unit,
-    /** Solo para las capturas de prueba: la pestaña con la que abre. */
+    sharerName: String = "",
+    onSharerName: (String) -> Unit = {},
+    /** La pestaña con la que abre: "editor", o "share" desde «Compartir». */
     startTab: String = "editor",
 ) {
     DialogLayer(visible && request != null, onDismiss) {
@@ -178,13 +182,13 @@ fun DeckEditor(
                     color = DiloColors.Text, modifier = Modifier.padding(end = 40.dp, bottom = 6.dp),
                 )
                 Segmented(
-                    listOf("editor" to "Editor", "json" to "JSON", "qr" to t("Código QR", "QR code")), tab, ::switchTab,
+                    listOf("editor" to "Editor", "json" to "JSON", "share" to t("Compartir", "Share")), tab, ::switchTab,
                     Modifier.padding(top = 12.dp, bottom = 16.dp),
                 )
                 when (tab) {
                     "editor" -> EditorPane(form, Modifier.rise(tab, durationMs = Motion.DUR))
                     "json" -> JsonPane(json, { json = it }, Modifier.rise(tab, durationMs = Motion.DUR))
-                    else -> QrPane(Modifier.rise(tab, durationMs = Motion.DUR))
+                    else -> SharePane(form.read(), sharerName, onSharerName, Modifier.rise(tab, durationMs = Motion.DUR))
                 }
                 if (error.isNotEmpty()) {
                     Text(error, style = BodyStyle, fontSize = 14.08.sp, color = DiloColors.Danger, modifier = Modifier.padding(top = 8.dp))
@@ -212,7 +216,7 @@ fun DeckEditor(
 }
 
 @Composable
-private fun FieldLabel(text: String) {
+internal fun FieldLabel(text: String) {
     Text(
         text.uppercase(), style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold,
         letterSpacing = 0.06.em, color = DiloColors.TextDim, modifier = Modifier.padding(bottom = 6.dp),
@@ -221,7 +225,7 @@ private fun FieldLabel(text: String) {
 
 /** input[type=text] de la 2.0.0: fondo oscuro, borde que se pinta al enfocar. */
 @Composable
-private fun Field(
+internal fun Field(
     value: String,
     onValue: (String) -> Unit,
     placeholder: String,
@@ -359,17 +363,5 @@ private fun JsonPane(json: String, onJson: (String) -> Unit, modifier: Modifier)
         json, onJson,
         "{\"id\":\"mi-mazo\",\"name\":\"Mi mazo\",\"icon\":\"🎲\",\"words\":[{\"text\":\"Ejemplo\",\"tags\":[\"difficulty:0\"]}]}",
         modifier.fillMaxWidth(), singleLine = false, mono = true, size = 12.8f, minHeight = 260.dp,
-    )
-}
-
-/** La pestaña «Código QR», en reparación: el código de la 2.0.0 llevaba a una web que nunca existió. */
-@Composable
-private fun QrPane(modifier: Modifier) {
-    RepairNotice(
-        title = t("Código QR en reparación", "QR code being fixed"),
-        message = t("El código QR de la 2.0.0 llevaba a una página web que nunca se publicó, así que no servía. Va a volver para escanearse desde la app, sin internet.", "The 2.0.0 QR code pointed to a web page that was never published, so it didn't work. It's coming back to be scanned from the app, with no internet."),
-        hint = t("Mientras tanto: en la pestaña JSON copia el texto y mándalo por WhatsApp. Quien lo reciba lo pega en su pestaña JSON y toca Guardar.", "Meanwhile: copy the text in the JSON tab and send it on WhatsApp. Whoever gets it pastes it in their JSON tab and taps Save."),
-        eta = t("Llega en la 3.2.0", "Coming in 3.2.0"),
-        modifier = modifier,
     )
 }

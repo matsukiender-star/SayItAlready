@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Solo la carpeta donde el actualizador guarda el APK descargado. -->
+<!-- La carpeta donde el actualizador guarda el APK descargado y la del
+     archivo .diloya que se manda al compartir un mazo. Nada más. -->
 <paths>
     <cache-path name="updates" path="updates/" />
+    <cache-path name="shared" path="shared/" />
 </paths>

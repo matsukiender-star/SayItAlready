@@ -25,6 +25,8 @@ data class Deck(
     val custom: Boolean = false,
     val nameEn: String? = null,
     val descriptionEn: String? = null,
+    /** Mazo recibido: el nombre que puso quien lo compartió (opcional). */
+    val sharedBy: String? = null,
 ) {
     /** Nombre y descripción en el idioma de la app. */
     val title: String get() = if (Lang.english) nameEn ?: name else name
@@ -82,6 +84,7 @@ object DeckParser {
             custom = custom,
             nameEn = o.optString("name_en").takeIf { it.isNotBlank() },
             descriptionEn = o.optString("description_en").takeIf { it.isNotBlank() },
+            sharedBy = o.optString("shared_by").trim().take(30).takeIf { custom && it.isNotEmpty() },
         )
     }
 
@@ -99,6 +102,7 @@ object DeckParser {
                 JSONObject().put("text", w.text).put("tags", JSONArray(listOf("difficulty:${w.difficulty}")))
             }),
         )
+        deck.sharedBy?.let { put("shared_by", it) }
         if (deck.custom) put("custom", true)
     }
 

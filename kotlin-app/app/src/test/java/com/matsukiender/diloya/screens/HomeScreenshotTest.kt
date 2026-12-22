@@ -6,7 +6,10 @@ import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.matsukiender.diloya.audio.Feedback
 import com.matsukiender.diloya.data.ControlMode
+import com.matsukiender.diloya.data.Deck
+import com.matsukiender.diloya.data.DeckCode
 import com.matsukiender.diloya.data.DeckParser
+import com.matsukiender.diloya.data.Word
 import com.matsukiender.diloya.data.Store
 import com.matsukiender.diloya.game.Answer
 import com.matsukiender.diloya.game.PlayedWord
@@ -32,6 +35,19 @@ import org.robolectric.annotation.GraphicsMode
  * compararlas con la 2.0.0. Las animaciones van apagadas, así cada captura
  * muestra el estado final, igual que la web cuando ya terminó de animar.
  */
+/** Un mazo propio de ejemplo para las capturas de compartir. */
+private val SAMPLE = Deck(
+    id = "chistes-de-la-prepa-1234", name = "Chistes de la prepa", description = "Solo los de 6°B entienden",
+    icon = "🎒", category = "", colorA = 0xFF7C5CFFL, colorB = 0xFFFF3D7FL,
+    words = listOf(
+        "El profe de química", "La tiendita", "Lunes de honores", "El grupo de WhatsApp", "Examen sorpresa",
+        "La cooperativa", "Educación física", "El recreo", "Torta de tamal", "La credencial",
+        "Pase de lista", "El salón 12", "Mochila de rueditas", "Feria de ciencias", "Kermés",
+        "El prefecto", "Uniforme de gala", "Escolta", "Tarea en equipo", "Graduación",
+    ).mapIndexed { i, w -> Word(w, i % 3) },
+    custom = true,
+)
+
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w412dp-h915dp-xxhdpi")
@@ -47,14 +63,26 @@ class HomeScreenshotTest {
 
     @After fun spanish() = Lang.start(Lang.ES)
 
-    private fun home(name: String, preview: String? = null, checked: Boolean = false, lang: String = Lang.ES) {
+    private fun home(
+        name: String,
+        preview: String? = null,
+        checked: Boolean = false,
+        lang: String = Lang.ES,
+        mine: Boolean = false,
+        received: Boolean = false,
+    ) {
         Lang.start(lang)
         val decks = DeckParser.loadAll(app)
         val store = Store(app)
         if (checked) store.recordUpdateCheck(1L, null)
+        if (mine) {
+            store.saveDeck(SAMPLE)
+            store.updateSettings { it.copy(sharerName = "Angel") }
+        }
+        val got = if (received) DeckCode.decode(DeckCode.link(DeckCode.encode(SAMPLE, "Octa"))) else null
         val feedback = Feedback(app) { store.settings }
         captureRoboImage("build/screens/$name.png") {
-            Frame { HomeScreen(decks, store, feedback, { _, _ -> }, preview) }
+            Frame { HomeScreen(decks, store, feedback, { _, _ -> }, preview, previewReceived = got) }
         }
     }
 
@@ -66,7 +94,17 @@ class HomeScreenshotTest {
     @Test fun help2() = home("k-help2", "help:1")
     @Test fun help3() = home("k-help3", "help:2")
     @Test fun editor() = home("k-editor", "editor")
-    @Test fun editorQr() = home("k-editor-qr", "editor:qr")
+    // 3.2.0: compartir y recibir mazos.
+    @Test fun editorShare() = home("k-editor-share", "editor:share", mine = true)
+    @Test fun editorShareEn() = home("k-editor-share-en", "editor:share", mine = true, lang = Lang.EN)
+    @Test fun homeMine() = home("k-home-mine", mine = true)
+    @Test fun sheetMine() = home("k-sheet-mine", "sheet:${SAMPLE.id}", mine = true)
+    @Test fun receive() = home("k-receive", "receive")
+    @Test fun receiveError() = home("k-receive-error", "receive:error")
+    @Test fun scanner() = home("k-scanner", "scanner")
+    @Test fun importDeck() = home("k-import", received = true)
+    @Test fun importDuplicate() = home("k-import-duplicate", mine = true, received = true)
+    @Test fun importEn() = home("k-import-en", received = true, lang = Lang.EN)
     @Test fun updateBanner() = home("k-update-banner", "update-banner")
     @Test fun updateInfo() = home("k-update", "update")
     @Test fun updatePermission() = home("k-update-permission", "update:permission")

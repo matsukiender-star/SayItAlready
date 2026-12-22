@@ -108,7 +108,7 @@ private fun helpPages() = listOf(
         listOf(
             t("**Toca la tarjeta ＋ Crear mazo** al final de la lista.", "**Tap the ＋ Create deck card** at the end of the list."),
             t("**Ponle nombre, ícono y colores**, y agrega palabras de dificultad Fácil, Normal o Difícil.", "**Give it a name, icon and colors**, and add words with Easy, Normal or Hard difficulty."),
-            t("**Compártelos copiando el JSON** y mándalo por WhatsApp. El código QR está en reparación.", "**Share them by copying the JSON** and sending it on WhatsApp. The QR code is being fixed."),
+            t("**Compártelos** con su código QR, un archivo o copiando el código. Para agregar uno que te mandaron, toca **Recibir mazo**.", "**Share them** with their QR code, a file or by copying the code. To add one someone sent you, tap **Get a deck**."),
             t("**Edita o borra** tus mazos con el botón ✏️ de su tarjeta.", "**Edit or delete** your decks with the ✏️ button on their card."),
         ).map(::rich),
     ),

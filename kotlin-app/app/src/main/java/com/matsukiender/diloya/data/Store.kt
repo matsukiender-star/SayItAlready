@@ -34,6 +34,8 @@ data class Settings(
     val betaUpdates: Boolean = false,
     /** Idioma de la interfaz: "es" (por defecto) o "en". */
     val language: String = Lang.ES,
+    /** «Tu nombre» al compartir un mazo: sale como «Compartido por …». */
+    val sharerName: String = "",
 )
 
 /**
@@ -70,6 +72,7 @@ class Store(context: Context) {
                     updateOnOpen = s.optBoolean("updateOnOpen", true),
                     betaUpdates = s.optBoolean("betaUpdates", false),
                     language = Lang.of(s.optString("language")),
+                    sharerName = s.optString("sharerName").take(30),
                 )
                 val favs = o.optJSONArray("favoritos") ?: JSONArray()
                 favorites = List(favs.length()) { favs.getString(it) }.toSet()
@@ -127,7 +130,8 @@ class Store(context: Context) {
                     .put("debugOverlay", s.debugOverlay)
                     .put("updateOnOpen", s.updateOnOpen)
                     .put("betaUpdates", s.betaUpdates)
-                    .put("language", s.language),
+                    .put("language", s.language)
+                    .put("sharerName", s.sharerName),
             )
             .put("favoritos", JSONArray(favorites.sorted()))
             .put("historial", JSONObject(history))

@@ -11,8 +11,8 @@ android {
         applicationId = "com.matsukiender.diloya"
         minSdk = 24
         targetSdk = 35
-        versionCode = 311
-        versionName = "3.1.0"
+        versionCode = 320
+        versionName = "3.2.0-rc1"
     }
     // Llave privada de Dilo Ya (plan 3.2, punto 8). Solo existe en los secrets de
     // GitHub y en el respaldo de Matsuki; aquí solo se leen variables de entorno.
@@ -62,8 +62,14 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    // Código QR para compartir mazos (va dentro del APK, sin internet).
+    // Código QR para compartir mazos: generarlo y leerlo (va dentro del APK, sin internet).
     implementation("com.google.zxing:core:3.5.3")
+    // Cámara para escanear el QR dentro de la app (plan 3.1). Solo CameraX, sin
+    // Google Play Services ni nada que se descargue después: el QR lo lee ZXing.
+    val camerax = "1.4.1"
+    implementation("androidx.camera:camera-camera2:$camerax")
+    implementation("androidx.camera:camera-lifecycle:$camerax")
+    implementation("androidx.camera:camera-view:$camerax")
     testImplementation("junit:junit:4.13.2")
 }
 // org.json solo para pruebas JVM; en Android viene con el sistema.

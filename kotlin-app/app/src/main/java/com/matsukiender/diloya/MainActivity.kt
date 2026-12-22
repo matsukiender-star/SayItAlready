@@ -1,6 +1,7 @@
 package com.matsukiender.diloya
 
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.WindowManager
@@ -32,6 +33,7 @@ import com.matsukiender.diloya.data.DeckParser
 import com.matsukiender.diloya.data.Store
 import com.matsukiender.diloya.game.PlayedWord
 import com.matsukiender.diloya.i18n.Lang
+import com.matsukiender.diloya.share.ShareFiles
 import com.matsukiender.diloya.ui.DiloTheme
 import com.matsukiender.diloya.ui.LocalMotion
 import com.matsukiender.diloya.ui.LocalSafeArea
@@ -52,6 +54,23 @@ private sealed interface Screen {
 
 class MainActivity : ComponentActivity() {
     private val insets = mutableStateOf(WindowInsetsCompat.CONSUMED)
+    /** Un mazo que llegó de fuera: un QR leído con la cámara del sistema o un archivo .diloya. */
+    private val incoming = mutableStateOf<String?>(null)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        receive(intent)
+    }
+
+    private fun receive(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        val uri = intent.data ?: return
+        incoming.value = when (uri.scheme) {
+            "diloya" -> uri.toString()
+            "content", "file" -> ShareFiles.read(this, uri).orEmpty()
+            else -> return
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -60,6 +79,7 @@ class MainActivity : ComponentActivity() {
         val store = Store(this)
         Lang.start(store.settings.language)
         val feedback = Feedback(this) { store.settings }
+        if (savedInstanceState == null) receive(intent)
         // env(safe-area-inset-*): se leen de la ventana directamente.
         ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, w ->
             insets.value = w
@@ -70,14 +90,14 @@ class MainActivity : ComponentActivity() {
             val bars = insets.value.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val safe = with(density) { SafeArea(bars.top.toDp(), bars.bottom.toDp(), bars.left.toDp(), bars.right.toDp()) }
             CompositionLocalProvider(LocalSafeArea provides safe, LocalMotion provides !animationsDisabled()) {
-                DiloTheme { DiloYaApp(decks, store, feedback) }
+                DiloTheme { DiloYaApp(decks, store, feedback, incoming.value) { incoming.value = null } }
             }
         }
     }
 }
 
 @Composable
-private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback) {
+private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback, incoming: String?, onIncomingHandled: () -> Unit) {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     val inGame = screen is Screen.Game
     val context = LocalContext.current
@@ -111,11 +131,16 @@ private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback) {
             label = "pantallas",
         ) { current ->
             when (current) {
-                Screen.Home -> HomeScreen(decks, store, feedback, onPlay = { deck, difficulty ->
-                    var mode = store.settings.controlMode
-                    if (mode == ControlMode.GYRO && !tiltAvailable(context)) mode = ControlMode.TOUCH // sin sensor → botones
-                    screen = Screen.Game(deck, difficulty, mode, 0)
-                })
+                Screen.Home -> HomeScreen(
+                    decks, store, feedback,
+                    onPlay = { deck, difficulty ->
+                        var mode = store.settings.controlMode
+                        if (mode == ControlMode.GYRO && !tiltAvailable(context)) mode = ControlMode.TOUCH // sin sensor → botones
+                        screen = Screen.Game(deck, difficulty, mode, 0)
+                    },
+                    incoming = incoming,
+                    onIncomingHandled = onIncomingHandled,
+                )
                 is Screen.Game -> GameScreen(
                     deck = current.deck,
                     difficulty = current.difficulty,
