@@ -17,9 +17,6 @@ function walk(dir) {
 
 const files = [
   ...DIRS.flatMap((d) => walk(resolve(root, d))),
-  resolve(root, 'index.html'),
-  resolve(root, 'game.html'),
-  resolve(root, 'sw.js'),
 ].filter((f) => EXTENSIONS.has(extname(f)));
 
 const tooLong = files

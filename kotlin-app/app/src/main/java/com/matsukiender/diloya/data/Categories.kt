@@ -1,11 +1,14 @@
 package com.matsukiender.diloya.data
 
+import com.matsukiender.diloya.i18n.t
 import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
 
 /** Categoría de los filtros del inicio (js/models/categories.js). */
-data class Category(val id: String, val label: String, val icon: String)
+data class Category(val id: String, private val labelEs: String, val icon: String, private val labelEn: String = labelEs) {
+    val label: String get() = t(labelEs, labelEn)
+}
 
 object Categories {
     const val ALL = "todos"
@@ -13,13 +16,13 @@ object Categories {
     const val MINE = "mios"
 
     val list = listOf(
-        Category(ALL, "Todos", "✨"),
-        Category(FAVORITES, "Favoritos", "★"),
-        Category("clasicos", "Clásicos", "🧩"),
-        Category("entretenimiento", "Entretenimiento", "🎬"),
-        Category("cultura-pop", "Cultura pop", "🔥"),
-        Category("mimica", "Mímica", "🎭"),
-        Category(MINE, "Mis mazos", "🛠️"),
+        Category(ALL, "Todos", "✨", "All"),
+        Category(FAVORITES, "Favoritos", "★", "Favorites"),
+        Category("clasicos", "Clásicos", "🧩", "Classics"),
+        Category("entretenimiento", "Entretenimiento", "🎬", "Entertainment"),
+        Category("cultura-pop", "Cultura pop", "🔥", "Pop culture"),
+        Category("mimica", "Mímica", "🎭", "Charades"),
+        Category(MINE, "Mis mazos", "🛠️", "My decks"),
     )
 
     fun inCategory(deck: Deck, category: String, favorites: Set<String>): Boolean = when (category) {
@@ -45,8 +48,9 @@ object Categories {
     fun matches(deck: Deck, query: String): Boolean {
         val q = normalize(query)
         if (q.isEmpty()) return true
-        if (normalize(deck.name).contains(q) || normalize(deck.description).contains(q)) return true
-        return deck.words.any { normalize(it.text).contains(q) }
+        val texts = listOfNotNull(deck.name, deck.description, deck.nameEn, deck.descriptionEn)
+        if (texts.any { normalize(it).contains(q) }) return true
+        return deck.words.any { w -> normalize(w.text).contains(q) || w.textEn?.let { normalize(it).contains(q) } == true }
     }
 
     fun filter(decks: List<Deck>, category: String, query: String, favorites: Set<String>): List<Deck> =
@@ -61,7 +65,7 @@ object Categories {
             val at = history[a.id] ?: 0L
             val bt = history[b.id] ?: 0L
             if (at != bt) return@sortedWith bt.compareTo(at)
-            collator.compare(a.name, b.name)
+            collator.compare(a.title, b.title)
         }
     }
 }

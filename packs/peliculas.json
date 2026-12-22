@@ -1,7 +1,9 @@
 {
   "id": "peliculas",
   "name": "Películas",
+  "name_en": "Movies",
   "description": "Taquillazos, clásicos y joyas del cine.",
+  "description_en": "Blockbusters, classics and hidden gems.",
   "icon": "🎬",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #7b1fa2, #e91e63)",
@@ -10,421 +12,491 @@
       "text": "Titanic",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Titanic"
     },
     {
       "text": "Shrek",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shrek"
     },
     {
       "text": "Avatar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Avatar"
     },
     {
       "text": "Toy Story",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Toy Story"
     },
     {
       "text": "Harry Potter",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Harry Potter"
     },
     {
       "text": "Jurassic Park",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Jurassic Park"
     },
     {
       "text": "Star Wars",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Star Wars"
     },
     {
       "text": "Spider-Man",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Spider-Man"
     },
     {
       "text": "Batman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Batman"
     },
     {
       "text": "Frozen",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Frozen"
     },
     {
       "text": "Coco",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Coco"
     },
     {
       "text": "El Rey León",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Lion King"
     },
     {
       "text": "Rápido y furioso",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fast & Furious"
     },
     {
       "text": "Los Vengadores",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Avengers"
     },
     {
       "text": "Barbie",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Barbie"
     },
     {
       "text": "Tiburón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Jaws"
     },
     {
       "text": "Matrix",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Matrix"
     },
     {
       "text": "Rocky",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rocky"
     },
     {
       "text": "E.T.",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "E.T."
     },
     {
       "text": "Piratas del Caribe",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pirates of the Caribbean"
     },
     {
       "text": "Volver al futuro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Back to the Future"
     },
     {
       "text": "Mi villano favorito",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Despicable Me"
     },
     {
       "text": "Buscando a Nemo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Finding Nemo"
     },
     {
       "text": "King Kong",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "King Kong"
     },
     {
       "text": "Jumanji",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Jumanji"
     },
     {
       "text": "El Padrino",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Godfather"
     },
     {
       "text": "Forrest Gump",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Forrest Gump"
     },
     {
       "text": "Gladiador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gladiator"
     },
     {
       "text": "Mamma Mia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mamma Mia"
     },
     {
       "text": "Interestelar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Interstellar"
     },
     {
       "text": "Top Gun",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Top Gun"
     },
     {
       "text": "Oppenheimer",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Oppenheimer"
     },
     {
       "text": "Joker",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Joker"
     },
     {
       "text": "Titanes del Pacífico",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pacific Rim"
     },
     {
       "text": "El Señor de los Anillos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Lord of the Rings"
     },
     {
       "text": "La Monja",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Nun"
     },
     {
       "text": "Encanto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Encanto"
     },
     {
       "text": "Duna",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dune"
     },
     {
       "text": "Mean Girls",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mean Girls"
     },
     {
       "text": "Mi pobre angelito",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Home Alone"
     },
     {
       "text": "Sexto sentido",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Sixth Sense"
     },
     {
       "text": "Misión imposible",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mission: Impossible"
     },
     {
       "text": "Los Increíbles",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Incredibles"
     },
     {
       "text": "Kung Fu Panda",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Kung Fu Panda"
     },
     {
       "text": "Hombres de negro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Men in Black"
     },
     {
       "text": "Vaselina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Grease"
     },
     {
       "text": "Pulp Fiction",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pulp Fiction"
     },
     {
       "text": "El exorcista",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Exorcist"
     },
     {
       "text": "Black Panther",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Black Panther"
     },
     {
       "text": "Wonka",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wonka"
     },
     {
       "text": "El laberinto del fauno",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pan's Labyrinth"
     },
     {
       "text": "Amores perros",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Amores perros"
     },
     {
       "text": "Y tu mamá también",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Y tu mamá también"
     },
     {
       "text": "Roma",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Roma"
     },
     {
       "text": "Parásitos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Parasite"
     },
     {
       "text": "Inception",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Inception"
     },
     {
       "text": "Club de la pelea",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Fight Club"
     },
     {
       "text": "Relatos salvajes",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Wild Tales"
     },
     {
       "text": "El secreto de sus ojos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Secret in Their Eyes"
     },
     {
       "text": "Todo en todas partes al mismo tiempo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Everything Everywhere All at Once"
     },
     {
       "text": "Whiplash",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Whiplash"
     },
     {
       "text": "La La Land",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "La La Land"
     },
     {
       "text": "El gran Lebowski",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Big Lebowski"
     },
     {
       "text": "Casablanca",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Casablanca"
     },
     {
       "text": "Psicosis",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Psycho"
     },
     {
       "text": "El resplandor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Shining"
     },
     {
       "text": "Nosotros los Nobles",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "We Are the Nobles"
     },
     {
       "text": "Como agua para chocolate",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Like Water for Chocolate"
     },
     {
       "text": "Coraline",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Coraline"
     },
     {
       "text": "Pedro Páramo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pedro Páramo"
     }
   ]
 }

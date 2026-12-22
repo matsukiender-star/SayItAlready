@@ -1,7 +1,9 @@
 {
   "id": "superheroes",
   "name": "Superhéroes y villanos",
+  "name_en": "Superheroes and villains",
   "description": "Capas, poderes y planes malvados.",
+  "description_en": "Capes, powers and evil plans.",
   "icon": "🦸",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #d32f2f, #1a237e)",
@@ -10,391 +12,456 @@
       "text": "Superman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Superman"
     },
     {
       "text": "Batman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Batman"
     },
     {
       "text": "Spider-Man",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Spider-Man"
     },
     {
       "text": "Hulk",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hulk"
     },
     {
       "text": "Iron Man",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Iron Man"
     },
     {
       "text": "Capitán América",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Captain America"
     },
     {
       "text": "Thor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Thor"
     },
     {
       "text": "Mujer Maravilla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Wonder Woman"
     },
     {
       "text": "Flash",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Flash"
     },
     {
       "text": "Wolverine",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Wolverine"
     },
     {
       "text": "Joker",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Joker"
     },
     {
       "text": "Thanos",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Thanos"
     },
     {
       "text": "Aquaman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Aquaman"
     },
     {
       "text": "Black Panther",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Black Panther"
     },
     {
       "text": "Viuda Negra",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Black Widow"
     },
     {
       "text": "Robin",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Robin"
     },
     {
       "text": "Deadpool",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Deadpool"
     },
     {
       "text": "Venom",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Venom"
     },
     {
       "text": "Catwoman",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Catwoman"
     },
     {
       "text": "Groot",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Groot"
     },
     {
       "text": "Doctor Strange",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Doctor Strange"
     },
     {
       "text": "Ant-Man",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ant-Man"
     },
     {
       "text": "Capitana Marvel",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Captain Marvel"
     },
     {
       "text": "Ojo de Halcón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hawkeye"
     },
     {
       "text": "Bruja Escarlata",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Scarlet Witch"
     },
     {
       "text": "Vision",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Vision"
     },
     {
       "text": "Loki",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Loki"
     },
     {
       "text": "Linterna Verde",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Green Lantern"
     },
     {
       "text": "Cyborg",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cyborg"
     },
     {
       "text": "Harley Quinn",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Harley Quinn"
     },
     {
       "text": "Pingüino",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Penguin"
     },
     {
       "text": "Lex Luthor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lex Luthor"
     },
     {
       "text": "Magneto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Magneto"
     },
     {
       "text": "Profesor X",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Professor X"
     },
     {
       "text": "Tormenta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Storm"
     },
     {
       "text": "Cíclope",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cyclops"
     },
     {
       "text": "Star-Lord",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Star-Lord"
     },
     {
       "text": "Gamora",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gamora"
     },
     {
       "text": "Rocket Raccoon",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rocket Raccoon"
     },
     {
       "text": "Duende Verde",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Green Goblin"
     },
     {
       "text": "Doctor Octopus",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Doctor Octopus"
     },
     {
       "text": "Shazam",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Shazam"
     },
     {
       "text": "Batichica",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Batgirl"
     },
     {
       "text": "Supergirl",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Supergirl"
     },
     {
       "text": "Spider-Gwen",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spider-Gwen"
     },
     {
       "text": "Bane",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bane"
     },
     {
       "text": "Acertijo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Riddler"
     },
     {
       "text": "Dos Caras",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Two-Face"
     },
     {
       "text": "Espantapájaros",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Scarecrow"
     },
     {
       "text": "Ultrón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ultron"
     },
     {
       "text": "Kang",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kang"
     },
     {
       "text": "Galactus",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Galactus"
     },
     {
       "text": "Silver Surfer",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Silver Surfer"
     },
     {
       "text": "Daredevil",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Daredevil"
     },
     {
       "text": "Punisher",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Punisher"
     },
     {
       "text": "Moon Knight",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Moon Knight"
     },
     {
       "text": "Ms. Marvel",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ms. Marvel"
     },
     {
       "text": "Darkseid",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Darkseid"
     },
     {
       "text": "Brainiac",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Brainiac"
     },
     {
       "text": "Deathstroke",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Deathstroke"
     },
     {
       "text": "Mística",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mystique"
     },
     {
       "text": "Gambito",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gambit"
     },
     {
       "text": "Juggernaut",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Juggernaut"
     },
     {
       "text": "Shang-Chi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Shang-Chi"
     },
     {
       "text": "Doctor Doom",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Doctor Doom"
     }
   ]
 }

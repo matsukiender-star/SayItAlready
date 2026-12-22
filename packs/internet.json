@@ -1,7 +1,9 @@
 {
   "id": "internet",
   "name": "Memes e internet",
+  "name_en": "Memes and internet",
   "description": "Lo más viral de las redes sociales.",
+  "description_en": "The most viral stuff on social media.",
   "icon": "📱",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #00b0ff, #651fff)",
@@ -10,361 +12,421 @@
       "text": "Selfie",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Selfie"
     },
     {
       "text": "Emoji",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Emoji"
     },
     {
       "text": "Meme",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Meme"
     },
     {
       "text": "Influencer",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Influencer"
     },
     {
       "text": "Youtuber",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "YouTuber"
     },
     {
       "text": "TikTok",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "TikTok"
     },
     {
       "text": "Hashtag",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hashtag"
     },
     {
       "text": "Like",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Like"
     },
     {
       "text": "Wifi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Wi-Fi"
     },
     {
       "text": "Contraseña",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Password"
     },
     {
       "text": "Videollamada",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Video call"
     },
     {
       "text": "Stories",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Stories"
     },
     {
       "text": "Filtro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Filter"
     },
     {
       "text": "Seguidores",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Followers"
     },
     {
       "text": "Sticker",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sticker"
     },
     {
       "text": "GIF",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "GIF"
     },
     {
       "text": "Streaming",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Streaming"
     },
     {
       "text": "Podcast",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Podcast"
     },
     {
       "text": "Bloquear",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Block"
     },
     {
       "text": "Cancelar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cancel"
     },
     {
       "text": "Trending topic",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Trending topic"
     },
     {
       "text": "Live",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Live"
     },
     {
       "text": "Unboxing",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Unboxing"
     },
     {
       "text": "Challenge",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Challenge"
     },
     {
       "text": "Clickbait",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Clickbait"
     },
     {
       "text": "Spoiler",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spoiler"
     },
     {
       "text": "Fake news",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fake news"
     },
     {
       "text": "Hater",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hater"
     },
     {
       "text": "Troll",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Troll"
     },
     {
       "text": "Captura de pantalla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Screenshot"
     },
     {
       "text": "Doble check azul",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Blue ticks"
     },
     {
       "text": "Visto sin responder",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Left on read"
     },
     {
       "text": "Modo avión",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Airplane mode"
     },
     {
       "text": "Batería baja",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Low battery"
     },
     {
       "text": "Audio de WhatsApp",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "WhatsApp voice note"
     },
     {
       "text": "Grupo de la familia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Family group chat"
     },
     {
       "text": "Sticker de WhatsApp",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "WhatsApp sticker"
     },
     {
       "text": "Grupo de WhatsApp",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "WhatsApp group"
     },
     {
       "text": "Rickroll",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rickroll"
     },
     {
       "text": "Perrito Cheems",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cheems the dog"
     },
     {
       "text": "Ok boomer",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ok boomer"
     },
     {
       "text": "POV",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "POV"
     },
     {
       "text": "Plot twist",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Plot twist"
     },
     {
       "text": "Red flag",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Red flag"
     },
     {
       "text": "Ghosting",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ghosting"
     },
     {
       "text": "FOMO",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "FOMO"
     },
     {
       "text": "Cringe",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cringe"
     },
     {
       "text": "Delulu",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Delulu"
     },
     {
       "text": "Rizz",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rizz"
     },
     {
       "text": "Aesthetic",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Aesthetic"
     },
     {
       "text": "Sigma",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sigma"
     },
     {
       "text": "NPC",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "NPC"
     },
     {
       "text": "Skibidi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Skibidi"
     },
     {
       "text": "Chad",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chad"
     },
     {
       "text": "Brainrot",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Brainrot"
     },
     {
       "text": "Hilo de Twitter",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Twitter thread"
     },
     {
       "text": "Copypasta",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Copypasta"
     },
     {
       "text": "Algoritmo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Algorithm"
     },
     {
       "text": "Inteligencia artificial",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Artificial intelligence"
     },
     {
       "text": "Deepfake",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Deepfake"
     }
   ]
 }

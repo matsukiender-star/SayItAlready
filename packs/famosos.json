@@ -1,7 +1,9 @@
 {
   "id": "famosos",
   "name": "Famosos",
+  "name_en": "Famous people",
   "description": "Estrellas de cine, música, deporte e internet.",
+  "description_en": "Movie, music, sports and internet stars.",
   "icon": "⭐",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #f9a825, #d81b60)",
@@ -10,361 +12,421 @@
       "text": "Shakira",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shakira"
     },
     {
       "text": "Messi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Messi"
     },
     {
       "text": "Cristiano Ronaldo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cristiano Ronaldo"
     },
     {
       "text": "Taylor Swift",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Taylor Swift"
     },
     {
       "text": "Bad Bunny",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bad Bunny"
     },
     {
       "text": "Michael Jackson",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Michael Jackson"
     },
     {
       "text": "Albert Einstein",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Albert Einstein"
     },
     {
       "text": "Frida Kahlo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Frida Kahlo"
     },
     {
       "text": "Selena Gomez",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Selena Gomez"
     },
     {
       "text": "Will Smith",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Will Smith"
     },
     {
       "text": "Brad Pitt",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Brad Pitt"
     },
     {
       "text": "Beyoncé",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Beyoncé"
     },
     {
       "text": "Lady Gaga",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Lady Gaga"
     },
     {
       "text": "Elon Musk",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Elon Musk"
     },
     {
       "text": "Kim Kardashian",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Kim Kardashian"
     },
     {
       "text": "Leonardo DiCaprio",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Leonardo DiCaprio"
     },
     {
       "text": "Rihanna",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rihanna"
     },
     {
       "text": "Justin Bieber",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Justin Bieber"
     },
     {
       "text": "Ariana Grande",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ariana Grande"
     },
     {
       "text": "Neymar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Neymar"
     },
     {
       "text": "Salma Hayek",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Salma Hayek"
     },
     {
       "text": "Eugenio Derbez",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Eugenio Derbez"
     },
     {
       "text": "Gael García",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gael García"
     },
     {
       "text": "Diego Luna",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Diego Luna"
     },
     {
       "text": "Sofía Vergara",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sofía Vergara"
     },
     {
       "text": "Jennifer López",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jennifer López"
     },
     {
       "text": "Ricky Martin",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ricky Martin"
     },
     {
       "text": "Karol G",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Karol G"
     },
     {
       "text": "Canelo Álvarez",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Canelo Álvarez"
     },
     {
       "text": "Checo Pérez",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Checo Pérez"
     },
     {
       "text": "Guillermo del Toro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Guillermo del Toro"
     },
     {
       "text": "Thalía",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Thalía"
     },
     {
       "text": "Paulina Rubio",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Paulina Rubio"
     },
     {
       "text": "Maradona",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Maradona"
     },
     {
       "text": "Pelé",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pelé"
     },
     {
       "text": "Usain Bolt",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Usain Bolt"
     },
     {
       "text": "Serena Williams",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Serena Williams"
     },
     {
       "text": "Zendaya",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Zendaya"
     },
     {
       "text": "Tom Holland",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tom Holland"
     },
     {
       "text": "Dwayne Johnson",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dwayne Johnson"
     },
     {
       "text": "Gabriel García Márquez",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gabriel García Márquez"
     },
     {
       "text": "Pablo Picasso",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pablo Picasso"
     },
     {
       "text": "Cantinflas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cantinflas"
     },
     {
       "text": "Pedro Infante",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pedro Infante"
     },
     {
       "text": "María Félix",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "María Félix"
     },
     {
       "text": "Chespirito",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chespirito"
     },
     {
       "text": "Sor Juana Inés de la Cruz",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sor Juana Inés de la Cruz"
     },
     {
       "text": "Diego Rivera",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Diego Rivera"
     },
     {
       "text": "Celia Cruz",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Celia Cruz"
     },
     {
       "text": "Juan Gabriel",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Juan Gabriel"
     },
     {
       "text": "Vicente Fernández",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Vicente Fernández"
     },
     {
       "text": "Rosalía",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rosalía"
     },
     {
       "text": "Pedro Pascal",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pedro Pascal"
     },
     {
       "text": "Ibai",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ibai"
     },
     {
       "text": "AuronPlay",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "AuronPlay"
     },
     {
       "text": "Luisito Comunica",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Luisito Comunica"
     },
     {
       "text": "Yuya",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Yuya"
     },
     {
       "text": "Lionel Richie",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Lionel Richie"
     },
     {
       "text": "Mozart",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mozart"
     },
     {
       "text": "Leonardo da Vinci",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Leonardo da Vinci"
     }
   ]
 }

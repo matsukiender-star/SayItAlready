@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -160,24 +161,24 @@ fun DeckEditor(
             error = ""
             try {
                 val deck = if (tab == "json") DeckValidation.parse(json.trim()) else form.read()
-                if (deck.name.isBlank()) throw IllegalStateException("El nombre es obligatorio")
-                if (deck.words.isEmpty()) throw IllegalStateException("Agrega al menos una palabra")
+                if (deck.name.isBlank()) throw IllegalStateException(t("El nombre es obligatorio", "The name is required"))
+                if (deck.words.isEmpty()) throw IllegalStateException(t("Agrega al menos una palabra", "Add at least one word"))
                 onSave(deck)
                 onDismiss()
             } catch (e: Exception) {
-                error = e.message ?: "No se pudo guardar"
+                error = e.message ?: t("No se pudo guardar", "Couldn't save")
             }
         }
 
         Box(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth()) {
                 Text(
-                    if (editing != null) "Editar mazo" else "Nuevo mazo",
+                    if (editing != null) t("Editar mazo", "Edit deck") else t("Nuevo mazo", "New deck"),
                     style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold, fontSize = 25.6.sp,
                     color = DiloColors.Text, modifier = Modifier.padding(end = 40.dp, bottom = 6.dp),
                 )
                 Segmented(
-                    listOf("editor" to "Editor", "json" to "JSON", "qr" to "Código QR"), tab, ::switchTab,
+                    listOf("editor" to "Editor", "json" to "JSON", "qr" to t("Código QR", "QR code")), tab, ::switchTab,
                     Modifier.padding(top = 12.dp, bottom = 16.dp),
                 )
                 when (tab) {
@@ -189,9 +190,9 @@ fun DeckEditor(
                     Text(error, style = BodyStyle, fontSize = 14.08.sp, color = DiloColors.Danger, modifier = Modifier.padding(top = 8.dp))
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (editing != null) DiloButton("Eliminar", kind = BtnKind.Danger) { confirmDelete = true }
-                    DiloButton("Cancelar", kind = BtnKind.Ghost, onClick = onDismiss)
-                    DiloButton("Guardar", Modifier.weight(1f), onClick = ::save)
+                    if (editing != null) DiloButton(t("Eliminar", "Delete"), kind = BtnKind.Danger) { confirmDelete = true }
+                    DiloButton(t("Cancelar", "Cancel"), kind = BtnKind.Ghost, onClick = onDismiss)
+                    DiloButton(t("Guardar", "Save"), Modifier.weight(1f), onClick = ::save)
                 }
             }
             CloseButton(onDismiss, Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-12).dp))
@@ -199,11 +200,11 @@ fun DeckEditor(
         if (confirmDelete && editing != null) {
             AlertDialog(
                 onDismissRequest = { confirmDelete = false },
-                text = { Text("¿Eliminar el mazo \"${editing.name}\"?", style = BodyStyle) },
+                text = { Text(t("¿Eliminar el mazo \"${editing.name}\"?", "Delete the deck \"${editing.name}\"?"), style = BodyStyle) },
                 confirmButton = {
-                    TextButton({ confirmDelete = false; onDelete(editing); onDismiss() }) { Text("Aceptar", color = DiloColors.Brand1) }
+                    TextButton({ confirmDelete = false; onDelete(editing); onDismiss() }) { Text(t("Aceptar", "OK"), color = DiloColors.Brand1) }
                 },
-                dismissButton = { TextButton({ confirmDelete = false }) { Text("Cancelar", color = DiloColors.TextMuted) } },
+                dismissButton = { TextButton({ confirmDelete = false }) { Text(t("Cancelar", "Cancel"), color = DiloColors.TextMuted) } },
                 containerColor = DiloColors.Bg2,
             )
         }
@@ -261,20 +262,20 @@ private fun EditorPane(form: FormState, modifier: Modifier) {
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Column(Modifier.width(72.dp)) {
-                FieldLabel("Ícono")
+                FieldLabel(t("Ícono", "Icon"))
                 Field(form.icon, { if (it.length <= 4) form.icon = it }, "🎲", center = true, size = 20.8f)
             }
             Column(Modifier.weight(1f)) {
-                FieldLabel("Nombre")
-                Field(form.name, { form.name = it }, "Mi mazo")
+                FieldLabel(t("Nombre", "Name"))
+                Field(form.name, { form.name = it }, t("Mi mazo", "My deck"))
             }
         }
         Column(Modifier.padding(bottom = 14.dp)) {
-            FieldLabel("Descripción")
-            Field(form.desc, { form.desc = it }, "Un mazo divertido sobre…")
+            FieldLabel(t("Descripción", "Description"))
+            Field(form.desc, { form.desc = it }, t("Un mazo divertido sobre…", "A fun deck about…"))
         }
         Column(Modifier.padding(bottom = 14.dp)) {
-            FieldLabel("Colores")
+            FieldLabel(t("Colores", "Colors"))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ColorDot(form.color1) { picking = 1 }
                 ColorDot(form.color2) { picking = 2 }
@@ -285,7 +286,7 @@ private fun EditorPane(form: FormState, modifier: Modifier) {
             }
         }
         Column(Modifier.padding(bottom = 14.dp)) {
-            FieldLabel("Palabras")
+            FieldLabel(t("Palabras", "Words"))
             form.words.forEach { row -> WordRowView(row) { form.words.remove(row) } }
             Box(
                 Modifier.fillMaxWidth().padding(top = 4.dp)
@@ -300,7 +301,7 @@ private fun EditorPane(form: FormState, modifier: Modifier) {
                     }
                     .padding(11.dp),
                 contentAlignment = Alignment.Center,
-            ) { Text("＋ Agregar palabra", style = BodyStyle, fontWeight = FontWeight.Bold, color = DiloColors.TextMuted) }
+            ) { Text(t("＋ Agregar palabra", "＋ Add word"), style = BodyStyle, fontWeight = FontWeight.Bold, color = DiloColors.TextMuted) }
         }
     }
     if (picking != 0) {
@@ -320,7 +321,7 @@ private fun ColorDot(color: Long, onClick: () -> Unit) {
     )
 }
 
-private val DIFFICULTY_LABELS = listOf("Fácil", "Normal", "Difícil")
+private val DIFFICULTY_LABELS: List<String> get() = listOf(t("Fácil", "Easy"), "Normal", t("Difícil", "Hard"))
 
 @Composable
 private fun WordRowView(row: WordRow, onRemove: () -> Unit) {
@@ -331,7 +332,7 @@ private fun WordRowView(row: WordRow, onRemove: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Field(row.text, { row.text = it }, "Palabra o frase", Modifier.weight(1f))
+        Field(row.text, { row.text = it }, t("Palabra o frase", "Word or phrase"), Modifier.weight(1f))
         Box(Modifier.width(100.dp)) {
             Box(
                 Modifier.fillMaxWidth().clip(shape).background(Color.Black.copy(alpha = 0.3f)).border(1.dp, DiloColors.Stroke, shape)
@@ -365,10 +366,10 @@ private fun JsonPane(json: String, onJson: (String) -> Unit, modifier: Modifier)
 @Composable
 private fun QrPane(modifier: Modifier) {
     RepairNotice(
-        title = "Código QR en reparación",
-        message = "El código QR de la 2.0.0 llevaba a una página web que nunca se publicó, así que no servía. Va a volver para escanearse desde la app, sin internet.",
-        hint = "Mientras tanto: en la pestaña JSON copia el texto y mándalo por WhatsApp. Quien lo reciba lo pega en su pestaña JSON y toca Guardar.",
-        eta = "Llega en la 3.2.0",
+        title = t("Código QR en reparación", "QR code being fixed"),
+        message = t("El código QR de la 2.0.0 llevaba a una página web que nunca se publicó, así que no servía. Va a volver para escanearse desde la app, sin internet.", "The 2.0.0 QR code pointed to a web page that was never published, so it didn't work. It's coming back to be scanned from the app, with no internet."),
+        hint = t("Mientras tanto: en la pestaña JSON copia el texto y mándalo por WhatsApp. Quien lo reciba lo pega en su pestaña JSON y toca Guardar.", "Meanwhile: copy the text in the JSON tab and send it on WhatsApp. Whoever gets it pastes it in their JSON tab and taps Save."),
+        eta = t("Llega en la 3.2.0", "Coming in 3.2.0"),
         modifier = modifier,
     )
 }

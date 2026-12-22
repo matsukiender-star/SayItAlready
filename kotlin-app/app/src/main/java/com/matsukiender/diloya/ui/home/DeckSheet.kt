@@ -1,5 +1,7 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.wordsCount
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -97,7 +99,7 @@ private fun SheetContent(
     var shuffleKey by remember(deck.id) { mutableIntStateOf(0) }
     val examples = remember(deck.id, difficulty, shuffleKey) {
         val pool = if (tagged) deck.words.filter { it.difficulty <= difficulty } else deck.words
-        pool.shuffled().take(EXAMPLE_COUNT).map { it.text }
+        pool.shuffled().take(EXAMPLE_COUNT).map { it.shown }
     }
     var launching by remember(deck.id) { mutableStateOf(false) }
     val launch = remember(deck.id) { Animatable(0f) }
@@ -129,19 +131,19 @@ private fun SheetContent(
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             ModalIcon(deck, visible && motion)
             Text(
-                deck.name,
+                deck.title,
                 style = TextStyle(fontFamily = Fredoka, shadow = textShadow(Color.Black.copy(alpha = 0.3f), 3.dp, 12.dp)),
                 fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 33.6.sp, color = DiloColors.Text,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
             )
-            if (deck.description.isNotEmpty()) {
+            if (deck.blurb.isNotEmpty()) {
                 Text(
-                    deck.description, style = BodyStyle, fontSize = 15.2.sp, color = DiloColors.Text.copy(alpha = 0.92f),
+                    deck.blurb, style = BodyStyle, fontSize = 15.2.sp, color = DiloColors.Text.copy(alpha = 0.92f),
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp),
                 )
             }
             Text(
-                "${deck.words.size} palabras",
+                wordsCount(deck.words.size),
                 style = BodyStyle, fontSize = 12.48.sp, fontWeight = FontWeight.Bold, color = DiloColors.Text,
                 modifier = Modifier.padding(top = 12.dp).clip(Pill).background(Color.Black.copy(alpha = 0.22f))
                     .padding(horizontal = 12.dp, vertical = 4.dp),
@@ -157,7 +159,7 @@ private fun SheetContent(
         Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 20.dp + safe.bottom),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        SectionLabel("Algunas palabras", Modifier.padding(bottom = 8.dp - 0.dp))
+        SectionLabel(t("Algunas palabras", "Some words"), Modifier.padding(bottom = 8.dp - 0.dp))
         FlowRow(
             Modifier.fillMaxWidth().padding(top = 0.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -175,9 +177,9 @@ private fun SheetContent(
         }
         if (tagged) {
             Column {
-                SectionLabel("Dificultad", Modifier.padding(bottom = 8.dp))
+                SectionLabel(t("Dificultad", "Difficulty"), Modifier.padding(bottom = 8.dp))
                 Segmented(
-                    listOf(0 to "Fácil", 1 to "Normal", 2 to "Difícil"), difficulty,
+                    listOf(0 to t("Fácil", "Easy"), 1 to t("Normal", "Normal"), 2 to t("Difícil", "Hard")), difficulty,
                     { difficulty = it; shuffleKey++ },
                 )
             }
@@ -253,7 +255,7 @@ private fun StartButton(launch: Float, launching: Boolean, onClick: () -> Unit) 
             .boxShadow(DiloColors.Brand2.copy(alpha = 0.85f * pulse), 14.dp, 44.dp, (-6).dp, 999.dp),
     ) {
         DiloButton(
-            "¡Jugar!", xl = true, glowAlpha = 0f,
+            t("¡Jugar!", "Play!"), xl = true, glowAlpha = 0f,
             modifier = Modifier.clip(Pill).drawWithContent {
                 drawContent()
                 // filter: brightness(1.3) al final del impulso

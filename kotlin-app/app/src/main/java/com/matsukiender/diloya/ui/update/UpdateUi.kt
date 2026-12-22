@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.update
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -97,8 +98,8 @@ fun UpdateBanner(version: String, onClick: () -> Unit, modifier: Modifier = Modi
     ) {
         Text("🚀", fontSize = 28.8.sp, modifier = Modifier.graphicsLayer { translationY = bob * density })
         Column(Modifier.weight(1f)) {
-            Text("Hay una versión nueva: $version", style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.Text)
-            Text("Toca para ver qué trae", style = BodyStyle, fontSize = 14.72.sp, color = DiloColors.TextMuted)
+            Text(t("Hay una versión nueva: $version", "A new version is out: $version"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.Text)
+            Text(t("Toca para ver qué trae", "Tap to see what's new"), style = BodyStyle, fontSize = 14.72.sp, color = DiloColors.TextMuted)
         }
         Text("→", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 20.8.sp, color = DiloColors.Brand1)
     }
@@ -119,7 +120,7 @@ fun UpdateDialog(update: UpdateController) {
                     StatusPill("v${rel.version}", UpdateBadge.Version)
                     if (rel.prerelease) {
                         Text(
-                            "Versión de prueba", style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DiloColors.Skip,
+                            t("Versión de prueba", "Test version"), style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DiloColors.Skip,
                             modifier = Modifier.clip(Pill).background(DiloColors.Skip.copy(alpha = 0.15f)).padding(horizontal = 10.dp, vertical = 4.dp),
                         )
                     }
@@ -129,34 +130,34 @@ fun UpdateDialog(update: UpdateController) {
                         UpdatePhase.Info -> InfoPane(update, rel.notes, rel.apkSize)
                         UpdatePhase.Permission -> MessagePane(
                             "🔐",
-                            "Android te va a pedir permitir «Instalar apps desconocidas» para Dilo Ya. Es solo para que Dilo Ya pueda instalar sus propias versiones nuevas.",
-                            "Actívalo, regresa y toca Actualizar otra vez.",
-                            "Ahora no" to update::dismiss, "Ir al ajuste" to update::openPermission,
+                            t("Android te va a pedir permitir «Instalar apps desconocidas» para Dilo Ya. Es solo para que Dilo Ya pueda instalar sus propias versiones nuevas.", "Android will ask you to allow «Install unknown apps» for Dilo Ya. It's only so Dilo Ya can install its own new versions."),
+                            t("Actívalo, regresa y toca Actualizar otra vez.", "Turn it on, come back and tap Update again."),
+                            t("Ahora no", "Not now") to update::dismiss, t("Ir al ajuste", "Open setting") to update::openPermission,
                         )
                         UpdatePhase.Downloading -> DownloadPane(update.progress, rel.apkSize, update::dismiss)
                         UpdatePhase.Installing -> MessagePane(
                             "📦",
-                            "Se abrió el instalador de Android. Toca Actualizar para terminar.",
-                            "Tus mazos, favoritos y ajustes se quedan como están.",
-                            null, "Listo" to update::dismiss,
+                            t("Se abrió el instalador de Android. Toca Actualizar para terminar.", "The Android installer is open. Tap Update to finish."),
+                            t("Tus mazos, favoritos y ajustes se quedan como están.", "Your decks, favorites and settings stay as they are."),
+                            null, t("Listo", "Done") to update::dismiss,
                         )
                         UpdatePhase.BadHash -> MessagePane(
                             "⚠️",
-                            "La descarga no coincide con la huella sha256 que publica GitHub, así que la borré sin instalar nada.",
-                            "Puede ser una descarga incompleta. Prueba otra vez.",
-                            "Cerrar" to update::dismiss, "Reintentar" to update::startUpdate,
+                            t("La descarga no coincide con la huella sha256 que publica GitHub, así que la borré sin instalar nada.", "The download doesn't match the sha256 fingerprint GitHub publishes, so I deleted it without installing anything."),
+                            t("Puede ser una descarga incompleta. Prueba otra vez.", "It may be an incomplete download. Try again."),
+                            t("Cerrar", "Close") to update::dismiss, t("Reintentar", "Retry") to update::startUpdate,
                         )
                         UpdatePhase.WrongApp -> MessagePane(
                             "🔑",
-                            "Esta versión se firmó con otra llave, y Android no deja instalarla encima de la que tienes.",
-                            "Para pasarte a ella, desinstala Dilo Ya y descárgala desde GitHub.",
-                            null, "Cerrar" to update::dismiss,
+                            t("Esta versión se firmó con otra llave, y Android no deja instalarla encima de la que tienes.", "This version was signed with another key, and Android won't install it over the one you have."),
+                            t("Para pasarte a ella, desinstala Dilo Ya y descárgala desde GitHub.", "To switch to it, uninstall Dilo Ya and download it from GitHub."),
+                            null, t("Cerrar", "Close") to update::dismiss,
                         )
                         UpdatePhase.Failed -> MessagePane(
                             "📡",
-                            "No se pudo descargar la actualización.",
-                            "Revisa tu conexión y vuelve a intentarlo.",
-                            "Cerrar" to update::dismiss, "Reintentar" to update::startUpdate,
+                            t("No se pudo descargar la actualización.", "Couldn't download the update."),
+                            t("Revisa tu conexión y vuelve a intentarlo.", "Check your connection and try again."),
+                            t("Cerrar", "Close") to update::dismiss, t("Reintentar", "Retry") to update::startUpdate,
                         )
                     }
                 }
@@ -167,12 +168,12 @@ fun UpdateDialog(update: UpdateController) {
 }
 
 private fun title(phase: UpdatePhase) = when (phase) {
-    UpdatePhase.Info, UpdatePhase.Permission -> "Hay una versión nueva"
-    UpdatePhase.Downloading -> "Descargando…"
-    UpdatePhase.Installing -> "Casi listo"
-    UpdatePhase.BadHash -> "La descarga no pasó la revisión"
-    UpdatePhase.WrongApp -> "No se puede instalar encima"
-    UpdatePhase.Failed -> "No se pudo descargar"
+    UpdatePhase.Info, UpdatePhase.Permission -> t("Hay una versión nueva", "A new version is out")
+    UpdatePhase.Downloading -> t("Descargando…", "Downloading…")
+    UpdatePhase.Installing -> t("Casi listo", "Almost done")
+    UpdatePhase.BadHash -> t("La descarga no pasó la revisión", "The download failed the check")
+    UpdatePhase.WrongApp -> t("No se puede instalar encima", "Can't install over it")
+    UpdatePhase.Failed -> t("No se pudo descargar", "Download failed")
 }
 
 private fun mb(bytes: Long) = String.format(Locale.US, "%.1f MB", bytes / 1_000_000.0)
@@ -180,21 +181,21 @@ private fun mb(bytes: Long) = String.format(Locale.US, "%.1f MB", bytes / 1_000_
 @Composable
 private fun InfoPane(update: UpdateController, notes: String, size: Long) {
     Column(Modifier.fillMaxWidth()) {
-        SectionLabel("Qué trae", Modifier.padding(bottom = 8.dp))
+        SectionLabel(t("Qué trae", "What's new"), Modifier.padding(bottom = 8.dp))
         Box(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(DiloShapes.RadiusSm))
                 .background(Color.Black.copy(alpha = 0.22f)).border(1.dp, DiloColors.Stroke, RoundedCornerShape(DiloShapes.RadiusSm))
                 .padding(14.dp),
-        ) { Notes(notes.ifBlank { "Sin notas." }) }
+        ) { Notes(notes.ifBlank { t("Sin notas.", "No notes.") }) }
         if (size > 0) {
             Text(
-                "Descarga de ${mb(size)} · se revisa con sha256 antes de instalar",
+                t("Descarga de ${mb(size)} · se revisa con sha256 antes de instalar", "${mb(size)} download · checked with sha256 before installing"),
                 style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim, modifier = Modifier.padding(top = 10.dp),
             )
         }
         Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DiloButton("Ahora no", kind = BtnKind.Ghost, onClick = update::dismiss)
-            DiloButton("Actualizar", Modifier.weight(1f), onClick = update::startUpdate)
+            DiloButton(t("Ahora no", "Not now"), kind = BtnKind.Ghost, onClick = update::dismiss)
+            DiloButton(t("Actualizar", "Update"), Modifier.weight(1f), onClick = update::startUpdate)
         }
     }
 }
@@ -208,14 +209,14 @@ private fun DownloadPane(progress: Float, size: Long, onCancel: () -> Unit) {
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp)) {
             Text("${(progress * 100).toInt()} %", style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 15.2.sp, color = DiloColors.Text, modifier = Modifier.weight(1f))
-            if (size > 0) Text("${mb((size * progress).toLong())} de ${mb(size)}", style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.TextDim)
+            if (size > 0) Text(t("${mb((size * progress).toLong())} de ${mb(size)}", "${mb((size * progress).toLong())} of ${mb(size)}"), style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.TextDim)
         }
         Text(
-            "Si cierras esta ventana, la descarga se cancela.",
+            t("Si cierras esta ventana, la descarga se cancela.", "If you close this window, the download is canceled."),
             style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim, modifier = Modifier.padding(top = 10.dp),
         )
         Row(Modifier.fillMaxWidth().padding(top = 16.dp)) {
-            DiloButton("Cancelar", Modifier.weight(1f), kind = BtnKind.Ghost, onClick = onCancel)
+            DiloButton(t("Cancelar", "Cancel"), Modifier.weight(1f), kind = BtnKind.Ghost, onClick = onCancel)
         }
     }
 }

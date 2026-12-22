@@ -1,7 +1,9 @@
 {
   "id": "transportes",
   "name": "Transportes",
+  "name_en": "Transportation",
   "description": "Ruedas, alas, velas y cohetes.",
+  "description_en": "Wheels, wings, sails and rockets.",
   "icon": "🚀",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #37474f, #ff7043)",
@@ -10,361 +12,421 @@
       "text": "Coche",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Car"
     },
     {
       "text": "Avión",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Airplane"
     },
     {
       "text": "Barco",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ship"
     },
     {
       "text": "Bicicleta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bicycle"
     },
     {
       "text": "Moto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Motorcycle"
     },
     {
       "text": "Tren",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Train"
     },
     {
       "text": "Autobús",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bus"
     },
     {
       "text": "Camión",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Truck"
     },
     {
       "text": "Helicóptero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Helicopter"
     },
     {
       "text": "Taxi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Taxi"
     },
     {
       "text": "Cohete",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rocket"
     },
     {
       "text": "Patineta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Skateboard"
     },
     {
       "text": "Ambulancia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ambulance"
     },
     {
       "text": "Patrulla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Police car"
     },
     {
       "text": "Submarino",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Submarine"
     },
     {
       "text": "Metro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Subway"
     },
     {
       "text": "Tractor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tractor"
     },
     {
       "text": "Velero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Sailboat"
     },
     {
       "text": "Globo aerostático",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hot air balloon"
     },
     {
       "text": "Carreola",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Stroller"
     },
     {
       "text": "Camión de bomberos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fire truck"
     },
     {
       "text": "Lancha",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Motorboat"
     },
     {
       "text": "Yate",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Yacht"
     },
     {
       "text": "Teleférico",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cable car"
     },
     {
       "text": "Tranvía",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tram"
     },
     {
       "text": "Patineta eléctrica",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Electric scooter"
     },
     {
       "text": "Cuatrimoto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "ATV"
     },
     {
       "text": "Grúa",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tow truck"
     },
     {
       "text": "Limusina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Limousine"
     },
     {
       "text": "Camioneta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pickup truck"
     },
     {
       "text": "Crucero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cruise ship"
     },
     {
       "text": "Jet ski",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jet ski"
     },
     {
       "text": "Avioneta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Small plane"
     },
     {
       "text": "Trailer",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Semi truck"
     },
     {
       "text": "Motoneta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Scooter"
     },
     {
       "text": "Kayak",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Kayak"
     },
     {
       "text": "Carruaje",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Carriage"
     },
     {
       "text": "Patines",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Roller skates"
     },
     {
       "text": "Planeador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Glider"
     },
     {
       "text": "Canoa",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Canoe"
     },
     {
       "text": "Camión de basura",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Garbage truck"
     },
     {
       "text": "Hovercraft",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hovercraft"
     },
     {
       "text": "Escalera eléctrica",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Escalator"
     },
     {
       "text": "Trajinera",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Trajinera"
     },
     {
       "text": "Triciclo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tricycle"
     },
     {
       "text": "Góndola",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gondola"
     },
     {
       "text": "Transbordador espacial",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Space shuttle"
     },
     {
       "text": "Barco pirata",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pirate ship"
     },
     {
       "text": "Monorriel",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Monorail"
     },
     {
       "text": "Tren bala",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bullet train"
     },
     {
       "text": "Zepelín",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Zeppelin"
     },
     {
       "text": "Catamarán",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Catamaran"
     },
     {
       "text": "Ala delta",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hang glider"
     },
     {
       "text": "Segway",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Segway"
     },
     {
       "text": "Bicitaxi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pedicab"
     },
     {
       "text": "Balsa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Raft"
     },
     {
       "text": "Montacargas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Forklift"
     },
     {
       "text": "Retroexcavadora",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Backhoe"
     },
     {
       "text": "Nave espacial",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Spaceship"
     },
     {
       "text": "Parapente",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Paraglider"
     }
   ]
 }

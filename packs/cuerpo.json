@@ -1,7 +1,9 @@
 {
   "id": "cuerpo",
   "name": "Partes del cuerpo",
+  "name_en": "Body parts",
   "description": "Señala, toca... ¡pero no digas la palabra!",
+  "description_en": "Point, touch... but don't say the word!",
   "icon": "🫀",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #c2185b, #ff8a80)",
@@ -10,361 +12,421 @@
       "text": "Mano",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hand"
     },
     {
       "text": "Pie",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Foot"
     },
     {
       "text": "Ojo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Eye"
     },
     {
       "text": "Nariz",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Nose"
     },
     {
       "text": "Boca",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mouth"
     },
     {
       "text": "Oreja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ear"
     },
     {
       "text": "Cabeza",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Head"
     },
     {
       "text": "Pelo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hair"
     },
     {
       "text": "Diente",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tooth"
     },
     {
       "text": "Lengua",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tongue"
     },
     {
       "text": "Dedo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Finger"
     },
     {
       "text": "Rodilla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Knee"
     },
     {
       "text": "Codo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Elbow"
     },
     {
       "text": "Hombro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shoulder"
     },
     {
       "text": "Espalda",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Back"
     },
     {
       "text": "Panza",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Belly"
     },
     {
       "text": "Cuello",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Neck"
     },
     {
       "text": "Uña",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fingernail"
     },
     {
       "text": "Pierna",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Leg"
     },
     {
       "text": "Brazo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Arm"
     },
     {
       "text": "Ceja",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Eyebrow"
     },
     {
       "text": "Pestaña",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Eyelash"
     },
     {
       "text": "Tobillo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ankle"
     },
     {
       "text": "Muñeca",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wrist"
     },
     {
       "text": "Cadera",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hip"
     },
     {
       "text": "Corazón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Heart"
     },
     {
       "text": "Cerebro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Brain"
     },
     {
       "text": "Pulmón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lung"
     },
     {
       "text": "Ombligo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Belly button"
     },
     {
       "text": "Talón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Heel"
     },
     {
       "text": "Mejilla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cheek"
     },
     {
       "text": "Barbilla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Chin"
     },
     {
       "text": "Frente",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Forehead"
     },
     {
       "text": "Nuca",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Nape of the neck"
     },
     {
       "text": "Labios",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lips"
     },
     {
       "text": "Costilla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rib"
     },
     {
       "text": "Esqueleto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Skeleton"
     },
     {
       "text": "Músculo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Muscle"
     },
     {
       "text": "Estómago",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Stomach"
     },
     {
       "text": "Garganta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Throat"
     },
     {
       "text": "Axila",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Armpit"
     },
     {
       "text": "Bíceps",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Biceps"
     },
     {
       "text": "Glúteo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Butt"
     },
     {
       "text": "Clavícula",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Collarbone"
     },
     {
       "text": "Hígado",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Liver"
     },
     {
       "text": "Riñón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kidney"
     },
     {
       "text": "Páncreas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pancreas"
     },
     {
       "text": "Tímpano",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Eardrum"
     },
     {
       "text": "Pantorrilla",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Calf"
     },
     {
       "text": "Esternón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sternum"
     },
     {
       "text": "Fémur",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Femur"
     },
     {
       "text": "Vértebra",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Vertebra"
     },
     {
       "text": "Tráquea",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Windpipe"
     },
     {
       "text": "Diafragma",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Diaphragm"
     },
     {
       "text": "Campanilla",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Uvula"
     },
     {
       "text": "Rótula",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kneecap"
     },
     {
       "text": "Iris",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Iris"
     },
     {
       "text": "Pupila",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pupil"
     },
     {
       "text": "Médula",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bone marrow"
     },
     {
       "text": "Intestino",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Intestine"
     }
   ]
 }

@@ -1,7 +1,9 @@
 {
   "id": "dichos",
   "name": "Dichos y refranes",
+  "name_en": "Sayings",
   "description": "Lo que siempre dice tu abuelita.",
+  "description_en": "What your grandma always says.",
   "icon": "🗣️",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #5d4037, #ffab40)",
@@ -10,205 +12,239 @@
       "text": "Más vale tarde que nunca",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Better late than never"
     },
     {
       "text": "Al mal tiempo, buena cara",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Keep your chin up"
     },
     {
       "text": "Camarón que se duerme se lo lleva la corriente",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "You snooze, you lose"
     },
     {
       "text": "Perro que ladra no muerde",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "His bark is worse than his bite"
     },
     {
       "text": "Ojos que no ven, corazón que no siente",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Out of sight, out of mind"
     },
     {
       "text": "El que madruga Dios lo ayuda",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The early bird catches the worm"
     },
     {
       "text": "No hay mal que por bien no venga",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Every cloud has a silver lining"
     },
     {
       "text": "De tal palo, tal astilla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Like father, like son"
     },
     {
       "text": "En boca cerrada no entran moscas",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Silence is golden"
     },
     {
       "text": "Más vale pájaro en mano que ciento volando",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "A bird in the hand is worth two in the bush"
     },
     {
       "text": "A caballo regalado no se le ve el colmillo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Don't look a gift horse in the mouth"
     },
     {
       "text": "Dime con quién andas y te diré quién eres",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Birds of a feather flock together"
     },
     {
       "text": "El que es perico donde quiera es verde",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cream always rises to the top"
     },
     {
       "text": "Cría cuervos y te sacarán los ojos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Don't bite the hand that feeds you"
     },
     {
       "text": "Árbol que crece torcido jamás su tronco endereza",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "As the twig is bent, so grows the tree"
     },
     {
       "text": "Al que no quiere caldo, se le dan dos tazas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "When it rains, it pours"
     },
     {
       "text": "Más sabe el diablo por viejo que por diablo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "With age comes wisdom"
     },
     {
       "text": "No por mucho madrugar amanece más temprano",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Good things take time"
     },
     {
       "text": "Agua que no has de beber, déjala correr",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "If it's not for you, let it go"
     },
     {
       "text": "Del plato a la boca se cae la sopa",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Don't count your chickens before they hatch"
     },
     {
       "text": "Hijo de tigre, pintito",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The apple doesn't fall far from the tree"
     },
     {
       "text": "Cada loco con su tema",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "To each their own"
     },
     {
       "text": "El que con lobos anda a aullar se enseña",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Lie down with dogs, get up with fleas"
     },
     {
       "text": "Zapatero a tus zapatos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Stick to what you know"
     },
     {
       "text": "A palabras necias, oídos sordos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sticks and stones may break my bones"
     },
     {
       "text": "Dios aprieta pero no ahorca",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "God never gives you more than you can handle"
     },
     {
       "text": "El hábito no hace al monje",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Don't judge a book by its cover"
     },
     {
       "text": "Quien siembra vientos recoge tempestades",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "You reap what you sow"
     },
     {
       "text": "Así soy y no voy a cambiar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "This is me and I won't change"
     },
     {
       "text": "A falta de pan, tortillas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Beggars can't be choosers"
     },
     {
       "text": "A caballo regalado no se le mira el diente",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Never look a gift horse in the teeth"
     },
     {
       "text": "Barriga llena, corazón contento",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Full belly, happy heart"
     },
     {
       "text": "Muerto el perro, se acabó la rabia",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cut the problem at the root"
     },
     {
       "text": "El que se fue, perdió su lugar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Finders keepers"
     }
   ]
 }

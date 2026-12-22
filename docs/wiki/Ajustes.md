@@ -8,6 +8,7 @@ Se abren con el engrane ⚙️ arriba a la derecha de la pantalla de inicio. Los
 
 | Opción | Valores | Por defecto | Qué hace |
 | --- | --- | --- | --- |
+| Idioma | Español, English | Español | Idioma de toda la app. Los mazos incluidos también cambian; tus mazos propios se quedan como los escribiste. |
 | Controles | Giroscopio, Deslizar, Botones | Giroscopio | Cómo respondes en la partida. Ver [Controles y giroscopio](Controles-y-giroscopio). |
 | Sensibilidad del giroscopio | Baja, Media, Alta | Media | Cuánto hay que inclinar. Se atenúa si no usas el giroscopio. |
 | Duración de la ronda | 30 s, 60 s, 90 s, 2 min | 60 s | Tiempo de cada ronda. |

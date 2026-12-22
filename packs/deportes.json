@@ -1,7 +1,9 @@
 {
   "id": "deportes",
   "name": "Deportes",
+  "name_en": "Sports",
   "description": "Goles, canastas, saques y medallas.",
+  "description_en": "Goals, baskets, serves and medals.",
   "icon": "⚽",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #2e7d32, #9ccc65)",
@@ -10,415 +12,484 @@
       "text": "Fútbol",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Soccer"
     },
     {
       "text": "Básquetbol",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Basketball"
     },
     {
       "text": "Béisbol",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Baseball"
     },
     {
       "text": "Tenis",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Tennis"
     },
     {
       "text": "Natación",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Swimming"
     },
     {
       "text": "Box",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Boxing"
     },
     {
       "text": "Ciclismo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cycling"
     },
     {
       "text": "Voleibol",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Volleyball"
     },
     {
       "text": "Correr",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Running"
     },
     {
       "text": "Karate",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Karate"
     },
     {
       "text": "Golf",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Golf"
     },
     {
       "text": "Patinaje",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Skating"
     },
     {
       "text": "Surf",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Surfing"
     },
     {
       "text": "Ajedrez",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Chess"
     },
     {
       "text": "Gol",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Goal"
     },
     {
       "text": "Balón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ball"
     },
     {
       "text": "Portero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Goalkeeper"
     },
     {
       "text": "Árbitro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Referee"
     },
     {
       "text": "Medalla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Medal"
     },
     {
       "text": "Trofeo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Trophy"
     },
     {
       "text": "Esquí",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Skiing"
     },
     {
       "text": "Gimnasia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Gymnastics"
     },
     {
       "text": "Lucha libre",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Lucha libre"
     },
     {
       "text": "Yoga",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Yoga"
     },
     {
       "text": "Fútbol americano",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "American football"
     },
     {
       "text": "Ping pong",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ping pong"
     },
     {
       "text": "Hockey",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hockey"
     },
     {
       "text": "Rugby",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rugby"
     },
     {
       "text": "Bádminton",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Badminton"
     },
     {
       "text": "Esgrima",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fencing"
     },
     {
       "text": "Clavados",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Diving"
     },
     {
       "text": "Remo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rowing"
     },
     {
       "text": "Escalada",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Climbing"
     },
     {
       "text": "Maratón",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Marathon"
     },
     {
       "text": "Taekwondo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Taekwondo"
     },
     {
       "text": "Judo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Judo"
     },
     {
       "text": "Skateboard",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Skateboarding"
     },
     {
       "text": "Boliche",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bowling"
     },
     {
       "text": "Atletismo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Track and field"
     },
     {
       "text": "Equitación",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Horseback riding"
     },
     {
       "text": "Paracaidismo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Skydiving"
     },
     {
       "text": "Snowboard",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Snowboarding"
     },
     {
       "text": "Polo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Polo"
     },
     {
       "text": "Penal",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Penalty kick"
     },
     {
       "text": "Tarjeta roja",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Red card"
     },
     {
       "text": "Mundial",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "World Cup"
     },
     {
       "text": "Olimpiadas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Olympics"
     },
     {
       "text": "Medio tiempo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Halftime"
     },
     {
       "text": "Pádel",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Padel"
     },
     {
       "text": "Waterpolo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Water polo"
     },
     {
       "text": "Lanzamiento de jabalina",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Javelin throw"
     },
     {
       "text": "Salto con garrocha",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pole vault"
     },
     {
       "text": "Carreras de caballos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Horse racing"
     },
     {
       "text": "Carrera de obstáculos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hurdles"
     },
     {
       "text": "Nado sincronizado",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Synchronized swimming"
     },
     {
       "text": "Triatlón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Triathlon"
     },
     {
       "text": "Charrería",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Charrería"
     },
     {
       "text": "Tiro con arco",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Archery"
     },
     {
       "text": "Levantamiento de pesas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Weightlifting"
     },
     {
       "text": "Fuera de lugar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Offside"
     },
     {
       "text": "Hat-trick",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Hat trick"
     },
     {
       "text": "Jonrón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Home run"
     },
     {
       "text": "Triple doble",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Triple-double"
     },
     {
       "text": "Vuelta ciclista",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bike race"
     },
     {
       "text": "Billar",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pool"
     },
     {
       "text": "Voleibol de playa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Beach volleyball"
     },
     {
       "text": "Esquí acuático",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Water skiing"
     },
     {
       "text": "Kitesurf",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kitesurfing"
     },
     {
       "text": "Parkour",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Parkour"
     }
   ]
 }

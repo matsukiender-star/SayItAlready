@@ -1,7 +1,9 @@
 {
   "id": "objetos",
   "name": "Objetos de la casa",
+  "name_en": "Things at home",
   "description": "Cosas que tienes a la mano todos los días.",
+  "description_en": "Stuff you use every day.",
   "icon": "🛋️",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #b5651d, #f2a65a)",
@@ -10,421 +12,491 @@
       "text": "Silla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Chair"
     },
     {
       "text": "Mesa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Table"
     },
     {
       "text": "Cama",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bed"
     },
     {
       "text": "Televisión",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "TV"
     },
     {
       "text": "Teléfono",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Phone"
     },
     {
       "text": "Lámpara",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Lamp"
     },
     {
       "text": "Puerta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Door"
     },
     {
       "text": "Ventana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Window"
     },
     {
       "text": "Espejo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mirror"
     },
     {
       "text": "Reloj",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Clock"
     },
     {
       "text": "Cuchara",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Spoon"
     },
     {
       "text": "Tenedor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fork"
     },
     {
       "text": "Plato",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Plate"
     },
     {
       "text": "Vaso",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Glass"
     },
     {
       "text": "Almohada",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pillow"
     },
     {
       "text": "Sillón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Armchair"
     },
     {
       "text": "Refrigerador",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Fridge"
     },
     {
       "text": "Escoba",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Broom"
     },
     {
       "text": "Llave",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Key"
     },
     {
       "text": "Toalla",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Towel"
     },
     {
       "text": "Jabón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Soap"
     },
     {
       "text": "Peine",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Comb"
     },
     {
       "text": "Cepillo de dientes",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Toothbrush"
     },
     {
       "text": "Tijeras",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Scissors"
     },
     {
       "text": "Mochila",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Backpack"
     },
     {
       "text": "Licuadora",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Blender"
     },
     {
       "text": "Microondas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Microwave"
     },
     {
       "text": "Lavadora",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Washing machine"
     },
     {
       "text": "Plancha",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Iron"
     },
     {
       "text": "Control remoto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Remote control"
     },
     {
       "text": "Ventilador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fan"
     },
     {
       "text": "Tostadora",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Toaster"
     },
     {
       "text": "Sartén",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Frying pan"
     },
     {
       "text": "Cafetera",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Coffee maker"
     },
     {
       "text": "Cortina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Curtain"
     },
     {
       "text": "Alfombra",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rug"
     },
     {
       "text": "Cobija",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Blanket"
     },
     {
       "text": "Ropero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wardrobe"
     },
     {
       "text": "Ducha",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Shower"
     },
     {
       "text": "Secadora de pelo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hair dryer"
     },
     {
       "text": "Cargador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Charger"
     },
     {
       "text": "Audífonos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Headphones"
     },
     {
       "text": "Bote de basura",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Trash can"
     },
     {
       "text": "Trapeador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mop"
     },
     {
       "text": "Florero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Vase"
     },
     {
       "text": "Cuadro",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Painting"
     },
     {
       "text": "Calendario",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Calendar"
     },
     {
       "text": "Despertador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Alarm clock"
     },
     {
       "text": "Perchero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Coat rack"
     },
     {
       "text": "Paraguas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Umbrella"
     },
     {
       "text": "Destapacaños",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Plunger"
     },
     {
       "text": "Abrelatas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Can opener"
     },
     {
       "text": "Exprimidor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Juicer"
     },
     {
       "text": "Rallador",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Grater"
     },
     {
       "text": "Colador",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Strainer"
     },
     {
       "text": "Molcajete",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Molcajete"
     },
     {
       "text": "Tendedero",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Clothesline"
     },
     {
       "text": "Extintor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Fire extinguisher"
     },
     {
       "text": "Termostato",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Thermostat"
     },
     {
       "text": "Interfón",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Intercom"
     },
     {
       "text": "Mosquitero",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mosquito net"
     },
     {
       "text": "Comal",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Comal"
     },
     {
       "text": "Batidora",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mixer"
     },
     {
       "text": "Báscula",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Scale"
     },
     {
       "text": "Enchufe",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Plug"
     },
     {
       "text": "Persiana",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Blinds"
     },
     {
       "text": "Sacacorchos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Corkscrew"
     },
     {
       "text": "Embudo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Funnel"
     },
     {
       "text": "Recogedor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dustpan"
     },
     {
       "text": "Taburete",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Stool"
     }
   ]
 }

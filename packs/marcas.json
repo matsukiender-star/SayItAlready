@@ -1,7 +1,9 @@
 {
   "id": "marcas",
   "name": "Comida rápida y marcas",
+  "name_en": "Fast food and brands",
   "description": "Logos y marcas que todos reconocen.",
+  "description_en": "Logos and brands everyone knows.",
   "icon": "🍔",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #ff6f00, #c62828)",
@@ -10,361 +12,421 @@
       "text": "McDonald's",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "McDonald's"
     },
     {
       "text": "Coca-Cola",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Coca-Cola"
     },
     {
       "text": "Nike",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Nike"
     },
     {
       "text": "Apple",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Apple"
     },
     {
       "text": "Google",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Google"
     },
     {
       "text": "Burger King",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Burger King"
     },
     {
       "text": "KFC",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "KFC"
     },
     {
       "text": "Starbucks",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Starbucks"
     },
     {
       "text": "Pepsi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pepsi"
     },
     {
       "text": "Adidas",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Adidas"
     },
     {
       "text": "Netflix",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Netflix"
     },
     {
       "text": "YouTube",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "YouTube"
     },
     {
       "text": "Disney",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Disney"
     },
     {
       "text": "Samsung",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Samsung"
     },
     {
       "text": "Lego",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Lego"
     },
     {
       "text": "Barbie",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Barbie"
     },
     {
       "text": "Oreo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Oreo"
     },
     {
       "text": "Domino's",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Domino's"
     },
     {
       "text": "Subway",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Subway"
     },
     {
       "text": "Amazon",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Amazon"
     },
     {
       "text": "Bimbo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bimbo"
     },
     {
       "text": "Sabritas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sabritas"
     },
     {
       "text": "Gansito",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gansito"
     },
     {
       "text": "Takis",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Takis"
     },
     {
       "text": "Doritos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Doritos"
     },
     {
       "text": "Nutella",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Nutella"
     },
     {
       "text": "Red Bull",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Red Bull"
     },
     {
       "text": "OXXO",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "OXXO"
     },
     {
       "text": "Walmart",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Walmart"
     },
     {
       "text": "Costco",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Costco"
     },
     {
       "text": "Puma",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Puma"
     },
     {
       "text": "Converse",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Converse"
     },
     {
       "text": "Instagram",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Instagram"
     },
     {
       "text": "TikTok",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "TikTok"
     },
     {
       "text": "WhatsApp",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "WhatsApp"
     },
     {
       "text": "Spotify",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spotify"
     },
     {
       "text": "Uber",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Uber"
     },
     {
       "text": "Tesla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tesla"
     },
     {
       "text": "Ferrari",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ferrari"
     },
     {
       "text": "Hello Kitty",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hello Kitty"
     },
     {
       "text": "Chupa Chups",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chupa Chups"
     },
     {
       "text": "Kinder Sorpresa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Kinder Surprise"
     },
     {
       "text": "Mazapán de la Rosa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mazapán de la Rosa"
     },
     {
       "text": "Jarritos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Jarritos"
     },
     {
       "text": "Tajín",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tajín"
     },
     {
       "text": "Maruchan",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Maruchan"
     },
     {
       "text": "Little Caesars",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Little Caesars"
     },
     {
       "text": "Taco Bell",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Taco Bell"
     },
     {
       "text": "Pizza Hut",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pizza Hut"
     },
     {
       "text": "Krispy Kreme",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Krispy Kreme"
     },
     {
       "text": "IKEA",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "IKEA"
     },
     {
       "text": "Zara",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Zara"
     },
     {
       "text": "Rolex",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rolex"
     },
     {
       "text": "Lamborghini",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Lamborghini"
     },
     {
       "text": "Nintendo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Nintendo"
     },
     {
       "text": "PlayStation",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "PlayStation"
     },
     {
       "text": "Duolingo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Duolingo"
     },
     {
       "text": "Airbnb",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Airbnb"
     },
     {
       "text": "Mercado Libre",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mercado Libre"
     },
     {
       "text": "Rappi",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rappi"
     }
   ]
 }

@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.update
 
+import com.matsukiender.diloya.i18n.t
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -103,12 +104,12 @@ class UpdateController(
         val result = updater.check(store.settings.betaUpdates)
         checking = false
         when (result) {
-            CheckResult.Offline -> if (manual) message = "Sin conexión. Prueba cuando tengas internet."
-            CheckResult.Failed -> if (manual) message = "No se pudo consultar GitHub. Prueba más tarde."
+            CheckResult.Offline -> if (manual) message = t("Sin conexión. Prueba cuando tengas internet.", "No connection. Try again when you're online.")
+            CheckResult.Failed -> if (manual) message = t("No se pudo consultar GitHub. Prueba más tarde.", "Couldn't reach GitHub. Try again later.")
             CheckResult.UpToDate -> {
                 store.recordUpdateCheck(System.currentTimeMillis(), null)
                 release = null
-                if (manual) message = "Ya tienes la versión más nueva."
+                if (manual) message = t("Ya tienes la versión más nueva.", "You have the newest version.")
             }
             is CheckResult.Available -> {
                 store.recordUpdateCheck(System.currentTimeMillis(), result.release.toJson().toString())

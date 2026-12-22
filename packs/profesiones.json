@@ -1,7 +1,9 @@
 {
   "id": "profesiones",
   "name": "Profesiones",
+  "name_en": "Jobs",
   "description": "¿A qué te dedicas? ¡Que lo adivinen!",
+  "description_en": "What do you do? Make them guess!",
   "icon": "👩‍⚕️",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #1565c0, #42a5f5)",
@@ -10,415 +12,484 @@
       "text": "Doctor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Doctor"
     },
     {
       "text": "Maestro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Teacher"
     },
     {
       "text": "Bombero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Firefighter"
     },
     {
       "text": "Policía",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Police officer"
     },
     {
       "text": "Cocinero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cook"
     },
     {
       "text": "Piloto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pilot"
     },
     {
       "text": "Payaso",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Clown"
     },
     {
       "text": "Cantante",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Singer"
     },
     {
       "text": "Futbolista",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Soccer player"
     },
     {
       "text": "Dentista",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dentist"
     },
     {
       "text": "Enfermera",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Nurse"
     },
     {
       "text": "Astronauta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Astronaut"
     },
     {
       "text": "Pintor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Painter"
     },
     {
       "text": "Mesero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Waiter"
     },
     {
       "text": "Panadero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Baker"
     },
     {
       "text": "Granjero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Farmer"
     },
     {
       "text": "Cartero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mail carrier"
     },
     {
       "text": "Veterinario",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Vet"
     },
     {
       "text": "Mago",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Magician"
     },
     {
       "text": "Actor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Actor"
     },
     {
       "text": "Taxista",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Taxi driver"
     },
     {
       "text": "Peluquero",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hairdresser"
     },
     {
       "text": "Vendedor",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Salesperson"
     },
     {
       "text": "Bailarina",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dancer"
     },
     {
       "text": "Influencer",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Influencer"
     },
     {
       "text": "Arquitecto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Architect"
     },
     {
       "text": "Abogado",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lawyer"
     },
     {
       "text": "Carpintero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Carpenter"
     },
     {
       "text": "Plomero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Plumber"
     },
     {
       "text": "Electricista",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Electrician"
     },
     {
       "text": "Mecánico",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mechanic"
     },
     {
       "text": "Fotógrafo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Photographer"
     },
     {
       "text": "Periodista",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Journalist"
     },
     {
       "text": "Científico",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Scientist"
     },
     {
       "text": "Juez",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Judge"
     },
     {
       "text": "Salvavidas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lifeguard"
     },
     {
       "text": "Jardinero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Gardener"
     },
     {
       "text": "Ingeniero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Engineer"
     },
     {
       "text": "Programador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Programmer"
     },
     {
       "text": "Detective",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Detective"
     },
     {
       "text": "Psicólogo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Psychologist"
     },
     {
       "text": "Escritor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Writer"
     },
     {
       "text": "Locutor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Radio host"
     },
     {
       "text": "Sastre",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tailor"
     },
     {
       "text": "Barbero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Barber"
     },
     {
       "text": "Albañil",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bricklayer"
     },
     {
       "text": "Cajero",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Cashier"
     },
     {
       "text": "Repartidor",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Delivery driver"
     },
     {
       "text": "Guardia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Security guard"
     },
     {
       "text": "Entrenador",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Coach"
     },
     {
       "text": "Arqueólogo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Archaeologist"
     },
     {
       "text": "Astrónomo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Astronomer"
     },
     {
       "text": "Notario",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Notary"
     },
     {
       "text": "Cirujano",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Surgeon"
     },
     {
       "text": "Paleontólogo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Paleontologist"
     },
     {
       "text": "Diseñador gráfico",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Graphic designer"
     },
     {
       "text": "Contador",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Accountant"
     },
     {
       "text": "Traductor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Translator"
     },
     {
       "text": "Barista",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Barista"
     },
     {
       "text": "Biólogo marino",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Marine biologist"
     },
     {
       "text": "Controlador aéreo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Air traffic controller"
     },
     {
       "text": "Cerrajero",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Locksmith"
     },
     {
       "text": "Cuidador de abejas",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Beekeeper"
     },
     {
       "text": "Relojero",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Watchmaker"
     },
     {
       "text": "Entrenador de perros",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Dog trainer"
     },
     {
       "text": "Escultor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sculptor"
     },
     {
       "text": "Meteorólogo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Meteorologist"
     },
     {
       "text": "Diplomático",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Diplomat"
     },
     {
       "text": "Agente de bienes raíces",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Real estate agent"
     }
   ]
 }

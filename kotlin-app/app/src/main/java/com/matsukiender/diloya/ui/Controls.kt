@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -167,13 +168,14 @@ fun CloseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val p by animateFloatAsState(if (pressed) 1f else 0f, tween(Motion.DUR, easing = Motion.EaseSpring), label = "close")
+    val label = t("Cerrar", "Close")
     Box(
         modifier.size(38.dp)
             .graphicsLayer { val s = 1f - 0.12f * p; scaleX = s; scaleY = s; rotationZ = 90f * p }
             .clip(CircleShape)
             .background(Color.White.copy(alpha = 0.1f))
             .clickable(source, null, onClick = onClick)
-            .semantics { contentDescription = "Cerrar"; role = Role.Button },
+            .semantics { contentDescription = label; role = Role.Button },
         contentAlignment = Alignment.Center,
     ) { StrokeIcon(DiloIcons.Close, 20.dp, DiloColors.Text) }
 }

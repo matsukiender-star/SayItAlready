@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -176,7 +177,7 @@ fun HomeScreen(
                 if (shown.isEmpty()) {
                     full("empty") {
                         Text(
-                            "No encontramos mazos con esa búsqueda 🤔",
+                            t("No encontramos mazos con esa búsqueda 🤔", "No decks match that search 🤔"),
                             style = BodyStyle, color = DiloColors.TextMuted, textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                         )
@@ -184,7 +185,7 @@ fun HomeScreen(
                 }
                 full("footer") {
                     Text(
-                        "Hecho con 💜 · basado en Say It Already (MIT)",
+                        t("Hecho con 💜 · basado en Say It Already (MIT)", "Made with 💜 · based on Say It Already (MIT)"),
                         style = BodyStyle, color = DiloColors.TextDim, fontSize = 12.sp, textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth().padding(top = 16.dp + 8.dp - gap),
                     )

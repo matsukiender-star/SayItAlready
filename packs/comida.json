@@ -1,7 +1,9 @@
 {
   "id": "comida",
   "name": "Comida",
+  "name_en": "Food",
   "description": "Platillos, frutas y antojitos para abrir el apetito.",
+  "description_en": "Dishes, fruit and snacks to work up an appetite.",
   "icon": "🌮",
   "category": "clasicos",
   "background": "linear-gradient(135deg, #e53935, #ffb300)",
@@ -10,421 +12,491 @@
       "text": "Pizza",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pizza"
     },
     {
       "text": "Hamburguesa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hamburger"
     },
     {
       "text": "Taco",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Taco"
     },
     {
       "text": "Helado",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Ice cream"
     },
     {
       "text": "Pastel",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cake"
     },
     {
       "text": "Manzana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Apple"
     },
     {
       "text": "Plátano",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Banana"
     },
     {
       "text": "Huevo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Egg"
     },
     {
       "text": "Pan",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bread"
     },
     {
       "text": "Queso",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cheese"
     },
     {
       "text": "Arroz",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rice"
     },
     {
       "text": "Sopa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Soup"
     },
     {
       "text": "Pollo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Chicken"
     },
     {
       "text": "Papas fritas",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "French fries"
     },
     {
       "text": "Chocolate",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Chocolate"
     },
     {
       "text": "Leche",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Milk"
     },
     {
       "text": "Naranja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Orange"
     },
     {
       "text": "Fresa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Strawberry"
     },
     {
       "text": "Sandía",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Watermelon"
     },
     {
       "text": "Galleta",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cookie"
     },
     {
       "text": "Hot dog",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hot dog"
     },
     {
       "text": "Palomitas",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Popcorn"
     },
     {
       "text": "Ensalada",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Salad"
     },
     {
       "text": "Uva",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Grape"
     },
     {
       "text": "Jugo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Juice"
     },
     {
       "text": "Enchiladas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Enchiladas"
     },
     {
       "text": "Quesadilla",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Quesadilla"
     },
     {
       "text": "Tamal",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Tamale"
     },
     {
       "text": "Pozole",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pozole"
     },
     {
       "text": "Guacamole",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Guacamole"
     },
     {
       "text": "Sushi",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sushi"
     },
     {
       "text": "Lasaña",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lasagna"
     },
     {
       "text": "Espagueti",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spaghetti"
     },
     {
       "text": "Burrito",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Burrito"
     },
     {
       "text": "Churros",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Churros"
     },
     {
       "text": "Empanada",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Empanada"
     },
     {
       "text": "Arepa",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Arepa"
     },
     {
       "text": "Ceviche",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ceviche"
     },
     {
       "text": "Hot cakes",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pancakes"
     },
     {
       "text": "Elote",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Corn on the cob"
     },
     {
       "text": "Paleta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Popsicle"
     },
     {
       "text": "Mango",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Mango"
     },
     {
       "text": "Piña",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Pineapple"
     },
     {
       "text": "Aguacate",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Avocado"
     },
     {
       "text": "Sándwich",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Sandwich"
     },
     {
       "text": "Nachos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Nachos"
     },
     {
       "text": "Flan",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Flan"
     },
     {
       "text": "Gelatina",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Jell-O"
     },
     {
       "text": "Donas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Donuts"
     },
     {
       "text": "Brócoli",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Broccoli"
     },
     {
       "text": "Mole",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mole"
     },
     {
       "text": "Chiles en nogada",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chiles en nogada"
     },
     {
       "text": "Paella",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Paella"
     },
     {
       "text": "Tiramisú",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tiramisu"
     },
     {
       "text": "Ramen",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ramen"
     },
     {
       "text": "Pan de muerto",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pan de muerto"
     },
     {
       "text": "Cochinita pibil",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cochinita pibil"
     },
     {
       "text": "Chilaquiles",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chilaquiles"
     },
     {
       "text": "Sopes",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sopes"
     },
     {
       "text": "Alfajor",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Alfajor"
     },
     {
       "text": "Gazpacho",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gazpacho"
     },
     {
       "text": "Fondue",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Fondue"
     },
     {
       "text": "Croissant",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Croissant"
     },
     {
       "text": "Tres leches",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tres leches cake"
     },
     {
       "text": "Rosca de reyes",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "King cake"
     },
     {
       "text": "Bacalao",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Salt cod"
     },
     {
       "text": "Huitlacoche",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Huitlacoche"
     },
     {
       "text": "Tlayuda",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tlayuda"
     },
     {
       "text": "Pupusa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pupusa"
     },
     {
       "text": "Cajeta",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Cajeta"
     }
   ]
 }

@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -129,15 +130,15 @@ fun HomeHeader(onHelp: () -> Unit, onSettings: () -> Unit, modifier: Modifier = 
                     fontWeight = FontWeight.Bold, letterSpacing = (-0.01).em, maxLines = 1,
                 )
                 Text(
-                    "El juego de adivinar con el teléfono en la frente",
+                    t("El juego de adivinar con el teléfono en la frente", "The guessing game with the phone on your forehead"),
                     style = BodyStyle, color = DiloColors.TextMuted, fontSize = 13.12.sp,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp),
                 )
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            IconBtn(DiloIcons.Help, "Cómo jugar", onHelp)
-            IconBtn(DiloIcons.Gear, "Ajustes", onSettings)
+            IconBtn(DiloIcons.Help, t("Cómo jugar", "How to play"), onHelp)
+            IconBtn(DiloIcons.Gear, t("Ajustes", "Settings"), onSettings)
         }
     }
 }
@@ -231,8 +232,8 @@ fun SurpriseHero(rolls: Int, onClick: () -> Unit, modifier: Modifier = Modifier)
             },
         )
         Column(Modifier.weight(1f)) {
-            Text("¡Sorpréndeme!", fontFamily = Fredoka, fontWeight = FontWeight.Bold, fontSize = 21.6.sp, color = DiloColors.Text)
-            Text("Elige un mazo al azar y a jugar", style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.Text.copy(alpha = 0.9f))
+            Text(t("¡Sorpréndeme!", "Surprise me!"), fontFamily = Fredoka, fontWeight = FontWeight.Bold, fontSize = 21.6.sp, color = DiloColors.Text)
+            Text(t("Elige un mazo al azar y a jugar", "Pick a random deck and play"), style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.Text.copy(alpha = 0.9f))
         }
         Box(
             Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)),
@@ -266,7 +267,7 @@ fun SearchBox(query: String, onQuery: (String) -> Unit, modifier: Modifier = Mod
         StrokeIcon(DiloIcons.Search, 20.dp, DiloColors.TextMuted)
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) {
-                Text("Buscar mazos o palabras…", style = BodyStyle, color = DiloColors.TextDim, fontSize = 16.sp, maxLines = 1)
+                Text(t("Buscar mazos o palabras…", "Search decks or words…"), style = BodyStyle, color = DiloColors.TextDim, fontSize = 16.sp, maxLines = 1)
             }
             BasicTextField(
                 value = query, onValueChange = onQuery, singleLine = true,
@@ -275,7 +276,7 @@ fun SearchBox(query: String, onQuery: (String) -> Unit, modifier: Modifier = Mod
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
                 modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }
-                    .semantics { contentDescription = "Buscar mazos" },
+                    .then(t("Buscar mazos", "Search decks").let { l -> Modifier.semantics { contentDescription = l } }),
             )
         }
         if (query.isNotEmpty()) {
@@ -363,8 +364,8 @@ fun HelpCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier.graphicsLayer { rotationZ = wave; transformOrigin = TransformOrigin(0.7f, 0.7f) },
         )
         Column(Modifier.weight(1f)) {
-            Text("¿Primera vez?", style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.Text)
-            Text("Aprende a jugar en 30 segundos", style = BodyStyle, fontSize = 14.72.sp, color = DiloColors.TextMuted)
+            Text(t("¿Primera vez?", "First time?"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.Text)
+            Text(t("Aprende a jugar en 30 segundos", "Learn to play in 30 seconds"), style = BodyStyle, fontSize = 14.72.sp, color = DiloColors.TextMuted)
         }
         Text("→", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 20.8.sp, color = DiloColors.Brand1)
     }
@@ -391,7 +392,7 @@ fun AddDeckCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text("＋", style = BodyStyle, fontSize = 35.2.sp, color = DiloColors.TextMuted)
-        Text("Crear mazo", style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.TextMuted)
+        Text(t("Crear mazo", "Create deck"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.TextMuted)
     }
 }
 

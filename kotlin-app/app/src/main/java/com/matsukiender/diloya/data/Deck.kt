@@ -1,11 +1,17 @@
 package com.matsukiender.diloya.data
 
 import android.content.Context
+import com.matsukiender.diloya.i18n.Lang
+import com.matsukiender.diloya.i18n.t
 import org.json.JSONArray
 import org.json.JSONObject
 
 /** Palabra de un mazo. [tagged] dice si traía la etiqueta difficulty:N. */
-data class Word(val text: String, val difficulty: Int, val tagged: Boolean = true)
+/** [image]: archivo WebP opcional en packs/img/<id del mazo>/ (plan, sección 3, desde la 3.1.0). */
+data class Word(val text: String, val difficulty: Int, val tagged: Boolean = true, val image: String? = null, val textEn: String? = null) {
+    /** La palabra en el idioma de la app (los mazos propios no traen inglés). */
+    val shown: String get() = if (Lang.english) textEn ?: text else text
+}
 
 data class Deck(
     val id: String,
@@ -17,7 +23,13 @@ data class Deck(
     val colorB: Long,
     val words: List<Word>,
     val custom: Boolean = false,
+    val nameEn: String? = null,
+    val descriptionEn: String? = null,
 ) {
+    /** Nombre y descripción en el idioma de la app. */
+    val title: String get() = if (Lang.english) nameEn ?: name else name
+    val blurb: String get() = if (Lang.english) descriptionEn ?: description else description
+
     /** hasDifficultyTags() de js/models/deck.js. */
     val hasDifficultyTags: Boolean get() = words.any { it.tagged }
 }
@@ -51,7 +63,9 @@ object DeckParser {
                     val diff = (0 until tags.length()).map { tags.optString(it) }
                         .firstOrNull { it.startsWith("difficulty:") }
                         ?.removePrefix("difficulty:")?.toIntOrNull()
-                    Word(w.getString("text"), (diff ?: 0).coerceIn(0, 2), tagged = diff != null)
+                    val image = w.optString("image").takeIf { it.isNotBlank() && !custom }
+                    val en = w.optString("en").takeIf { it.isNotBlank() }
+                    Word(w.getString("text"), (diff ?: 0).coerceIn(0, 2), tagged = diff != null, image = image, textEn = en)
                 }
                 else -> error("Cada palabra debe ser texto o {text, tags?}")
             }
@@ -66,6 +80,8 @@ object DeckParser {
             colorB = colors.getOrElse(1) { BRAND_2 },
             words = words,
             custom = custom,
+            nameEn = o.optString("name_en").takeIf { it.isNotBlank() },
+            descriptionEn = o.optString("description_en").takeIf { it.isNotBlank() },
         )
     }
 
@@ -107,19 +123,19 @@ object DeckValidation {
         val o = try {
             JSONObject(raw)
         } catch (e: Exception) {
-            throw InvalidDeck("El JSON no es válido")
+            throw InvalidDeck(t("El JSON no es válido", "The JSON is not valid"))
         }
-        if (o.optString("id").isBlank()) throw InvalidDeck("Falta \"id\" (texto)")
-        if (o.optString("name").isBlank()) throw InvalidDeck("Falta \"name\" (texto)")
+        if (o.optString("id").isBlank()) throw InvalidDeck(t("Falta \"id\" (texto)", "Missing \"id\" (text)"))
+        if (o.optString("name").isBlank()) throw InvalidDeck(t("Falta \"name\" (texto)", "Missing \"name\" (text)"))
         val words = o.optJSONArray("words")
-        if (words == null || words.length() == 0) throw InvalidDeck("Falta el arreglo \"words\"")
+        if (words == null || words.length() == 0) throw InvalidDeck(t("Falta el arreglo \"words\"", "Missing the \"words\" array"))
         for (i in 0 until words.length()) {
             when (val w = words.get(i)) {
                 is String -> Unit
                 is JSONObject -> if (w.optString("text").isBlank()) {
-                    throw InvalidDeck("Cada palabra necesita la propiedad \"text\"")
+                    throw InvalidDeck(t("Cada palabra necesita la propiedad \"text\"", "Each word needs a \"text\" property"))
                 }
-                else -> throw InvalidDeck("Cada palabra debe ser texto o {text, tags?}")
+                else -> throw InvalidDeck(t("Cada palabra debe ser texto o {text, tags?}", "Each word must be text or {text, tags?}"))
             }
         }
         return DeckParser.fromJson(o, custom = true)

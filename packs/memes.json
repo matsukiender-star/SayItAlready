@@ -1,7 +1,9 @@
 {
   "id": "memes",
   "name": "Memes",
+  "name_en": "Memes",
   "description": "Memes y escenas que todo el grupo reconoce.",
+  "description_en": "Memes and scenes the whole group knows.",
   "icon": "🐸",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #7b1fa2, #ff4081)",
@@ -10,241 +12,281 @@
       "text": "El novio distraído",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Distracted boyfriend"
     },
     {
       "text": "Drake sí, Drake no",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Drake yes, Drake no"
     },
     {
       "text": "La mujer gritándole al gato",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Woman yelling at a cat"
     },
     {
       "text": "El perro en llamas: todo bien",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "This is fine dog"
     },
     {
       "text": "El gato confundido en la mesa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Confused cat at the dinner table"
     },
     {
       "text": "El chango mirando de reojo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Side-eye monkey"
     },
     {
       "text": "Se tenía que decir y se dijo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Se tenía que decir y se dijo"
     },
     {
       "text": "El aire de La Rosa de Guadalupe",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Rosa de Guadalupe breeze"
     },
     {
       "text": "Maldita lisiada",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Maldita lisiada"
     },
     {
       "text": "Al infinito y más allá (Toy Story)",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "To infinity and beyond (Toy Story)"
     },
     {
       "text": "Hakuna Matata (El Rey León)",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hakuna Matata (The Lion King)"
     },
     {
       "text": "Aura +1000",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "+1000 aura"
     },
     {
       "text": "A trabajar (Mr. Increíble)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Back to work (Mr. Incredible)"
     },
     {
       "text": "Es cine",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Absolute cinema"
     },
     {
       "text": "La caída de Edgar",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Edgar's fall"
     },
     {
       "text": "El niño del Oxxo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Oxxo kid"
     },
     {
       "text": "¿Qué procede?",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "¿Qué procede?"
     },
     {
       "text": "Esto es Esparta (300)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "This is Sparta (300)"
     },
     {
       "text": "Yo soy tu padre (Star Wars)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "I am your father (Star Wars)"
     },
     {
       "text": "Hasta la vista, baby (Terminator)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Hasta la vista, baby (Terminator)"
     },
     {
       "text": "Corre, Forrest, corre",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Run, Forrest, run"
     },
     {
       "text": "¿Por qué tan serio? (Joker)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Why so serious? (Joker)"
     },
     {
       "text": "El hombre araña señalándose",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Spider-Man pointing at Spider-Man"
     },
     {
       "text": "El cerebro galaxia",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Galaxy brain"
     },
     {
       "text": "Dos botones y sudando",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Two buttons, sweating"
     },
     {
       "text": "Esperando como esqueleto",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Waiting skeleton"
     },
     {
       "text": "Wilson (Náufrago)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Wilson (Cast Away)"
     },
     {
       "text": "Six Seven (6-7)",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Six Seven (6-7)"
     },
     {
       "text": "Los Therians",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Therians"
     },
     {
       "text": "Las Frutinovelas",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Fruit soap operas"
     },
     {
       "text": "Farmear aura",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Aura farming"
     },
     {
       "text": "Mewing",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mewing"
     },
     {
       "text": "El hombre pensando en el espacio",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Man thinking about space"
     },
     {
       "text": "Soy el capitán ahora",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "I'm the captain now"
     },
     {
       "text": "Houston, tenemos un problema",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Houston, we have a problem"
     },
     {
       "text": "Una oferta que no podrá rechazar (El Padrino)",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "An offer he can't refuse (The Godfather)"
     },
     {
       "text": "Soy el rey del mundo (Titanic)",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "I'm the king of the world (Titanic)"
     },
     {
       "text": "¿Me estás hablando a mí? (Taxi Driver)",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "You talkin' to me? (Taxi Driver)"
     },
     {
       "text": "Sprunkin",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sprunkin"
     },
     {
       "text": "Lachimolala",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Lachimolala"
     }
   ]
 }

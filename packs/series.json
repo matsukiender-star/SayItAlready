@@ -1,7 +1,9 @@
 {
   "id": "series",
   "name": "Series y novelas",
+  "name_en": "TV shows and telenovelas",
   "description": "Maratones de Netflix y telenovelas de la abuela.",
+  "description_en": "Netflix binges and grandma's telenovelas.",
   "icon": "📺",
   "category": "entretenimiento",
   "background": "linear-gradient(135deg, #b71c1c, #212121)",
@@ -10,385 +12,449 @@
       "text": "Los Simpson",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Simpsons"
     },
     {
       "text": "Friends",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Friends"
     },
     {
       "text": "Stranger Things",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Stranger Things"
     },
     {
       "text": "El Chavo del 8",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "El Chavo del 8"
     },
     {
       "text": "La casa de papel",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Money Heist"
     },
     {
       "text": "Merlina",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Wednesday"
     },
     {
       "text": "El juego del calamar",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Squid Game"
     },
     {
       "text": "Dragon Ball",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Dragon Ball"
     },
     {
       "text": "Pokémon",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Pokémon"
     },
     {
       "text": "Bob Esponja",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "SpongeBob"
     },
     {
       "text": "Hora de aventura",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Adventure Time"
     },
     {
       "text": "Rebelde",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rebelde"
     },
     {
       "text": "Betty la fea",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Betty la fea"
     },
     {
       "text": "La familia peluche",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "La familia peluche"
     },
     {
       "text": "Los Picapiedra",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "The Flintstones"
     },
     {
       "text": "Scooby-Doo",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Scooby-Doo"
     },
     {
       "text": "Phineas y Ferb",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Phineas and Ferb"
     },
     {
       "text": "El Chapulín Colorado",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "El Chapulín Colorado"
     },
     {
       "text": "Hannah Montana",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Hannah Montana"
     },
     {
       "text": "Breaking Bad",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Breaking Bad"
     },
     {
       "text": "Juego de tronos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Game of Thrones"
     },
     {
       "text": "The Office",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Office"
     },
     {
       "text": "La rosa de Guadalupe",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "La rosa de Guadalupe"
     },
     {
       "text": "Narcos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Narcos"
     },
     {
       "text": "Élite",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Elite"
     },
     {
       "text": "Club de Cuervos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Club de Cuervos"
     },
     {
       "text": "Luis Miguel: la serie",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Luis Miguel: The Series"
     },
     {
       "text": "The Walking Dead",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Walking Dead"
     },
     {
       "text": "Grey's Anatomy",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Grey's Anatomy"
     },
     {
       "text": "Lost",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Lost"
     },
     {
       "text": "Dark",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Dark"
     },
     {
       "text": "Bridgerton",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Bridgerton"
     },
     {
       "text": "The Mandalorian",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Mandalorian"
     },
     {
       "text": "Peaky Blinders",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Peaky Blinders"
     },
     {
       "text": "Cómo conocí a tu madre",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "How I Met Your Mother"
     },
     {
       "text": "The Big Bang Theory",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "The Big Bang Theory"
     },
     {
       "text": "Casados con hijos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Casados con hijos"
     },
     {
       "text": "La familia P. Luche",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "La familia P. Luche"
     },
     {
       "text": "María la del barrio",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "María la del barrio"
     },
     {
       "text": "Café con aroma de mujer",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Café con aroma de mujer"
     },
     {
       "text": "Los Serrano",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Los Serrano"
     },
     {
       "text": "Floricienta",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Floricienta"
     },
     {
       "text": "Patito feo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Patito feo"
     },
     {
       "text": "Chespirito",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Chespirito"
     },
     {
       "text": "The Last of Us",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Last of Us"
     },
     {
       "text": "Succession",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Succession"
     },
     {
       "text": "Better Call Saul",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Better Call Saul"
     },
     {
       "text": "Black Mirror",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Black Mirror"
     },
     {
       "text": "Severance",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Severance"
     },
     {
       "text": "The Bear",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Bear"
     },
     {
       "text": "Ozark",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Ozark"
     },
     {
       "text": "Fargo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Fargo"
     },
     {
       "text": "Sherlock",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Sherlock"
     },
     {
       "text": "Mindhunter",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mindhunter"
     },
     {
       "text": "El señor de los cielos",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Lord of the Skies"
     },
     {
       "text": "Rubí",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rubí"
     },
     {
       "text": "Pasión de gavilanes",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Pasión de gavilanes"
     },
     {
       "text": "Teresa",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Teresa"
     },
     {
       "text": "La reina del sur",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Queen of the South"
     },
     {
       "text": "Amar a muerte",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Amar a muerte"
     },
     {
       "text": "Los Soprano",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "The Sopranos"
     },
     {
       "text": "Twin Peaks",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Twin Peaks"
     },
     {
       "text": "Hermanos de sangre",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Band of Brothers"
     },
     {
       "text": "Chernobyl",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Chernobyl"
     }
   ]
 }

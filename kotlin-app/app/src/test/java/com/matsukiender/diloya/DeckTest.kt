@@ -12,6 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
+/** Tope por imagen de carta: 60 KB (plan, sección 3). */
+private const val MAX_IMAGE_BYTES = 60_000L
+
 class DeckTest {
     private fun packsDir(): File {
         val fromProperty = System.getProperty("packs.dir")
@@ -29,7 +32,7 @@ class DeckTest {
     fun allDecksAreValid() {
         val dir = packsDir()
         val index = JSONArray(File(dir, "index.json").readText())
-        assertEquals(27, index.length())
+        assertEquals(28, index.length())
         val categories = setOf("clasicos", "entretenimiento", "cultura-pop", "mimica")
         var totalWords = 0
         for (i in 0 until index.length()) {
@@ -44,6 +47,14 @@ class DeckTest {
                 assertTrue("duplicada en ${deck.id}: ${word.text}",
                     seen.add(word.text.lowercase()))
             }
+            // 3.1.0: cada mazo incluido trae su versión en inglés, sin repetidas.
+            assertTrue("${deck.id} sin name_en", !deck.nameEn.isNullOrBlank())
+            assertTrue("${deck.id} sin description_en", !deck.descriptionEn.isNullOrBlank())
+            val seenEn = mutableSetOf<String>()
+            for (word in deck.words) {
+                assertTrue("${deck.id}: ${word.text} sin inglés", !word.textEn.isNullOrBlank())
+                assertTrue("repetida en inglés en ${deck.id}: ${word.textEn}", seenEn.add(word.textEn!!.lowercase()))
+            }
             for (level in 0..2) {
                 assertTrue("${deck.id} nivel $level",
                     deck.words.count { it.difficulty == level } >= 8)
@@ -51,6 +62,37 @@ class DeckTest {
             totalWords += deck.words.size
         }
         assertTrue(totalWords >= 1600)
+    }
+
+    /** Plan, sección 3: imágenes WebP dentro del APK, con tope de peso por imagen. */
+    @Test
+    fun deckImagesExistAndAreSmall() {
+        val dir = packsDir()
+        val index = JSONArray(File(dir, "index.json").readText())
+        var withImages = 0
+        for (i in 0 until index.length()) {
+            val id = index.getString(i)
+            val deck = DeckParser.parse(File(dir, "$id.json").readText())
+            for (word in deck.words) {
+                val name = word.image ?: continue
+                withImages++
+                assertTrue("$id: ${word.text} debe usar .webp", name.endsWith(".webp"))
+                assertTrue("$id: nombre de imagen raro $name", Regex("[a-z0-9-]+\\.webp").matches(name))
+                val file = File(dir, "img/$id/$name")
+                assertTrue("$id: falta ${file.path}", file.exists())
+                assertTrue("$id: $name pesa ${file.length()} bytes (máx. $MAX_IMAGE_BYTES)", file.length() <= MAX_IMAGE_BYTES)
+                val head = file.readBytes().copyOfRange(0, 12)
+                assertEquals("$id: $name no es WebP", "RIFF", String(head, 0, 4))
+                assertEquals("$id: $name no es WebP", "WEBP", String(head, 8, 4))
+            }
+        }
+        assertTrue("debe haber al menos un mazo con imágenes", withImages > 0)
+        // Ninguna imagen sobrante: cada archivo en img/<mazo>/ lo usa una carta.
+        File(dir, "img").listFiles()?.forEach { folder ->
+            val deck = DeckParser.parse(File(dir, "${folder.name}.json").readText())
+            val used = deck.words.mapNotNull { it.image }.toSet()
+            folder.listFiles()?.forEach { f -> assertTrue("${folder.name}: ${f.name} no se usa", f.name in used) }
+        }
     }
 
     @Test

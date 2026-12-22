@@ -1,7 +1,9 @@
 {
   "id": "musica",
   "name": "Música y cantantes",
+  "name_en": "Music and singers",
   "description": "Canta, baila o tararea... ¡sin decir el nombre!",
+  "description_en": "Sing, dance or hum... without saying the name!",
   "icon": "🎤",
   "category": "cultura-pop",
   "background": "linear-gradient(135deg, #8e24aa, #00e5ff)",
@@ -10,361 +12,421 @@
       "text": "Despacito",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Despacito"
     },
     {
       "text": "La Macarena",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Macarena"
     },
     {
       "text": "Shakira",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Shakira"
     },
     {
       "text": "Bad Bunny",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bad Bunny"
     },
     {
       "text": "Reggaetón",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Reggaeton"
     },
     {
       "text": "Mariachi",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Mariachi"
     },
     {
       "text": "Karaoke",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Karaoke"
     },
     {
       "text": "Concierto",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Concert"
     },
     {
       "text": "Rock",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rock"
     },
     {
       "text": "Salsa",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Salsa"
     },
     {
       "text": "Cumbia",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Cumbia"
     },
     {
       "text": "Banda",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Banda"
     },
     {
       "text": "DJ",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "DJ"
     },
     {
       "text": "Rap",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Rap"
     },
     {
       "text": "Bachata",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Bachata"
     },
     {
       "text": "Ópera",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Opera"
     },
     {
       "text": "Cantar en la regadera",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Singing in the shower"
     },
     {
       "text": "Micrófono",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Microphone"
     },
     {
       "text": "Disco de oro",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Gold record"
     },
     {
       "text": "Grammy",
       "tags": [
         "difficulty:0"
-      ]
+      ],
+      "en": "Grammy"
     },
     {
       "text": "Peso Pluma",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Peso Pluma"
     },
     {
       "text": "Karol G",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Karol G"
     },
     {
       "text": "J Balvin",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "J Balvin"
     },
     {
       "text": "Maluma",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Maluma"
     },
     {
       "text": "Daddy Yankee",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Daddy Yankee"
     },
     {
       "text": "Luis Miguel",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Luis Miguel"
     },
     {
       "text": "Juanes",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Juanes"
     },
     {
       "text": "Maná",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Maná"
     },
     {
       "text": "Soda Stereo",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Soda Stereo"
     },
     {
       "text": "Café Tacvba",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Café Tacvba"
     },
     {
       "text": "RBD",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "RBD"
     },
     {
       "text": "Ha*Ash",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Ha*Ash"
     },
     {
       "text": "Grupo Firme",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Grupo Firme"
     },
     {
       "text": "Los Ángeles Azules",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Los Ángeles Azules"
     },
     {
       "text": "Marc Anthony",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Marc Anthony"
     },
     {
       "text": "Romeo Santos",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Romeo Santos"
     },
     {
       "text": "Rosalía",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Rosalía"
     },
     {
       "text": "Natalia Lafourcade",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Natalia Lafourcade"
     },
     {
       "text": "Carlos Vives",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Carlos Vives"
     },
     {
       "text": "Feid",
       "tags": [
         "difficulty:1"
-      ]
+      ],
+      "en": "Feid"
     },
     {
       "text": "Gustavo Cerati",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Gustavo Cerati"
     },
     {
       "text": "Los Bukis",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Los Bukis"
     },
     {
       "text": "Selena Quintanilla",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Selena Quintanilla"
     },
     {
       "text": "Rocío Dúrcal",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rocío Dúrcal"
     },
     {
       "text": "José José",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "José José"
     },
     {
       "text": "Camilo Sesto",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Camilo Sesto"
     },
     {
       "text": "Héroes del Silencio",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Héroes del Silencio"
     },
     {
       "text": "Caifanes",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Caifanes"
     },
     {
       "text": "Molotov",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Molotov"
     },
     {
       "text": "Aterciopelados",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Aterciopelados"
     },
     {
       "text": "Calle 13",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Calle 13"
     },
     {
       "text": "Bomba Estéreo",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bomba Estéreo"
     },
     {
       "text": "Mon Laferte",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Mon Laferte"
     },
     {
       "text": "Rubén Blades",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Rubén Blades"
     },
     {
       "text": "Juan Luis Guerra",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Juan Luis Guerra"
     },
     {
       "text": "Celia Cruz",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Celia Cruz"
     },
     {
       "text": "Tango",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Tango"
     },
     {
       "text": "Bolero",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Bolero"
     },
     {
       "text": "Corrido tumbado",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Corrido tumbado"
     },
     {
       "text": "Merengue",
       "tags": [
         "difficulty:2"
-      ]
+      ],
+      "en": "Merengue"
     }
   ]
 }

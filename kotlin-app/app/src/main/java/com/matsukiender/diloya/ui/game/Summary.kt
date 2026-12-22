@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.game
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -68,7 +69,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-private val DIFF_LABELS = listOf("Fácil", "Normal", "Difícil")
+private val DIFF_LABELS: List<String> get() = listOf(t("Fácil", "Easy"), "Normal", t("Difícil", "Hard"))
 
 /** <round-summary>: veredicto, anillo de aciertos, estadísticas y palabras. */
 @Composable
@@ -109,7 +110,7 @@ fun SummaryScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(deck.icon.ifEmpty { "🃏" }, fontSize = 14.4.sp)
-                        Text(deck.name, style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 14.4.sp)
+                        Text(deck.title, style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 14.4.sp)
                     }
                     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 12.dp)) {
                         val fs = (maxWidth.value * 0.08f).coerceIn(28.8f, 38.4f)
@@ -137,20 +138,20 @@ fun SummaryScreen(
                 ) {
                     ScoreRing(correct, ratio, motion)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Stat("✅ Correctas", "$correct")
-                        Stat("⏭ Pasadas", "${total - correct}")
-                        Stat("🎯 Precisión", "${(ratio * 100).roundToInt()}%")
+                        Stat(t("✅ Correctas", "✅ Correct"), "$correct")
+                        Stat(t("⏭ Pasadas", "⏭ Passed"), "${total - correct}")
+                        Stat(t("🎯 Precisión", "🎯 Accuracy"), "${(ratio * 100).roundToInt()}%")
                     }
                 }
 
                 // .actions
                 Row(Modifier.fillMaxWidth().rise(Unit, 200), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ActionBtn("🔄 Jugar otra vez", true, Modifier.weight(1f), onReplay)
-                    ActionBtn("🃏 Cambiar mazo", false, Modifier.weight(1f), onHome)
+                    ActionBtn(t("🔄 Jugar otra vez", "🔄 Play again"), true, Modifier.weight(1f), onReplay)
+                    ActionBtn(t("🃏 Cambiar mazo", "🃏 Change deck"), false, Modifier.weight(1f), onHome)
                 }
 
                 Text(
-                    "PALABRAS DE LA RONDA", style = BodyStyle, fontSize = 12.48.sp, fontWeight = FontWeight.ExtraBold,
+                    t("PALABRAS DE LA RONDA", "WORDS THIS ROUND"), style = BodyStyle, fontSize = 12.48.sp, fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 0.08.em, color = DiloColors.TextDim, modifier = Modifier.padding(top = 4.dp),
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -209,7 +210,7 @@ private fun ScoreRing(correct: Int, ratio: Float, motion: Boolean) {
                 },
             )
             Text(
-                "ACIERTOS", style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                t("ACIERTOS", "CORRECT"), style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.Bold,
                 letterSpacing = 0.08.em, color = DiloColors.TextMuted,
             )
         }
@@ -256,7 +257,7 @@ private fun ResultRow(r: PlayedWord?, index: Int) {
         horizontalArrangement = if (r == null) Arrangement.Center else Arrangement.spacedBy(10.dp),
     ) {
         if (r == null) {
-            Text("No se jugó ninguna palabra.", style = BodyStyle, color = DiloColors.TextMuted)
+            Text(t("No se jugó ninguna palabra.", "No words were played."), style = BodyStyle, color = DiloColors.TextMuted)
             return@Row
         }
         Text(

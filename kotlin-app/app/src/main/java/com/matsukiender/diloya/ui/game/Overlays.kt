@@ -1,5 +1,6 @@
 package com.matsukiender.diloya.ui.game
 
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -95,7 +96,7 @@ fun CountdownOverlay(deck: Deck, text: String, final: Boolean, tick: Int, hidden
                 "📱", fontSize = 25.6.sp,
                 modifier = Modifier.graphicsLayer { translationY = -6.dp.toPx() * phone; rotationZ = -12f * phone },
             )
-            Text("¡Ponte el teléfono en la frente!", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 18.4.sp)
+            Text(t("¡Ponte el teléfono en la frente!", "Put the phone on your forehead!"), style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 18.4.sp)
         }
         // .countdown-ring: crece de 0.6 a 1.5 y se desvanece
         val ringSize = minOf(vmin * 0.48f, 260f).dp
@@ -152,13 +153,13 @@ fun PauseOverlay(visible: Boolean, onResume: () -> Unit, onQuit: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Pausa", fontFamily = Fredoka, fontWeight = FontWeight.Bold, fontSize = 48.sp, color = DiloColors.Text)
+            Text(t("Pausa", "Paused"), fontFamily = Fredoka, fontWeight = FontWeight.Bold, fontSize = 48.sp, color = DiloColors.Text)
             Text(
-                "Respira, el reloj está detenido.", style = BodyStyle, fontSize = 16.sp, color = DiloColors.TextMuted,
+                t("Respira, el reloj está detenido.", "Take a breath, the clock is stopped."), style = BodyStyle, fontSize = 16.sp, color = DiloColors.TextMuted,
                 modifier = Modifier.padding(bottom = 6.dp),
             )
-            PauseBtn("▶ Continuar", true, onResume)
-            PauseBtn("Salir al inicio", false, onQuit)
+            PauseBtn(t("▶ Continuar", "▶ Resume"), true, onResume)
+            PauseBtn(t("Salir al inicio", "Back to home"), false, onQuit)
         }
     }
 }
@@ -192,7 +193,7 @@ fun TimesUpOverlay(visible: Boolean) {
     ) {
         val fs = minOf(min(maxWidth.value, maxHeight.value) * 0.22f, 144f)
         Text(
-            "¡Tiempo!",
+            t("¡Tiempo!", "Time's up!"),
             style = TextStyle(fontFamily = Fredoka, brush = Gradients.Brand),
             fontWeight = FontWeight.Bold, fontSize = fs.sp,
             modifier = Modifier.graphicsLayer {
@@ -210,8 +211,8 @@ fun TimesUpOverlay(visible: Boolean) {
 fun TapZones(onSkip: () -> Unit, onCorrect: () -> Unit) {
     val safe = LocalSafeArea.current
     Row(Modifier.fillMaxSize()) {
-        TapZone("⏭ Pasar", Modifier.weight(1f), safe.bottom, onSkip)
-        TapZone("✅ ¡Correcto!", Modifier.weight(1f), safe.bottom, onCorrect)
+        TapZone(t("⏭ Pasar", "⏭ Pass"), Modifier.weight(1f), safe.bottom, onSkip)
+        TapZone(t("✅ ¡Correcto!", "✅ Correct!"), Modifier.weight(1f), safe.bottom, onCorrect)
     }
 }
 
@@ -257,7 +258,7 @@ fun SwipeHint(modifier: Modifier = Modifier) {
         label = "s",
     ).value else 0f
     Text(
-        "⟵ Pasar · ¡Correcto! ⟶", style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 15.2.sp,
+        t("⟵ Pasar · ¡Correcto! ⟶", "⟵ Pass · Correct! ⟶"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 15.2.sp,
         modifier = modifier.graphicsLayer { translationX = sway * density; alpha = 0.85f }
             .clip(Pill).background(Color.Black.copy(alpha = 0.25f)).padding(horizontal = 16.dp, vertical = 8.dp),
     )

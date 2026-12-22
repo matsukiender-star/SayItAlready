@@ -159,7 +159,7 @@ fun HudDeck(deck: Deck, modifier: Modifier = Modifier) {
     Row(modifier.graphicsLayer { alpha = 0.9f }, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(deck.icon.ifEmpty { "🃏" }, fontSize = 20.8.sp)
         Text(
-            deck.name, style = BodyStyle.copy(shadow = textShadow(Color.Black.copy(alpha = 0.3f), 2.dp, 8.dp)),
+            deck.title, style = BodyStyle.copy(shadow = textShadow(Color.Black.copy(alpha = 0.3f), 2.dp, 8.dp)),
             fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1,
         )
     }

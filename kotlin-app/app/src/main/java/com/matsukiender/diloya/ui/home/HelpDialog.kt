@@ -1,5 +1,7 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.Lang
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateDpAsState
@@ -80,34 +82,34 @@ private fun rich(src: String): AnnotatedString = buildAnnotatedString {
     append(src.substring(last))
 }
 
-private val pages = listOf(
+private fun helpPages() = listOf(
     HelpPage(
-        listOf("📱", "🙂"), true, "Cómo jugar", "Un juego de adivinanzas para jugar en grupo.",
+        listOf("📱", "🙂"), true, t("Cómo jugar", "How to play"), t("Un juego de adivinanzas para jugar en grupo.", "A guessing game to play in a group."),
         listOf(
-            "**Elige un mazo.** Películas, animales, mímica… ¡el que tu grupo domine!",
-            "**Ponte el teléfono en la frente** con la pantalla hacia tus amigos. Tú no puedes ver la palabra.",
-            "**Tus amigos te dan pistas** sin decir la palabra: pueden describir, actuar o hacer sonidos.",
-            "**Inclina hacia abajo** si adivinaste ✅ o **hacia arriba** para pasar ⏭️.",
-            "**¡Gánale al reloj!** Adivina todas las que puedas antes de que se acabe el tiempo.",
+            t("**Elige un mazo.** Películas, animales, mímica… ¡el que tu grupo domine!", "**Pick a deck.** Movies, animals, charades… whatever your group knows best!"),
+            t("**Ponte el teléfono en la frente** con la pantalla hacia tus amigos. Tú no puedes ver la palabra.", "**Put the phone on your forehead** with the screen facing your friends. You can't see the word."),
+            t("**Tus amigos te dan pistas** sin decir la palabra: pueden describir, actuar o hacer sonidos.", "**Your friends give you clues** without saying the word: they can describe it, act it out or make sounds."),
+            t("**Inclina hacia abajo** si adivinaste ✅ o **hacia arriba** para pasar ⏭️.", "**Tilt down** if you got it ✅ or **up** to pass ⏭️."),
+            t("**¡Gánale al reloj!** Adivina todas las que puedas antes de que se acabe el tiempo.", "**Beat the clock!** Guess as many as you can before time runs out."),
         ).map(::rich),
     ),
     HelpPage(
-        listOf("↕️"), false, "Controles", "Cámbialos en ⚙️ Ajustes.",
+        listOf("↕️"), false, t("Controles", "Controls"), t("Cámbialos en ⚙️ Ajustes.", "Change them in ⚙️ Settings."),
         listOf(
-            "**Giroscopio:** inclina el teléfono. Al terminar la cuenta 3-2-1 se calibra con tu postura.",
-            "**Deslizar:** desliza a la derecha para acierto y a la izquierda para pasar.",
-            "**Botones:** toca la mitad derecha (acierto) o izquierda (pasar).",
-            "**Teclado:** [Espacio] acierto, [Enter] pasar, [Esc] pausa.",
-            "**Sensibilidad:** si el giroscopio cuenta de más o de menos, ajústala en Ajustes.",
+            t("**Giroscopio:** inclina el teléfono. Al terminar la cuenta 3-2-1 se calibra con tu postura.", "**Gyroscope:** tilt the phone. When the 3-2-1 countdown ends it calibrates to your posture."),
+            t("**Deslizar:** desliza a la derecha para acierto y a la izquierda para pasar.", "**Swipe:** swipe right for correct and left to pass."),
+            t("**Botones:** toca la mitad derecha (acierto) o izquierda (pasar).", "**Buttons:** tap the right half (correct) or the left half (pass)."),
+            t("**Teclado:** [Espacio] acierto, [Enter] pasar, [Esc] pausa.", "**Keyboard:** [Space] correct, [Enter] pass, [Esc] pause."),
+            t("**Sensibilidad:** si el giroscopio cuenta de más o de menos, ajústala en Ajustes.", "**Sensitivity:** if the gyroscope counts too much or too little, adjust it in Settings."),
         ).map(::rich),
     ),
     HelpPage(
-        listOf("🛠️"), false, "Crea tus mazos", "Haz mazos con chistes locales y compártelos.",
+        listOf("🛠️"), false, t("Crea tus mazos", "Make your decks"), t("Haz mazos con chistes locales y compártelos.", "Make decks with your inside jokes and share them."),
         listOf(
-            "**Toca la tarjeta ＋ Crear mazo** al final de la lista.",
-            "**Ponle nombre, ícono y colores**, y agrega palabras de dificultad Fácil, Normal o Difícil.",
-            "**Compártelos copiando el JSON** y mándalo por WhatsApp. El código QR está en reparación.",
-            "**Edita o borra** tus mazos con el botón ✏️ de su tarjeta.",
+            t("**Toca la tarjeta ＋ Crear mazo** al final de la lista.", "**Tap the ＋ Create deck card** at the end of the list."),
+            t("**Ponle nombre, ícono y colores**, y agrega palabras de dificultad Fácil, Normal o Difícil.", "**Give it a name, icon and colors**, and add words with Easy, Normal or Hard difficulty."),
+            t("**Compártelos copiando el JSON** y mándalo por WhatsApp. El código QR está en reparación.", "**Share them by copying the JSON** and sending it on WhatsApp. The QR code is being fixed."),
+            t("**Edita o borra** tus mazos con el botón ✏️ de su tarjeta.", "**Edit or delete** your decks with the ✏️ button on their card."),
         ).map(::rich),
     ),
 )
@@ -132,6 +134,7 @@ fun HelpDialog(visible: Boolean, onDismiss: () -> Unit, initialPage: Int = 0) {
     DialogLayer(visible, onDismiss) {
         var page by remember { mutableIntStateOf(initialPage) }
         LaunchedEffect(visible) { if (visible) page = initialPage }
+        val pages = helpPages()
         val last = pages.size - 1
         val p = pages[page]
         Box(Modifier.fillMaxWidth()) {
@@ -144,7 +147,7 @@ fun HelpDialog(visible: Boolean, onDismiss: () -> Unit, initialPage: Int = 0) {
                     )
                     Text(p.intro, style = BodyStyle, fontSize = 16.sp, color = DiloColors.TextMuted, modifier = Modifier.padding(bottom = 14.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val kbd = remember { kbdContent(listOf("Espacio", "Enter", "Esc")) }
+                        val kbd = remember(Lang.code) { kbdContent(listOf(t("Espacio", "Space"), "Enter", "Esc")) }
                         p.steps.forEachIndexed { i, step ->
                             Box(
                                 Modifier.fillMaxWidth().clip(RoundedCornerShape(DiloShapes.Radius)).background(DiloColors.Surface)
@@ -165,12 +168,12 @@ fun HelpDialog(visible: Boolean, onDismiss: () -> Unit, initialPage: Int = 0) {
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    NavBtn("← Atrás", page > 0) { page = (page - 1).coerceAtLeast(0) }
+                    NavBtn(t("← Atrás", "← Back"), page > 0) { page = (page - 1).coerceAtLeast(0) }
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Dots(pages.size, page) }
-                    NavBtn("Siguiente →", page < last) { page = (page + 1).coerceAtMost(last) }
+                    NavBtn(t("Siguiente →", "Next →"), page < last) { page = (page + 1).coerceAtMost(last) }
                 }
                 if (page == last) {
-                    DiloButton("¡Entendido!", Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onDismiss)
+                    DiloButton(t("¡Entendido!", "Got it!"), Modifier.fillMaxWidth().padding(top = 12.dp), onClick = onDismiss)
                 }
             }
             CloseButton(onDismiss, Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-12).dp))

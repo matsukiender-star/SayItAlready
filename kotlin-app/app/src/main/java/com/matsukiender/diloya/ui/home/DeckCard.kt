@@ -1,5 +1,7 @@
 package com.matsukiender.diloya.ui.home
 
+import com.matsukiender.diloya.i18n.wordsCount
+import com.matsukiender.diloya.i18n.t
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -124,7 +126,7 @@ fun DeckCard(
                 val edge = Path().apply { op(outer, inner, PathOperation.Difference) }
                 drawPath(edge, Color.White.copy(alpha = 0.25f))
             }
-            .semantics { role = Role.Button; contentDescription = "${deck.name}, ${deck.words.size} palabras" },
+            .then("${deck.title}, ${wordsCount(deck.words.size)}".let { l -> Modifier.semantics { role = Role.Button; contentDescription = l } }),
     ) {
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Text(
@@ -134,19 +136,19 @@ fun DeckCard(
             )
             Box(Modifier.weight(1f))
             Text(
-                deck.name,
+                deck.title,
                 style = TextStyle(fontFamily = Fredoka, shadow = textShadow(Color.Black.copy(alpha = 0.3f), 2.dp, 8.dp)),
                 fontWeight = FontWeight.Bold, fontSize = 17.92.sp, lineHeight = 19.7.sp, color = DiloColors.Text,
             )
             Text(
-                "${deck.words.size} palabras",
+                wordsCount(deck.words.size),
                 style = BodyStyle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
                 color = DiloColors.Text.copy(alpha = 0.85f), modifier = Modifier.padding(top = 3.dp),
             )
         }
         FavoriteStar(favorite, onToggleFavorite, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 10.dp))
         if (onEdit != null) {
-            CircleBtn(Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 50.dp), "Editar mazo", onEdit) {
+            CircleBtn(Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 50.dp), t("Editar mazo", "Edit deck"), onEdit) {
                 Text("✏️", fontSize = 14.4.sp)
             }
         }
@@ -183,7 +185,7 @@ private fun FavoriteStar(active: Boolean, onToggle: () -> Unit, modifier: Modifi
                 if (pops > 0) { scaleX = s; scaleY = s; rotationZ = r }
             }
             .size(34.dp).clip(CircleShape).background(bg)
-            .semantics { contentDescription = if (active) "Quitar de favoritos" else "Agregar a favoritos"; role = Role.Button },
+            .then((if (active) t("Quitar de favoritos", "Remove from favorites") else t("Agregar a favoritos", "Add to favorites")).let { l -> Modifier.semantics { contentDescription = l; role = Role.Button } }),
         contentAlignment = Alignment.Center,
     ) {
         Text(

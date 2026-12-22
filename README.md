@@ -33,7 +33,9 @@
 
 ## Funciones
 
-- **26 mazos en español:** más de 1,600 palabras en tres dificultades, de películas y series a dichos de la abuela. La lista completa está en [Mazos](#mazos).
+- **28 mazos en español e inglés:** más de 1,700 palabras en tres dificultades, de películas y series a dichos de la abuela. La lista completa está en [Mazos](#mazos).
+- **Español o inglés:** en Ajustes → Idioma cambias toda la app, mazos incluidos, al instante.
+- **Cartas con imagen:** el mazo Banderas del mundo muestra la bandera junto al país, sin internet.
 - **Giroscopio afinado:** se calibra solo con tu postura al terminar la cuenta 3-2-1, tiene sensibilidad baja, media o alta, y no cuenta dos veces el mismo gesto.
 - **Otros controles:** deslizar en la pantalla, tocar botones o usar el teclado (Espacio, Enter y Esc). Si el teléfono no tiene giroscopio, cambia solo a botones.
 - **Dificultad que se adapta:** si pasas una palabra, la siguiente es más fácil; si aciertas dos seguidas, sube el reto.
@@ -45,7 +47,7 @@
 
 | Categoría | Mazos |
 | --- | --- |
-| 🧩 Clásicos | Animales · Objetos de la casa · Comida · Profesiones · Países y ciudades · Deportes · Instrumentos musicales · Transportes · Partes del cuerpo |
+| 🧩 Clásicos | Animales · Objetos de la casa · Comida · Profesiones · Países y ciudades · Deportes · Instrumentos musicales · Transportes · Partes del cuerpo · Banderas del mundo |
 | 🎬 Entretenimiento | Películas · Pelis animadas · Series y novelas · Superhéroes y villanos · Caricaturas · Anime · Sagas épicas · Videojuegos · Pokémon · Personajes Nintendo |
 | 🔥 Cultura pop | Famosos · Música y cantantes · Comida rápida y marcas · Memes e internet · Dichos y refranes · Los años 2000 |
 | 🎭 Mímica | Acciones para actuar sin hablar |
