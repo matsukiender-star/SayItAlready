@@ -87,6 +87,7 @@ jobs:
             ${{ contains(env.VERSION, '-') && '> Versión de prueba. Solo les llega a quienes tienen encendido «Recibir versiones de prueba» en Ajustes.' || '' }}
 
             ### Qué hay de nuevo
+            - **Modo personajes:** en el inicio, «🎭 Modo personajes». Tú das las pistas con el celular en horizontal y dos amigos adivinan a la vez, cada quien su personaje del mismo tema: anime, superhéroes, villanos, caricaturas o doctores. Quien adivina primero gana el punto, y al final sale quién ganó.
             - **Comparte tus mazos:** en el editor, la pestaña Compartir trae el código QR del mazo, «Copiar código» y «Enviar archivo» (.diloya) para WhatsApp, Telegram o Quick Share. Si pones tu nombre, a quien lo reciba le sale «Compartido por» y tu nombre.
             - **Recibe mazos:** en el inicio, «Recibir mazo» escanea el QR con la cámara sin salir de la app, abre el archivo o pega el código. El mazo llega con su animación y te pregunta si lo agregas; si ya tienes uno con el mismo nombre, lo reemplazas o guardas una copia.
             - Todo funciona sin internet. La cámara solo se pide la primera vez que tocas «Escanear QR».

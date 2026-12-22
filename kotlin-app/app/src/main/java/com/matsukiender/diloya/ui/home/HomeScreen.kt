@@ -33,6 +33,7 @@ import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.data.DeckCode
 import com.matsukiender.diloya.data.DeckValidation
 import com.matsukiender.diloya.data.Store
+import com.matsukiender.diloya.ui.duel.DuelSetupDialog
 import com.matsukiender.diloya.ui.BlurredWhen
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.DiloColors
@@ -70,6 +71,9 @@ fun HomeScreen(
     onIncomingHandled: () -> Unit = {},
     /** Solo para las capturas de prueba: el mazo que acaba de llegar. */
     previewReceived: DeckCode.Received? = null,
+    /** Temas del modo de personajes y cómo empezar una partida. */
+    themes: List<Deck> = emptyList(),
+    onDuel: (Deck, String, String) -> Unit = { _, _, _ -> },
 ) {
     val safe = LocalSafeArea.current
     val scope = rememberCoroutineScope()
@@ -105,6 +109,9 @@ fun HomeScreen(
     var scannerOpen by remember { mutableStateOf(preview == "scanner") }
     var received by remember { mutableStateOf(previewReceived) }
     var importOpen by remember { mutableStateOf(previewReceived != null) }
+    var duelOpen by remember { mutableStateOf(preview == "duel") }
+    var duelLeft by remember { mutableStateOf(store.settings.duelLeft) }
+    var duelRight by remember { mutableStateOf(store.settings.duelRight) }
     var rolls by remember { mutableIntStateOf(0) }
     // Cada «render» de la web: la lista se arma de nuevo y las tarjetas entran.
     var renderAt by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -142,7 +149,7 @@ fun HomeScreen(
         }
     }
 
-    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen || receiveOpen || scannerOpen || importOpen
+    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen || receiveOpen || scannerOpen || importOpen || duelOpen
     BlurredWhen(anyOpen, modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val gap = if (maxWidth <= 360.dp) 10.dp else 12.dp
@@ -174,6 +181,11 @@ fun HomeScreen(
                         },
                         modifier = Modifier.padding(bottom = 16.dp - gap).rise(Unit, 80),
                     )
+                }
+                if (themes.isNotEmpty()) {
+                    full("duel") {
+                        DuelCard({ duelOpen = true }, Modifier.padding(bottom = 16.dp - gap).rise(Unit, 110))
+                    }
                 }
                 full("search") {
                     SearchBox(query, { query = it; render() }, Modifier.padding(bottom = 16.dp - gap).rise(Unit, 140))
@@ -307,6 +319,19 @@ fun HomeScreen(
                 render()
             }
             importOpen = false
+        },
+    )
+    DuelSetupDialog(
+        visible = duelOpen,
+        themes = themes,
+        leftName = duelLeft,
+        rightName = duelRight,
+        onNames = { l, r -> duelLeft = l; duelRight = r },
+        onDismiss = { duelOpen = false },
+        onStart = { theme ->
+            store.updateSettings { it.copy(duelLeft = duelLeft.trim(), duelRight = duelRight.trim()) }
+            duelOpen = false
+            onDuel(theme, duelLeft.trim(), duelRight.trim())
         },
     )
     UpdateDialog(updates)

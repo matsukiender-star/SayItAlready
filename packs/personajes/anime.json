@@ -1,0 +1,143 @@
+{
+  "id": "anime",
+  "name": "Personajes de anime",
+  "name_en": "Anime characters",
+  "description": "Sostén el celular: tus dos amigos adivinan a la vez personajes de anime.",
+  "description_en": "Hold the phone: your two friends race to guess anime characters.",
+  "icon": "🍥",
+  "background": "linear-gradient(135deg, #ff5fa2, #7c5cff)",
+  "characters": [
+    {
+      "text": "Goku",
+      "en": "Goku"
+    },
+    {
+      "text": "Vegeta",
+      "en": "Vegeta"
+    },
+    {
+      "text": "Naruto",
+      "en": "Naruto"
+    },
+    {
+      "text": "Sasuke",
+      "en": "Sasuke"
+    },
+    {
+      "text": "Kakashi",
+      "en": "Kakashi"
+    },
+    {
+      "text": "Hinata",
+      "en": "Hinata"
+    },
+    {
+      "text": "Luffy",
+      "en": "Luffy"
+    },
+    {
+      "text": "Zoro",
+      "en": "Zoro"
+    },
+    {
+      "text": "Nami",
+      "en": "Nami"
+    },
+    {
+      "text": "Chopper",
+      "en": "Chopper"
+    },
+    {
+      "text": "Pikachu",
+      "en": "Pikachu"
+    },
+    {
+      "text": "Ash Ketchum",
+      "en": "Ash Ketchum"
+    },
+    {
+      "text": "Sailor Moon",
+      "en": "Sailor Moon"
+    },
+    {
+      "text": "Doraemon",
+      "en": "Doraemon"
+    },
+    {
+      "text": "Totoro",
+      "en": "Totoro"
+    },
+    {
+      "text": "Light Yagami",
+      "en": "Light Yagami"
+    },
+    {
+      "text": "Eren Jaeger",
+      "en": "Eren Jaeger"
+    },
+    {
+      "text": "Mikasa",
+      "en": "Mikasa"
+    },
+    {
+      "text": "Levi",
+      "en": "Levi"
+    },
+    {
+      "text": "Tanjiro",
+      "en": "Tanjiro"
+    },
+    {
+      "text": "Nezuko",
+      "en": "Nezuko"
+    },
+    {
+      "text": "Gojo",
+      "en": "Gojo"
+    },
+    {
+      "text": "Itadori",
+      "en": "Itadori"
+    },
+    {
+      "text": "Deku",
+      "en": "Deku"
+    },
+    {
+      "text": "All Might",
+      "en": "All Might"
+    },
+    {
+      "text": "Saitama",
+      "en": "Saitama"
+    },
+    {
+      "text": "Edward Elric",
+      "en": "Edward Elric"
+    },
+    {
+      "text": "Inuyasha",
+      "en": "Inuyasha"
+    },
+    {
+      "text": "Gon",
+      "en": "Gon"
+    },
+    {
+      "text": "Killua",
+      "en": "Killua"
+    },
+    {
+      "text": "Anya",
+      "en": "Anya"
+    },
+    {
+      "text": "Frieren",
+      "en": "Frieren"
+    },
+    {
+      "text": "Shinji Ikari",
+      "en": "Shinji Ikari"
+    }
+  ]
+}

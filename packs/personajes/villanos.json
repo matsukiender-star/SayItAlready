@@ -1,0 +1,139 @@
+{
+  "id": "villanos",
+  "name": "Villanos",
+  "name_en": "Villains",
+  "description": "Los malos más famosos de películas, caricaturas y videojuegos.",
+  "description_en": "The most famous bad guys from movies, cartoons and games.",
+  "icon": "😈",
+  "background": "linear-gradient(135deg, #6a1b9a, #212121)",
+  "characters": [
+    {
+      "text": "Guasón",
+      "en": "The Joker"
+    },
+    {
+      "text": "Thanos",
+      "en": "Thanos"
+    },
+    {
+      "text": "Darth Vader",
+      "en": "Darth Vader"
+    },
+    {
+      "text": "Voldemort",
+      "en": "Voldemort"
+    },
+    {
+      "text": "Loki",
+      "en": "Loki"
+    },
+    {
+      "text": "Lex Luthor",
+      "en": "Lex Luthor"
+    },
+    {
+      "text": "Magneto",
+      "en": "Magneto"
+    },
+    {
+      "text": "Duende Verde",
+      "en": "Green Goblin"
+    },
+    {
+      "text": "Venom",
+      "en": "Venom"
+    },
+    {
+      "text": "Úrsula",
+      "en": "Ursula"
+    },
+    {
+      "text": "Maléfica",
+      "en": "Maleficent"
+    },
+    {
+      "text": "Scar",
+      "en": "Scar"
+    },
+    {
+      "text": "Jafar",
+      "en": "Jafar"
+    },
+    {
+      "text": "Hades",
+      "en": "Hades"
+    },
+    {
+      "text": "Cruella de Vil",
+      "en": "Cruella de Vil"
+    },
+    {
+      "text": "Bowser",
+      "en": "Bowser"
+    },
+    {
+      "text": "Ganondorf",
+      "en": "Ganondorf"
+    },
+    {
+      "text": "Freezer",
+      "en": "Frieza"
+    },
+    {
+      "text": "Doofenshmirtz",
+      "en": "Doofenshmirtz"
+    },
+    {
+      "text": "Plankton",
+      "en": "Plankton"
+    },
+    {
+      "text": "Gru",
+      "en": "Gru"
+    },
+    {
+      "text": "Megamente",
+      "en": "Megamind"
+    },
+    {
+      "text": "Sauron",
+      "en": "Sauron"
+    },
+    {
+      "text": "Pennywise",
+      "en": "Pennywise"
+    },
+    {
+      "text": "Chucky",
+      "en": "Chucky"
+    },
+    {
+      "text": "Capitán Garfio",
+      "en": "Captain Hook"
+    },
+    {
+      "text": "Reina de Corazones",
+      "en": "Queen of Hearts"
+    },
+    {
+      "text": "Mojo Jojo",
+      "en": "Mojo Jojo"
+    },
+    {
+      "text": "Agente Smith",
+      "en": "Agent Smith"
+    },
+    {
+      "text": "Kylo Ren",
+      "en": "Kylo Ren"
+    },
+    {
+      "text": "Bane",
+      "en": "Bane"
+    },
+    {
+      "text": "Gargamel",
+      "en": "Gargamel"
+    }
+  ]
+}

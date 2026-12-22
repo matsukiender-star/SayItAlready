@@ -1,0 +1,140 @@
+package com.matsukiender.diloya.ui.duel
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.matsukiender.diloya.data.Deck
+import com.matsukiender.diloya.i18n.t
+import com.matsukiender.diloya.ui.BodyStyle
+import com.matsukiender.diloya.ui.CloseButton
+import com.matsukiender.diloya.ui.DialogLayer
+import com.matsukiender.diloya.ui.DiloButton
+import com.matsukiender.diloya.ui.DiloColors
+import com.matsukiender.diloya.ui.DiloShapes
+import com.matsukiender.diloya.ui.FitText
+import com.matsukiender.diloya.ui.Fredoka
+import com.matsukiender.diloya.ui.deckBrush
+import com.matsukiender.diloya.ui.home.Field
+import com.matsukiender.diloya.ui.home.FieldLabel
+import com.matsukiender.diloya.ui.pressScale
+import com.matsukiender.diloya.ui.rise
+
+/** Colores de cada mitad: rosa a la izquierda, azul a la derecha. */
+val LeftColor = Color(0xFFFF3D7F)
+val RightColor = Color(0xFF29B6F6)
+
+/**
+ * Antes de jugar el modo de personajes: cómo se juega en tres líneas,
+ * el tema y los nombres de los dos que adivinan (se guardan para la próxima).
+ */
+@Composable
+fun DuelSetupDialog(
+    visible: Boolean,
+    themes: List<Deck>,
+    leftName: String,
+    rightName: String,
+    onNames: (String, String) -> Unit,
+    onDismiss: () -> Unit,
+    onStart: (Deck) -> Unit,
+) {
+    DialogLayer(visible && themes.isNotEmpty(), onDismiss) {
+        var picked by remember { mutableStateOf(themes.firstOrNull()?.id) }
+        Box(Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth()) {
+                Text(
+                    t("🎭 Modo personajes", "🎭 Character mode"), style = TextStyle(fontFamily = Fredoka),
+                    fontWeight = FontWeight.Bold, fontSize = 25.6.sp, color = DiloColors.Text,
+                    modifier = Modifier.padding(end = 40.dp, bottom = 8.dp),
+                )
+                Rule("1", t("Tú das las pistas y ves dos personajes, uno para cada jugador.", "You give the clues and see two characters, one per player."), 0)
+                Rule("2", t("Los dos adivinan a la vez. Tú no los dejas ver la pantalla.", "Both guess at the same time. Don't let them see the screen."), 1)
+                Rule("3", t("Toca «¡Lo adivinó!» en la mitad del que acierte primero: gana el punto y salen otros dos.", "Tap “Got it!” on the half of whoever guesses first: they score and two new ones come up."), 2)
+
+                FieldLabel(t("Tema", "Theme"))
+                themes.chunked(2).forEachIndexed { row, pair ->
+                    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        pair.forEachIndexed { i, theme ->
+                            ThemeTile(theme, theme.id == picked, Modifier.weight(1f).rise(theme.id, (row * 2 + i) * 50)) { picked = theme.id }
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        FieldLabel(t("Izquierda", "Left"))
+                        Field(leftName, { if (it.length <= 16) onNames(it, rightName) }, t("Jugador 1", "Player 1"))
+                        Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(LeftColor))
+                    }
+                    Column(Modifier.weight(1f)) {
+                        FieldLabel(t("Derecha", "Right"))
+                        Field(rightName, { if (it.length <= 16) onNames(leftName, it) }, t("Jugador 2", "Player 2"))
+                        Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(RightColor))
+                    }
+                }
+                DiloButton(t("¡Jugar!", "Play!"), xl = true) {
+                    themes.firstOrNull { it.id == picked }?.let(onStart)
+                }
+            }
+            CloseButton(onDismiss, Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-12).dp))
+        }
+    }
+}
+
+@Composable
+private fun Rule(n: String, text: String, index: Int) {
+    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp).rise(n, index * 60), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            n, style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = DiloColors.Text,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.clip(RoundedCornerShape(50)).background(DiloColors.Brand1.copy(alpha = 0.3f)).padding(horizontal = 8.dp, vertical = 2.dp),
+        )
+        Text(text, style = BodyStyle, fontSize = 14.4.sp, color = DiloColors.TextMuted, modifier = Modifier.weight(1f))
+    }
+    if (index == 2) Spacer(Modifier.height(10.dp))
+}
+
+@Composable
+private fun ThemeTile(theme: Deck, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(DiloShapes.Radius)
+    Column(
+        modifier.pressScale(0.95f, onClick = onClick)
+            .graphicsLayer { alpha = if (selected) 1f else 0.78f }
+            .clip(shape).background(deckBrush(theme))
+            .border(if (selected) 3.dp else 1.dp, if (selected) Color.White else DiloColors.Stroke, shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(theme.icon, fontSize = 24.sp, modifier = Modifier.weight(1f))
+            if (selected) Text("✓", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = Color.White)
+        }
+        FitText(theme.title, style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
+        Text(t("${theme.words.size} personajes", "${theme.words.size} characters"), style = BodyStyle, fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f))
+    }
+}

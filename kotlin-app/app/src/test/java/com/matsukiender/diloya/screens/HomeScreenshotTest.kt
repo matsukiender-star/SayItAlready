@@ -8,7 +8,13 @@ import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.matsukiender.diloya.audio.Feedback
 import com.matsukiender.diloya.data.ControlMode
+import com.matsukiender.diloya.data.Characters
 import com.matsukiender.diloya.data.Deck
+import com.matsukiender.diloya.game.DuelPair
+import com.matsukiender.diloya.game.Side
+import com.matsukiender.diloya.ui.duel.DuelResult
+import com.matsukiender.diloya.ui.duel.DuelScreen
+import com.matsukiender.diloya.ui.duel.DuelSummaryScreen
 import com.matsukiender.diloya.data.DeckCode
 import com.matsukiender.diloya.data.DeckParser
 import com.matsukiender.diloya.data.Word
@@ -84,7 +90,7 @@ class HomeScreenshotTest {
         val got = if (received) DeckCode.decode(DeckCode.link(DeckCode.encode(SAMPLE, "Octa"))) else null
         val feedback = Feedback(app) { store.settings }
         captureRoboImage("build/screens/$name.png") {
-            Frame { HomeScreen(decks, store, feedback, { _, _ -> }, preview, previewReceived = got) }
+            Frame { HomeScreen(decks, store, feedback, { _, _ -> }, preview, previewReceived = got, themes = Characters.loadAll(app)) }
         }
     }
 
@@ -107,6 +113,31 @@ class HomeScreenshotTest {
     @Test fun importDeck() = home("k-import", received = true)
     @Test fun importDuplicate() = home("k-import-duplicate", mine = true, received = true)
     @Test fun importEn() = home("k-import-en", received = true, lang = Lang.EN)
+
+    // 3.3.0: modo de personajes.
+    @Test fun duelSetup() = home("k-duel-setup", "duel")
+    @Test fun duelSetupEn() = home("k-duel-setup-en", "duel", lang = Lang.EN)
+
+    @Test
+    fun duelSummary() {
+        val store = Store(app)
+        val theme = Characters.loadAll(app).first { it.id == "superheroes" }
+        val w = theme.words
+        val result = DuelResult(
+            listOf(
+                DuelPair(w[0], w[1], Side.LEFT), DuelPair(w[2], w[3], Side.RIGHT), DuelPair(w[4], w[5], null),
+                DuelPair(w[6], w[7], Side.LEFT), DuelPair(w[8], w[9], Side.LEFT),
+            ),
+            3, 1,
+        )
+        captureRoboImage("build/screens/k-duel-summary.png") {
+            Frame { DuelSummaryScreen(theme, "Octa", "Angel", result, Feedback(app) { store.settings }, {}, {}) }
+        }
+        Lang.start(Lang.EN)
+        captureRoboImage("build/screens/k-duel-summary-en.png") {
+            Frame { DuelSummaryScreen(theme, "Octa", "Angel", result, Feedback(app) { store.settings }, {}, {}) }
+        }
+    }
     @Test fun updateBanner() = home("k-update-banner", "update-banner")
     @Test fun updateInfo() = home("k-update", "update")
     @Test fun updatePermission() = home("k-update-permission", "update:permission")
@@ -170,6 +201,29 @@ class GameScreenshotTest {
     @Test fun playingFlags() = game("k-playing-banderas", "playing", deckId = "banderas")
     @Test fun buttonsFlagsEn() = game("k-buttons-banderas-en", "playing", ControlMode.TOUCH, deckId = "banderas", lang = Lang.EN)
     @Test fun pausedEn() = game("k-paused-en", "paused", lang = Lang.EN)
+
+    private fun duel(name: String, preview: String, themeId: String = "anime", lang: String = Lang.ES, fontScale: Float = 1f) {
+        Lang.start(lang)
+        val store = Store(app)
+        val theme = Characters.loadAll(app).first { it.id == themeId }
+        captureRoboImage("build/screens/$name.png") {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalMotion provides false, LocalDensity provides Density(d.density, fontScale)) {
+                DiloTheme {
+                    MeshBackground(false) {
+                        DuelScreen(theme, "Octa", "Angel", store.settings, Feedback(app) { store.settings }, {}, {}, preview)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun duelCountdown() = duel("k-duel-countdown", "countdown")
+    @Test fun duelPlaying() = duel("k-duel-playing", "playing")
+    @Test fun duelPlayingCartoons() = duel("k-duel-playing-caricaturas", "playing", "caricaturas")
+    @Test fun duelPlayingEn() = duel("k-duel-playing-en", "playing", "villanos", Lang.EN)
+    @Test fun duelPaused() = duel("k-duel-paused", "paused")
+    @Test fun duelPlayingBig() = duel("k-big-duel-playing", "playing", "superheroes", fontScale = 1.3f)
 }
 
 /** Ajustes completos en una pantalla alta, para ver la sección de actualizaciones. */
@@ -224,7 +278,7 @@ class LargeFontScreenshotTest {
             ) {
                 DiloTheme {
                     MeshBackground(true) {
-                        HomeScreen(decks, store, Feedback(app) { store.settings }, { _, _ -> }, preview, previewReceived = got)
+                        HomeScreen(decks, store, Feedback(app) { store.settings }, { _, _ -> }, preview, previewReceived = got, themes = Characters.loadAll(app))
                     }
                 }
             }
@@ -244,6 +298,7 @@ class LargeFontScreenshotTest {
     @Test fun sheet() = big("k-big-sheet", "sheet:peliculas")
     @Test fun sheetMine() = big("k-big-sheet-mine", "sheet:${SAMPLE.id}", mine = true)
     @Test fun home() = big("k-big-home", "mine", mine = true)
+    @Test fun duelSetup() = big("k-big-duel-setup", "duel")
 
     @Test
     fun summary() {

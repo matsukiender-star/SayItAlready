@@ -36,6 +36,9 @@ data class Settings(
     val language: String = Lang.ES,
     /** «Tu nombre» al compartir un mazo: sale como «Compartido por …». */
     val sharerName: String = "",
+    /** Nombres de los dos que adivinan en el modo de personajes. */
+    val duelLeft: String = "",
+    val duelRight: String = "",
 )
 
 /**
@@ -73,6 +76,8 @@ class Store(context: Context) {
                     betaUpdates = s.optBoolean("betaUpdates", false),
                     language = Lang.of(s.optString("language")),
                     sharerName = s.optString("sharerName").take(30),
+                    duelLeft = s.optString("duelLeft").take(16),
+                    duelRight = s.optString("duelRight").take(16),
                 )
                 val favs = o.optJSONArray("favoritos") ?: JSONArray()
                 favorites = List(favs.length()) { favs.getString(it) }.toSet()
@@ -131,7 +136,9 @@ class Store(context: Context) {
                     .put("updateOnOpen", s.updateOnOpen)
                     .put("betaUpdates", s.betaUpdates)
                     .put("language", s.language)
-                    .put("sharerName", s.sharerName),
+                    .put("sharerName", s.sharerName)
+                    .put("duelLeft", s.duelLeft)
+                    .put("duelRight", s.duelRight),
             )
             .put("favoritos", JSONArray(favorites.sorted()))
             .put("historial", JSONObject(history))

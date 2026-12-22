@@ -60,7 +60,16 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
  * número que cae con rebote y la pista de controles abajo.
  */
 @Composable
-fun CountdownOverlay(deck: Deck, text: String, final: Boolean, tick: Int, hidden: Boolean, hint: String) {
+fun CountdownOverlay(
+    deck: Deck,
+    text: String,
+    final: Boolean,
+    tick: Int,
+    hidden: Boolean,
+    hint: String,
+    title: String = t("¡Ponte el teléfono en la frente!", "Put the phone on your forehead!"),
+    titleIcon: String = "📱",
+) {
     val fade by animateFloatAsState(if (hidden) 0f else 1f, tween(360, easing = Motion.Ease), label = "cd")
     if (fade <= 0f && hidden) return
     val motion = LocalMotion.current
@@ -93,10 +102,10 @@ fun CountdownOverlay(deck: Deck, text: String, final: Boolean, tick: Int, hidden
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "📱", fontSize = 25.6.sp,
+                titleIcon, fontSize = 25.6.sp,
                 modifier = Modifier.graphicsLayer { translationY = -6.dp.toPx() * phone; rotationZ = -12f * phone },
             )
-            Text(t("¡Ponte el teléfono en la frente!", "Put the phone on your forehead!"), style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 18.4.sp)
+            Text(title, style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 18.4.sp)
         }
         // .countdown-ring: crece de 0.6 a 1.5 y se desvanece
         val ringSize = minOf(vmin * 0.48f, 260f).dp

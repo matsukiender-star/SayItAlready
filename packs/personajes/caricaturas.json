@@ -1,0 +1,151 @@
+{
+  "id": "caricaturas",
+  "name": "Caricaturas",
+  "name_en": "Cartoons",
+  "description": "Personajes de caricaturas de ayer y de hoy.",
+  "description_en": "Cartoon characters, old and new.",
+  "icon": "📺",
+  "background": "linear-gradient(135deg, #ffb300, #ff7043)",
+  "characters": [
+    {
+      "text": "Bob Esponja",
+      "en": "SpongeBob"
+    },
+    {
+      "text": "Patricio",
+      "en": "Patrick Star"
+    },
+    {
+      "text": "Calamardo",
+      "en": "Squidward"
+    },
+    {
+      "text": "Homero Simpson",
+      "en": "Homer Simpson"
+    },
+    {
+      "text": "Bart Simpson",
+      "en": "Bart Simpson"
+    },
+    {
+      "text": "Scooby-Doo",
+      "en": "Scooby-Doo"
+    },
+    {
+      "text": "Shaggy",
+      "en": "Shaggy"
+    },
+    {
+      "text": "Bugs Bunny",
+      "en": "Bugs Bunny"
+    },
+    {
+      "text": "Pato Lucas",
+      "en": "Daffy Duck"
+    },
+    {
+      "text": "Correcaminos",
+      "en": "Road Runner"
+    },
+    {
+      "text": "El Coyote",
+      "en": "Wile E. Coyote"
+    },
+    {
+      "text": "Tom",
+      "en": "Tom"
+    },
+    {
+      "text": "Jerry",
+      "en": "Jerry"
+    },
+    {
+      "text": "Mickey Mouse",
+      "en": "Mickey Mouse"
+    },
+    {
+      "text": "Pato Donald",
+      "en": "Donald Duck"
+    },
+    {
+      "text": "Goofy",
+      "en": "Goofy"
+    },
+    {
+      "text": "Phineas",
+      "en": "Phineas"
+    },
+    {
+      "text": "Ferb",
+      "en": "Ferb"
+    },
+    {
+      "text": "Perry el ornitorrinco",
+      "en": "Perry the Platypus"
+    },
+    {
+      "text": "Finn",
+      "en": "Finn"
+    },
+    {
+      "text": "Jake",
+      "en": "Jake"
+    },
+    {
+      "text": "Mordecai",
+      "en": "Mordecai"
+    },
+    {
+      "text": "Rigby",
+      "en": "Rigby"
+    },
+    {
+      "text": "Dexter",
+      "en": "Dexter"
+    },
+    {
+      "text": "Johnny Bravo",
+      "en": "Johnny Bravo"
+    },
+    {
+      "text": "Coraje",
+      "en": "Courage"
+    },
+    {
+      "text": "Bombón",
+      "en": "Blossom"
+    },
+    {
+      "text": "Peter Griffin",
+      "en": "Peter Griffin"
+    },
+    {
+      "text": "Rick",
+      "en": "Rick"
+    },
+    {
+      "text": "Morty",
+      "en": "Morty"
+    },
+    {
+      "text": "Gumball",
+      "en": "Gumball"
+    },
+    {
+      "text": "Garfield",
+      "en": "Garfield"
+    },
+    {
+      "text": "La Pantera Rosa",
+      "en": "The Pink Panther"
+    },
+    {
+      "text": "Pedro Picapiedra",
+      "en": "Fred Flintstone"
+    },
+    {
+      "text": "Don Gato",
+      "en": "Top Cat"
+    }
+  ]
+}

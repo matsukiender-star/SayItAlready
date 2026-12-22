@@ -30,7 +30,11 @@ import com.matsukiender.diloya.audio.Feedback
 import com.matsukiender.diloya.data.ControlMode
 import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.data.DeckParser
+import com.matsukiender.diloya.data.Characters
 import com.matsukiender.diloya.data.Store
+import com.matsukiender.diloya.ui.duel.DuelResult
+import com.matsukiender.diloya.ui.duel.DuelScreen
+import com.matsukiender.diloya.ui.duel.DuelSummaryScreen
 import com.matsukiender.diloya.game.PlayedWord
 import com.matsukiender.diloya.i18n.Lang
 import com.matsukiender.diloya.share.ShareFiles
@@ -50,6 +54,9 @@ private sealed interface Screen {
     data object Home : Screen
     data class Game(val deck: Deck, val difficulty: Int, val mode: ControlMode, val round: Int) : Screen
     data class Summary(val deck: Deck, val difficulty: Int, val mode: ControlMode, val results: List<PlayedWord>) : Screen
+    /** Modo de personajes (3.3.0): partida y resumen. */
+    data class Duel(val theme: Deck, val left: String, val right: String, val round: Int) : Screen
+    data class DuelSummary(val theme: Deck, val left: String, val right: String, val result: DuelResult) : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -76,6 +83,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val decks = DeckParser.loadAll(this)
+        val themes = runCatching { Characters.loadAll(this) }.getOrDefault(emptyList())
         val store = Store(this)
         Lang.start(store.settings.language)
         val feedback = Feedback(this) { store.settings }
@@ -90,16 +98,23 @@ class MainActivity : ComponentActivity() {
             val bars = insets.value.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val safe = with(density) { SafeArea(bars.top.toDp(), bars.bottom.toDp(), bars.left.toDp(), bars.right.toDp()) }
             CompositionLocalProvider(LocalSafeArea provides safe, LocalMotion provides !animationsDisabled()) {
-                DiloTheme { DiloYaApp(decks, store, feedback, incoming.value) { incoming.value = null } }
+                DiloTheme { DiloYaApp(decks, themes, store, feedback, incoming.value) { incoming.value = null } }
             }
         }
     }
 }
 
 @Composable
-private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback, incoming: String?, onIncomingHandled: () -> Unit) {
+private fun DiloYaApp(
+    decks: List<Deck>,
+    themes: List<Deck>,
+    store: Store,
+    feedback: Feedback,
+    incoming: String?,
+    onIncomingHandled: () -> Unit,
+) {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
-    val inGame = screen is Screen.Game
+    val inGame = screen is Screen.Game || screen is Screen.Duel
     val context = LocalContext.current
 
     // Partida: horizontal, pantalla encendida y sin barras (lockLandscape, keepAwake, setImmersive).
@@ -123,11 +138,17 @@ private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback, incom
     }
 
     // Un solo fondo para toda la app: entre pantallas nunca queda un cuadro vacío.
-    MeshBackground(animated = screen !is Screen.Game) {
+    MeshBackground(animated = !inGame) {
         AnimatedContent(
             targetState = screen,
             transitionSpec = { fadeIn(tween(250)) togetherWith fadeOut(tween(250)) },
-            contentKey = { s -> if (s is Screen.Game) "game-${s.round}" else s::class.simpleName },
+            contentKey = { s ->
+                when (s) {
+                    is Screen.Game -> "game-${s.round}"
+                    is Screen.Duel -> "duel-${s.round}"
+                    else -> s::class.simpleName
+                }
+            },
             label = "pantallas",
         ) { current ->
             when (current) {
@@ -140,6 +161,8 @@ private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback, incom
                     },
                     incoming = incoming,
                     onIncomingHandled = onIncomingHandled,
+                    themes = themes,
+                    onDuel = { theme, left, right -> screen = Screen.Duel(theme, left, right, 0) },
                 )
                 is Screen.Game -> GameScreen(
                     deck = current.deck,
@@ -148,6 +171,24 @@ private fun DiloYaApp(decks: List<Deck>, store: Store, feedback: Feedback, incom
                     settings = store.settings,
                     feedback = feedback,
                     onRoundEnd = { results -> screen = Screen.Summary(current.deck, current.difficulty, current.mode, results) },
+                    onHome = { screen = Screen.Home },
+                )
+                is Screen.Duel -> DuelScreen(
+                    theme = current.theme,
+                    leftName = current.left,
+                    rightName = current.right,
+                    settings = store.settings,
+                    feedback = feedback,
+                    onRoundEnd = { result -> screen = Screen.DuelSummary(current.theme, current.left, current.right, result) },
+                    onHome = { screen = Screen.Home },
+                )
+                is Screen.DuelSummary -> DuelSummaryScreen(
+                    theme = current.theme,
+                    leftName = current.left,
+                    rightName = current.right,
+                    result = current.result,
+                    feedback = feedback,
+                    onRematch = { screen = Screen.Duel(current.theme, current.left, current.right, System.identityHashCode(current) + 1) },
                     onHome = { screen = Screen.Home },
                 )
                 is Screen.Summary -> SummaryScreen(

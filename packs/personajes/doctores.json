@@ -1,0 +1,139 @@
+{
+  "id": "doctores",
+  "name": "Doctores",
+  "name_en": "Doctors",
+  "description": "Doctores de verdad, de mentira y de caricatura.",
+  "description_en": "Doctors from TV, movies, cartoons and games.",
+  "icon": "🩺",
+  "background": "linear-gradient(135deg, #00bfa5, #1565c0)",
+  "characters": [
+    {
+      "text": "Dr. Simi",
+      "en": "Dr. Simi"
+    },
+    {
+      "text": "Dr. House",
+      "en": "Dr. House"
+    },
+    {
+      "text": "Doctor Strange",
+      "en": "Doctor Strange"
+    },
+    {
+      "text": "Dr. Frankenstein",
+      "en": "Dr. Frankenstein"
+    },
+    {
+      "text": "Doctor Who",
+      "en": "Doctor Who"
+    },
+    {
+      "text": "Doctor Chapatín",
+      "en": "Doctor Chapatín"
+    },
+    {
+      "text": "Dr. Octopus",
+      "en": "Doctor Octopus"
+    },
+    {
+      "text": "Dr. Jekyll",
+      "en": "Dr. Jekyll"
+    },
+    {
+      "text": "Dr. Hibbert",
+      "en": "Dr. Hibbert"
+    },
+    {
+      "text": "Dr. Nick Riviera",
+      "en": "Dr. Nick Riviera"
+    },
+    {
+      "text": "Meredith Grey",
+      "en": "Meredith Grey"
+    },
+    {
+      "text": "Dr. Watson",
+      "en": "Dr. Watson"
+    },
+    {
+      "text": "Doctora Juguetes",
+      "en": "Doc McStuffins"
+    },
+    {
+      "text": "Doc Brown",
+      "en": "Doc Brown"
+    },
+    {
+      "text": "Dr. Zoidberg",
+      "en": "Dr. Zoidberg"
+    },
+    {
+      "text": "Dr. Facilier",
+      "en": "Dr. Facilier"
+    },
+    {
+      "text": "Dr. Eggman",
+      "en": "Dr. Eggman"
+    },
+    {
+      "text": "Dr. Mario",
+      "en": "Dr. Mario"
+    },
+    {
+      "text": "Bruce Banner",
+      "en": "Bruce Banner"
+    },
+    {
+      "text": "Dr. Manhattan",
+      "en": "Dr. Manhattan"
+    },
+    {
+      "text": "Dr. Dolittle",
+      "en": "Dr. Dolittle"
+    },
+    {
+      "text": "Hannibal Lecter",
+      "en": "Hannibal Lecter"
+    },
+    {
+      "text": "Dr. Light",
+      "en": "Dr. Light"
+    },
+    {
+      "text": "Dr. Wily",
+      "en": "Dr. Wily"
+    },
+    {
+      "text": "Dr. Malito",
+      "en": "Dr. Evil"
+    },
+    {
+      "text": "Doctor Muerte",
+      "en": "Doctor Doom"
+    },
+    {
+      "text": "Senku",
+      "en": "Senku"
+    },
+    {
+      "text": "Dr. Doofenshmirtz",
+      "en": "Dr. Doofenshmirtz"
+    },
+    {
+      "text": "Dra. Quinn",
+      "en": "Dr. Quinn"
+    },
+    {
+      "text": "Dr. Seuss",
+      "en": "Dr. Seuss"
+    },
+    {
+      "text": "Dra. Quinzel",
+      "en": "Dr. Quinzel"
+    },
+    {
+      "text": "Shaun Murphy",
+      "en": "Shaun Murphy"
+    }
+  ]
+}

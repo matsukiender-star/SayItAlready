@@ -1,0 +1,139 @@
+{
+  "id": "superheroes",
+  "name": "Superhéroes",
+  "name_en": "Superheroes",
+  "description": "Héroes de cómics y películas, uno para cada quien.",
+  "description_en": "Comic and movie heroes, one for each player.",
+  "icon": "🦸",
+  "background": "linear-gradient(135deg, #1e88e5, #e53935)",
+  "characters": [
+    {
+      "text": "Hombre Araña",
+      "en": "Spider-Man"
+    },
+    {
+      "text": "Batman",
+      "en": "Batman"
+    },
+    {
+      "text": "Superman",
+      "en": "Superman"
+    },
+    {
+      "text": "Mujer Maravilla",
+      "en": "Wonder Woman"
+    },
+    {
+      "text": "Iron Man",
+      "en": "Iron Man"
+    },
+    {
+      "text": "Capitán América",
+      "en": "Captain America"
+    },
+    {
+      "text": "Thor",
+      "en": "Thor"
+    },
+    {
+      "text": "Hulk",
+      "en": "Hulk"
+    },
+    {
+      "text": "Viuda Negra",
+      "en": "Black Widow"
+    },
+    {
+      "text": "Pantera Negra",
+      "en": "Black Panther"
+    },
+    {
+      "text": "Flash",
+      "en": "The Flash"
+    },
+    {
+      "text": "Aquaman",
+      "en": "Aquaman"
+    },
+    {
+      "text": "Linterna Verde",
+      "en": "Green Lantern"
+    },
+    {
+      "text": "Wolverine",
+      "en": "Wolverine"
+    },
+    {
+      "text": "Deadpool",
+      "en": "Deadpool"
+    },
+    {
+      "text": "Doctor Strange",
+      "en": "Doctor Strange"
+    },
+    {
+      "text": "Hombre Hormiga",
+      "en": "Ant-Man"
+    },
+    {
+      "text": "Capitana Marvel",
+      "en": "Captain Marvel"
+    },
+    {
+      "text": "Robin",
+      "en": "Robin"
+    },
+    {
+      "text": "Batichica",
+      "en": "Batgirl"
+    },
+    {
+      "text": "Ojo de Halcón",
+      "en": "Hawkeye"
+    },
+    {
+      "text": "Bruja Escarlata",
+      "en": "Scarlet Witch"
+    },
+    {
+      "text": "Groot",
+      "en": "Groot"
+    },
+    {
+      "text": "Star-Lord",
+      "en": "Star-Lord"
+    },
+    {
+      "text": "El Chapulín Colorado",
+      "en": "El Chapulín Colorado"
+    },
+    {
+      "text": "Mr. Increíble",
+      "en": "Mr. Incredible"
+    },
+    {
+      "text": "Elastigirl",
+      "en": "Elastigirl"
+    },
+    {
+      "text": "Frozono",
+      "en": "Frozone"
+    },
+    {
+      "text": "Shazam",
+      "en": "Shazam"
+    },
+    {
+      "text": "Miles Morales",
+      "en": "Miles Morales"
+    },
+    {
+      "text": "Cíclope",
+      "en": "Cyclops"
+    },
+    {
+      "text": "Tormenta",
+      "en": "Storm"
+    }
+  ]
+}

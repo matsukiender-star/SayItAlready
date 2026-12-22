@@ -7,6 +7,7 @@
 - [Ajustes](Ajustes)
 - [Mazos](Mazos)
 - [Crear y compartir mazos](Crear-y-compartir-mazos)
+- [Modo personajes](Modo-personajes)
 - [Preguntas frecuentes](Preguntas-frecuentes)
 
 **Desarrollar**
