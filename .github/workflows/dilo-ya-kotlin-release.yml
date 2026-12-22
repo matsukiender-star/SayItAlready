@@ -47,10 +47,12 @@ jobs:
       - name: Resolve Gradle plugins (retries if the plugin portal hiccups)
         working-directory: kotlin-app
         run: |
-          for i in 1 2 3; do
-            sh gradlew help --quiet && exit 0
-            echo "::warning::Gradle could not download its plugins (try $i of 3); retrying in 20 s."
-            sleep 20
+          # A failed lookup can be remembered by Gradle, so later tries refresh it.
+          sh gradlew help --quiet && exit 0
+          for i in 1 2 3 4; do
+            echo "::warning::Gradle could not download its plugins (try $i of 4); retrying in $((i * 30)) s."
+            sleep $((i * 30))
+            sh gradlew help --quiet --refresh-dependencies && exit 0
           done
           exit 1
       - name: Check the version matches
