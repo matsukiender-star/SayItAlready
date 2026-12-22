@@ -22,6 +22,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            kotlin-app/**/*.gradle.kts
+            android/gradle/wrapper/gradle-wrapper.properties
       - name: Copy Gradle wrapper from android
         run: |
           cp android/gradlew kotlin-app/gradlew
@@ -29,6 +33,15 @@ jobs:
           cp android/gradle/wrapper/gradle-wrapper.jar kotlin-app/gradle/wrapper/gradle-wrapper.jar
           cp android/gradle/wrapper/gradle-wrapper.properties kotlin-app/gradle/wrapper/gradle-wrapper.properties
           chmod +x kotlin-app/gradlew
+      - name: Resolve Gradle plugins (retries if the plugin portal hiccups)
+        working-directory: kotlin-app
+        run: |
+          for i in 1 2 3; do
+            sh gradlew help --quiet && exit 0
+            echo "::warning::Gradle could not download its plugins (try $i of 3); retrying in 20 s."
+            sleep 20
+          done
+          exit 1
       - name: Unit tests
         working-directory: kotlin-app
         run: sh gradlew testDebugUnitTest --stacktrace
