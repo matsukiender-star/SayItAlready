@@ -24,6 +24,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -74,6 +75,9 @@ fun HomeScreen(
     /** Temas del modo de personajes y cómo empezar una partida. */
     themes: List<Deck> = emptyList(),
     onDuel: (Deck, String, String) -> Unit = { _, _, _ -> },
+    /** Menú de modos o lista de mazos; la actividad lo guarda para volver al mismo lugar tras jugar. */
+    section: String? = null,
+    onSection: (String) -> Unit = {},
 ) {
     val safe = LocalSafeArea.current
     val scope = rememberCoroutineScope()
@@ -110,6 +114,11 @@ fun HomeScreen(
     var received by remember { mutableStateOf(previewReceived) }
     var importOpen by remember { mutableStateOf(previewReceived != null) }
     var duelOpen by remember { mutableStateOf(preview == "duel") }
+    var localSection by remember {
+        mutableStateOf(if (preview == null || preview == "menu" || preview == "duel") HomeSection.MENU else HomeSection.CLASSIC)
+    }
+    val current = section ?: localSection
+    fun go(to: String) { localSection = to; onSection(to); render() }
     var duelLeft by remember { mutableStateOf(store.settings.duelLeft) }
     var duelRight by remember { mutableStateOf(store.settings.duelRight) }
     var rolls by remember { mutableIntStateOf(0) }
@@ -143,11 +152,14 @@ fun HomeScreen(
     fun receiveFailed(message: String) { receiveError = message; scannerOpen = false; receiveOpen = true }
     LaunchedEffect(incoming) {
         if (incoming != null) {
-            sheetOpen = false; settingsOpen = false; helpOpen = false; editorOpen = false
+            sheetOpen = false; settingsOpen = false; helpOpen = false; editorOpen = false; duelOpen = false
             receive(incoming)
             onIncomingHandled()
         }
     }
+
+    // Atrás en la lista de mazos regresa al menú de modos (los diálogos abiertos van primero).
+    androidx.activity.compose.BackHandler(current == HomeSection.CLASSIC) { go(HomeSection.MENU) }
 
     val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen || receiveOpen || scannerOpen || importOpen || duelOpen
     BlurredWhen(anyOpen, modifier = Modifier.fillMaxSize()) {
@@ -164,9 +176,53 @@ fun HomeScreen(
                     HomeHeader(
                         onHelp = { helpOpen = true; store.markHelpSeen(); render() },
                         onSettings = { settingsOpen = true },
-                        modifier = Modifier.padding(bottom = 16.dp - gap).rise(Unit),
+                        modifier = Modifier.padding(bottom = 16.dp - gap).rise(current),
+                        onBack = if (current == HomeSection.CLASSIC) ({ go(HomeSection.MENU) }) else null,
                     )
                 }
+                if (current == HomeSection.MENU) {
+                    if (updates.showBanner) {
+                        full("update") {
+                            UpdateBanner(updates.release?.version.orEmpty(), updates::open, Modifier.rise(updates.release?.version))
+                        }
+                    }
+                    if (showHelpCard) {
+                        full("htp") { HelpCard({ helpOpen = true; store.markHelpSeen(); render() }, Modifier.rise(Unit, 40)) }
+                    }
+                    full("mode-classic") {
+                        ModeCard(
+                            "🃏", t("Modo clásico", "Classic mode"),
+                            t("Teléfono en la frente: tus amigos te dan pistas", "Phone on your forehead: your friends give you clues"),
+                            t("${builtIn.size} mazos", "${builtIn.size} decks"),
+                            listOf(DiloColors.Brand3, DiloColors.Brand1, DiloColors.Brand2),
+                            onClick = { category = Categories.ALL; query = ""; go(HomeSection.CLASSIC) },
+                            modifier = Modifier.cardInAt(renderAt, 60),
+                        )
+                    }
+                    if (themes.isNotEmpty()) {
+                        full("mode-duel") {
+                            ModeCard(
+                                "🎭", t("Modo personajes", "Character mode"),
+                                t("Tú das las pistas y dos adivinan a la vez", "You give clues while two guess at once"),
+                                t("${themes.size} temas", "${themes.size} themes"),
+                                listOf(Color(0xFFFF3D7F), Color(0xFF7C5CFF), Color(0xFF29B6F6)),
+                                onClick = { duelOpen = true },
+                                modifier = Modifier.cardInAt(renderAt, 120),
+                            )
+                        }
+                    }
+                    full("mode-mine") {
+                        ModeCard(
+                            "🛠️", t("Mis mazos", "My decks"),
+                            t("Crea, comparte o recibe mazos con tus chistes", "Make, share or get decks with your inside jokes"),
+                            if (customs.isEmpty()) t("Todavía no tienes", "None yet") else t("${customs.size} propios", "${customs.size} of your own"),
+                            listOf(Color(0xFF00BFA5), Color(0xFF1E88E5)),
+                            onClick = { category = Categories.MINE; query = ""; go(HomeSection.CLASSIC) },
+                            modifier = Modifier.cardInAt(renderAt, 180),
+                        )
+                    }
+                    full("mode-soon") { ComingSoonCard(Modifier.cardInAt(renderAt, 240)) }
+                } else {
                 full("hero") {
                     SurpriseHero(
                         rolls,
@@ -181,11 +237,6 @@ fun HomeScreen(
                         },
                         modifier = Modifier.padding(bottom = 16.dp - gap).rise(Unit, 80),
                     )
-                }
-                if (themes.isNotEmpty()) {
-                    full("duel") {
-                        DuelCard({ duelOpen = true }, Modifier.padding(bottom = 16.dp - gap).rise(Unit, 110))
-                    }
                 }
                 full("search") {
                     SearchBox(query, { query = it; render() }, Modifier.padding(bottom = 16.dp - gap).rise(Unit, 140))
@@ -247,6 +298,7 @@ fun HomeScreen(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                         )
                     }
+                }
                 }
                 full("footer") {
                     Text(
@@ -314,9 +366,9 @@ fun HomeScreen(
                 store.saveDeck(deck)
                 customs = store.customDecks
                 feedback.tap()
-                category = Categories.ALL
+                category = Categories.MINE
                 query = ""
-                render()
+                go(HomeSection.CLASSIC)
             }
             importOpen = false
         },

@@ -116,6 +116,10 @@ class HomeScreenshotTest {
 
     // 3.3.0: modo de personajes.
     @Test fun duelSetup() = home("k-duel-setup", "duel")
+    // Menú de modos (inicio) y la lista de mazos del modo clásico.
+    @Test fun menuMine() = home("k-menu-mine", "menu", mine = true)
+    @Test fun menuEn() = home("k-menu-en", "menu", lang = Lang.EN)
+    @Test fun classic() = home("k-classic", "classic")
     @Test fun duelSetupEn() = home("k-duel-setup-en", "duel", lang = Lang.EN)
 
     @Test
@@ -299,6 +303,7 @@ class LargeFontScreenshotTest {
     @Test fun sheetMine() = big("k-big-sheet-mine", "sheet:${SAMPLE.id}", mine = true)
     @Test fun home() = big("k-big-home", "mine", mine = true)
     @Test fun duelSetup() = big("k-big-duel-setup", "duel")
+    @Test fun menu() = big("k-big-menu", "menu")
 
     @Test
     fun summary() {

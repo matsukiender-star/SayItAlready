@@ -118,10 +118,11 @@ private fun IconBtn(icon: ImageVector, label: String, onClick: () -> Unit) {
 
 /** .header: logo con vaivén, título, subtítulo y botones de ayuda y ajustes. */
 @Composable
-fun HomeHeader(onHelp: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeHeader(onHelp: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            DiloLogo(Modifier.size(56.dp), bob = LocalMotion.current, glow = true)
+            if (onBack != null) BackToMenuButton(onBack)
+            else DiloLogo(Modifier.size(56.dp), bob = LocalMotion.current, glow = true)
             Column(Modifier.weight(1f)) {
                 Text(
                     brandTitle(),
@@ -393,28 +394,5 @@ fun AddDeckCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         Text("＋", style = BodyStyle, fontSize = 35.2.sp, color = DiloColors.TextMuted)
         Text(t("Crear mazo", "Create deck"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.TextMuted)
-    }
-}
-
-
-/** Entrada al modo de personajes, entre ¡Sorpréndeme! y el buscador. */
-@Composable
-fun DuelCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(DiloShapes.Radius)
-    Row(
-        modifier.fillMaxWidth().pressScale(0.97f, onClick = onClick)
-            .clip(shape)
-            .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFFFF3D7F).copy(alpha = 0.28f), Color(0xFF29B6F6).copy(alpha = 0.28f))))
-            .border(1.dp, DiloColors.Stroke, shape)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text("🎭", fontSize = 28.8.sp)
-        Column(Modifier.weight(1f)) {
-            Text(t("Modo personajes", "Character mode"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = DiloColors.Text)
-            Text(t("Dos adivinan a la vez y tú das las pistas", "Two guess at once while you give clues"), style = BodyStyle, fontSize = 14.72.sp, color = DiloColors.TextMuted)
-        }
-        Text("→", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 20.8.sp, color = DiloColors.Brand1)
     }
 }

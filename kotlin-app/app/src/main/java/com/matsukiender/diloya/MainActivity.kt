@@ -47,6 +47,7 @@ import com.matsukiender.diloya.ui.animationsDisabled
 import com.matsukiender.diloya.ui.game.GameScreen
 import com.matsukiender.diloya.ui.game.SummaryScreen
 import com.matsukiender.diloya.ui.home.HomeScreen
+import com.matsukiender.diloya.ui.home.HomeSection
 import com.matsukiender.diloya.ui.home.tiltAvailable
 
 /** Las «páginas» de la 2.0.0: index.html y game.html (partida y resumen). */
@@ -114,6 +115,8 @@ private fun DiloYaApp(
     onIncomingHandled: () -> Unit,
 ) {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
+    // Menú de modos o lista de mazos: al volver de una partida se queda donde estabas.
+    var homeSection by remember { mutableStateOf(HomeSection.MENU) }
     val inGame = screen is Screen.Game || screen is Screen.Duel
     val context = LocalContext.current
 
@@ -163,6 +166,8 @@ private fun DiloYaApp(
                     onIncomingHandled = onIncomingHandled,
                     themes = themes,
                     onDuel = { theme, left, right -> screen = Screen.Duel(theme, left, right, 0) },
+                    section = homeSection,
+                    onSection = { homeSection = it },
                 )
                 is Screen.Game -> GameScreen(
                     deck = current.deck,
