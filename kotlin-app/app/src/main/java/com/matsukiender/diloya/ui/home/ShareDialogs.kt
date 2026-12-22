@@ -143,15 +143,15 @@ internal fun SharePane(deck: Deck, sharerName: String, onSharerName: (String) ->
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(DiloShapes.RadiusSm)).background(DiloColors.Surface).padding(14.dp),
             )
         }
-        Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             DiloButton(
-                if (copied > 0) t("¡Copiado! ✅", "Copied! ✅") else t("📋 Copiar código", "📋 Copy code"),
-                Modifier.weight(1f), kind = BtnKind.Ghost,
+                if (copied > 0) t("¡Código copiado! ✅", "Code copied! ✅") else t("📋 Copiar código", "📋 Copy code"),
+                Modifier.fillMaxWidth(), kind = BtnKind.Ghost,
             ) {
                 clipboard.setText(AnnotatedString(link))
                 copied++
             }
-            DiloButton(t("📤 Enviar archivo", "📤 Send file"), Modifier.weight(1f), kind = BtnKind.Ghost) {
+            DiloButton(t("📤 Enviar archivo", "📤 Send file"), Modifier.fillMaxWidth(), kind = BtnKind.Ghost) {
                 runCatching { ShareFiles.sendFile(context, deck.name, link) }
             }
         }

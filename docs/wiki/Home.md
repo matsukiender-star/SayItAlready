@@ -17,7 +17,7 @@ Esta wiki reúne toda la documentación del proyecto, para quienes juegan y para
 | [Controles y giroscopio](Controles-y-giroscopio) | Inclinar, deslizar, botones, teclado, calibración y sensibilidad |
 | [Ajustes](Ajustes) | Cada opción de ⚙️ Ajustes |
 | [Mazos](Mazos) | Los 28 mazos incluidos, con ejemplos |
-| [Crear y compartir mazos](Crear-y-compartir-mazos) | Editor de mazos y formato JSON |
+| [Crear y compartir mazos](Crear-y-compartir-mazos) | Editor de mazos, compartir con QR, archivo o código, y formato JSON |
 | [Preguntas frecuentes](Preguntas-frecuentes) | Problemas comunes y cómo resolverlos |
 
 ## Para desarrollar

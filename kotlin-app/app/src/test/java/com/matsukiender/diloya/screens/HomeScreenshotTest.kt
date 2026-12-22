@@ -97,7 +97,7 @@ class HomeScreenshotTest {
     // 3.2.0: compartir y recibir mazos.
     @Test fun editorShare() = home("k-editor-share", "editor:share", mine = true)
     @Test fun editorShareEn() = home("k-editor-share-en", "editor:share", mine = true, lang = Lang.EN)
-    @Test fun homeMine() = home("k-home-mine", mine = true)
+    @Test fun homeMine() = home("k-home-mine", "mine", mine = true)
     @Test fun sheetMine() = home("k-sheet-mine", "sheet:${SAMPLE.id}", mine = true)
     @Test fun receive() = home("k-receive", "receive")
     @Test fun receiveError() = home("k-receive-error", "receive:error")

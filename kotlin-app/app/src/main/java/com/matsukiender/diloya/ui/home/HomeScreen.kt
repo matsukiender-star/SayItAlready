@@ -80,7 +80,7 @@ fun HomeScreen(
     var customs by remember { mutableStateOf(store.customDecks) }
     var favorites by remember { mutableStateOf(store.favorites) }
     var query by rememberSaveable { mutableStateOf("") }
-    var category by rememberSaveable { mutableStateOf(Categories.ALL) }
+    var category by rememberSaveable { mutableStateOf(if (preview == "mine") Categories.MINE else Categories.ALL) }
     var sheetDeck by remember { mutableStateOf(preview?.takeIf { it.startsWith("sheet:") }?.let { id -> (builtIn + store.customDecks).firstOrNull { it.id == id.removePrefix("sheet:") } }) }
     var sheetOpen by remember { mutableStateOf(sheetDeck != null) }
     var settingsOpen by remember { mutableStateOf(preview?.startsWith("settings") == true) }

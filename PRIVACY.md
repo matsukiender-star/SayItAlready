@@ -4,10 +4,10 @@
 
 ## Datos que guarda
 
-Todo se queda en tu teléfono o navegador:
+Todo se queda en tu teléfono, en dos archivos de la app:
 
-- **localStorage**: ajustes (controles, tiempo, sonido, sensibilidad), historial de mazos jugados, favoritos y si ya viste «Cómo jugar».
-- **IndexedDB**: los mazos que creas o importas.
+- **ajustes.json**: ajustes (controles, tiempo, sonido, sensibilidad, idioma, tu nombre para compartir), historial de mazos jugados, favoritos y si ya viste «Cómo jugar».
+- **mazos.json**: los mazos que creas o recibes.
 
 No se envía nada a ningún servidor.
 
@@ -15,17 +15,19 @@ No se envía nada a ningún servidor.
 
 La app no tiene analíticas, rastreo ni telemetría.
 
-- **App de Android:** todos los archivos van dentro del APK, así que no necesita internet. El permiso de internet existe solo porque lo exige el motor web de Capacitor.
-- **Versión web:** descarga los archivos de la app y los mazos, los guarda en caché para usarse sin conexión y, en Ajustes, consulta `version.js` para saber si hay una actualización.
+- Todos los archivos van dentro del APK, así que el juego no necesita internet.
+- La única conexión es el actualizador: consulta los releases públicos de este repositorio en GitHub y descarga el APK nuevo. No manda datos tuyos. Se puede apagar en Ajustes.
 
 ## Sensores
 
 El giroscopio se lee solo durante la partida, para detectar la inclinación. Los datos no se guardan ni se envían.
 
+La cámara se usa solo para escanear el código QR de un mazo. El permiso se pide al tocar **Escanear QR**, la imagen se lee en el teléfono y no se guarda, y la cámara se apaga al salir de esa pantalla.
+
 ## Terceros
 
 No hay scripts de terceros, SDK, cookies ni publicidad.
 
-## Compartir con código QR
+## Compartir mazos
 
-Al generar un QR, el mazo se comprime dentro del propio enlace. No se sube nada: el teléfono que lo abre lo decodifica localmente.
+El mazo se comprime dentro del propio código (el QR, el archivo `.diloya` o el texto que copias). No se sube nada a ningún lado: el teléfono que lo recibe lo lee localmente. Si escribes tu nombre al compartir, va dentro del código para que vean quién lo mandó.

@@ -40,7 +40,7 @@
 - **Otros controles:** deslizar en la pantalla, tocar botones o usar el teclado (Espacio, Enter y Esc). Si el teléfono no tiene giroscopio, cambia solo a botones.
 - **Dificultad que se adapta:** si pasas una palabra, la siguiente es más fácil; si aciertas dos seguidas, sube el reto.
 - **Animaciones:** tarjetas 3D, cuenta regresiva, destellos y partículas en cada acierto, y confeti en el resumen.
-- **Tus propios mazos:** créalos con ícono, colores y dificultad por palabra, y compártelos con un código QR o en JSON.
+- **Tus propios mazos:** créalos con ícono, colores y dificultad por palabra, y compártelos sin internet con un código QR que se escanea dentro de la app, un archivo `.diloya` o copiando el código.
 - **Hecha para la frente:** pantalla completa, horizontal, siempre encendida y con vibración en cada acierto.
 
 ## Mazos
@@ -98,7 +98,7 @@ Más detalles y solución de problemas en [Instalación](https://github.com/mats
 | [Cómo jugar](https://github.com/matsukiender-star/SayItAlready/wiki/Como-jugar) | Reglas, variantes para grupos y dificultad adaptativa |
 | [Controles y giroscopio](https://github.com/matsukiender-star/SayItAlready/wiki/Controles-y-giroscopio) | Calibración, sensibilidad, deslizar, botones y teclado |
 | [Ajustes](https://github.com/matsukiender-star/SayItAlready/wiki/Ajustes) | Cada opción de ⚙️ Ajustes |
-| [Crear y compartir mazos](https://github.com/matsukiender-star/SayItAlready/wiki/Crear-y-compartir-mazos) | Editor, formato JSON y códigos QR |
+| [Crear y compartir mazos](https://github.com/matsukiender-star/SayItAlready/wiki/Crear-y-compartir-mazos) | Editor, compartir con QR, archivo o código, y formato JSON |
 | [Preguntas frecuentes](https://github.com/matsukiender-star/SayItAlready/wiki/Preguntas-frecuentes) | Problemas comunes y cómo resolverlos |
 | [Desarrollo](https://github.com/matsukiender-star/SayItAlready/wiki/Desarrollo) | Compilar, probar y agregar mazos al código |
 | [Arquitectura](https://github.com/matsukiender-star/SayItAlready/wiki/Arquitectura) | Cómo está organizado el código |
