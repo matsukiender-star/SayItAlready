@@ -215,7 +215,11 @@ fun HomeScreen(
                         ModeCard(
                             "🛠️", t("Mis mazos", "My decks"),
                             t("Crea, comparte o recibe mazos con tus chistes", "Make, share or get decks with your inside jokes"),
-                            if (customs.isEmpty()) t("Todavía no tienes", "None yet") else t("${customs.size} propios", "${customs.size} of your own"),
+                            when (customs.size) {
+                                0 -> t("Todavía no tienes", "None yet")
+                                1 -> t("1 propio", "1 of your own")
+                                else -> t("${customs.size} propios", "${customs.size} of your own")
+                            },
                             listOf(Color(0xFF00BFA5), Color(0xFF1E88E5)),
                             onClick = { category = Categories.MINE; query = ""; go(HomeSection.CLASSIC) },
                             modifier = Modifier.cardInAt(renderAt, 180),
