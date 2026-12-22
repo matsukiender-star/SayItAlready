@@ -51,6 +51,7 @@ import com.matsukiender.diloya.game.PlayedWord
 import com.matsukiender.diloya.game.verdict
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.DiloColors
+import com.matsukiender.diloya.ui.FitText
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.Fredoka
 import com.matsukiender.diloya.ui.Gradients
@@ -240,7 +241,7 @@ private fun ActionBtn(text: String, primary: Boolean, modifier: Modifier, onClic
             )
             .padding(horizontal = 12.dp, vertical = 15.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, maxLines = 1) }
+    ) { FitText(text, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp) }
 }
 
 @Composable

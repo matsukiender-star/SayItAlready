@@ -23,7 +23,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +48,42 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 val Pill = RoundedCornerShape(50)
+
+/**
+ * Texto de una sola línea que se encoge hasta caber, en vez de cortarse
+ * («Comparti», «Actualiza»). Pasa con letra grande en Android o en inglés.
+ * Se achica de poco en poco hasta [minScale] y solo se dibuja ya acomodado.
+ */
+@Composable
+fun FitText(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = BodyStyle,
+    color: Color = Color.Unspecified,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    fontWeight: FontWeight? = null,
+    textAlign: TextAlign? = null,
+    minScale: Float = 0.62f,
+) {
+    val base = if (fontSize != TextUnit.Unspecified) fontSize else style.fontSize
+    var scale by remember(text, base) { mutableFloatStateOf(1f) }
+    var ready by remember(text, base) { mutableStateOf(false) }
+    Text(
+        text,
+        style = style,
+        color = color,
+        fontSize = base * scale,
+        fontWeight = fontWeight,
+        textAlign = textAlign,
+        maxLines = 1,
+        softWrap = false,
+        modifier = modifier.drawWithContent { if (ready) drawContent() },
+        onTextLayout = { r ->
+            if (r.hasVisualOverflow && scale > minScale) scale = (scale - 0.06f).coerceAtLeast(minScale)
+            else ready = true
+        },
+    )
+}
 
 /** .section-label: 0.75rem, 800, mayúsculas, espaciado 0.08em, --text-dim. */
 @Composable
@@ -98,7 +138,7 @@ private fun RowScope.SegmentButton(label: String, active: Boolean, onClick: () -
             .padding(horizontal = 8.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = BodyStyle, color = fg, fontSize = 14.72.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        FitText(label, color = fg, fontSize = 14.72.sp, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -132,14 +172,13 @@ fun DiloButton(
             .padding(padding),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        FitText(
             text,
             style = if (xl) TextStyle(fontFamily = Fredoka, letterSpacing = 0.01.em) else BodyStyle,
             color = color,
             fontSize = if (xl) 23.2.sp else 16.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            maxLines = 1,
         )
     }
 }

@@ -2,6 +2,8 @@ package com.matsukiender.diloya.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.matsukiender.diloya.audio.Feedback
@@ -189,6 +191,72 @@ class TallScreenshotTest {
         captureRoboImage("build/screens/$name.png") {
             CompositionLocalProvider(LocalMotion provides false, LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp)) {
                 DiloTheme { MeshBackground(true) { HomeScreen(decks, store, Feedback(app) { store.settings }, { _, _ -> }, "settings") } }
+            }
+        }
+    }
+}
+
+/**
+ * Letra grande de Android (130 %), como en el celular de Matsuki: ningún
+ * botón, pestaña o píldora debe cortarse («Comparti», «Actualiza»).
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w412dp-h915dp-xxhdpi")
+class LargeFontScreenshotTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+
+    @After fun spanish() = Lang.start(Lang.ES)
+
+    private fun big(name: String, preview: String?, lang: String = Lang.ES, mine: Boolean = false, received: Boolean = false) {
+        Lang.start(lang)
+        val decks = DeckParser.loadAll(app)
+        val store = Store(app)
+        store.recordUpdateCheck(1L, null)
+        if (mine) store.saveDeck(SAMPLE)
+        val got = if (received) DeckCode.decode(DeckCode.link(DeckCode.encode(SAMPLE, "Octa"))) else null
+        captureRoboImage("build/screens/$name.png") {
+            val d = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(d.density, 1.3f),
+                LocalMotion provides false,
+                LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp),
+            ) {
+                DiloTheme {
+                    MeshBackground(true) {
+                        HomeScreen(decks, store, Feedback(app) { store.settings }, { _, _ -> }, preview, previewReceived = got)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun editor() = big("k-big-editor", "editor")
+    @Test fun editorEn() = big("k-big-editor-en", "editor", Lang.EN)
+    @Test fun editorShare() = big("k-big-editor-share", "editor:share", mine = true)
+    @Test fun settings() = big("k-big-settings", "settings")
+    @Test fun settingsUpdate() = big("k-big-settings-update", "settings:update")
+    @Test fun settingsUpdateEn() = big("k-big-settings-update-en", "settings:update", Lang.EN)
+    @Test fun update() = big("k-big-update", "update")
+    @Test fun receive() = big("k-big-receive", "receive")
+    @Test fun importDuplicate() = big("k-big-import-duplicate", null, mine = true, received = true)
+    @Test fun importDuplicateEn() = big("k-big-import-duplicate-en", null, Lang.EN, mine = true, received = true)
+    @Test fun sheet() = big("k-big-sheet", "sheet:peliculas")
+    @Test fun sheetMine() = big("k-big-sheet-mine", "sheet:${SAMPLE.id}", mine = true)
+    @Test fun home() = big("k-big-home", "mine", mine = true)
+
+    @Test
+    fun summary() {
+        val decks = DeckParser.loadAll(app)
+        val store = Store(app)
+        val deck = decks.first { it.id == "anime" }
+        val results = deck.words.take(9).mapIndexed { i, w ->
+            PlayedWord(w.text, w.difficulty, if (i % 3 == 2) Answer.SKIPPED else Answer.CORRECT)
+        }
+        captureRoboImage("build/screens/k-big-summary.png") {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, 1.3f), LocalMotion provides false) {
+                DiloTheme { MeshBackground(true) { SummaryScreen(deck, results, Feedback(app) { store.settings }, {}, {}) } }
             }
         }
     }

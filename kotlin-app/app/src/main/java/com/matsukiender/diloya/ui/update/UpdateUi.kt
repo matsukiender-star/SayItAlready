@@ -45,6 +45,7 @@ import com.matsukiender.diloya.ui.DiloButton
 import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.Fredoka
+import com.matsukiender.diloya.ui.FitText
 import com.matsukiender.diloya.ui.Gradients
 import com.matsukiender.diloya.ui.LocalMotion
 import com.matsukiender.diloya.ui.Motion
@@ -65,8 +66,8 @@ fun StatusPill(text: String, kind: UpdateBadge, modifier: Modifier = Modifier, o
         UpdateBadge.Available -> DiloColors.Skip to Modifier.background(DiloColors.Skip.copy(alpha = 0.18f))
         UpdateBadge.Version -> Color.White to Modifier.background(Gradients.Brand)
     }
-    Text(
-        text, style = BodyStyle, fontSize = 13.6.sp, fontWeight = FontWeight.Bold, maxLines = 1, color = fg,
+    FitText(
+        text, fontSize = 13.6.sp, fontWeight = FontWeight.Bold, color = fg,
         modifier = base.clip(Pill).then(bg).padding(horizontal = 12.dp, vertical = 6.dp),
     )
 }

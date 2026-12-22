@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.2.0-rc1
+  VERSION: 3.2.0-rc2
 
 jobs:
   release:
@@ -90,5 +90,6 @@ jobs:
             - **Comparte tus mazos:** en el editor, la pestaña Compartir trae el código QR del mazo, «Copiar código» y «Enviar archivo» (.diloya) para WhatsApp, Telegram o Quick Share. Si pones tu nombre, a quien lo reciba le sale «Compartido por» y tu nombre.
             - **Recibe mazos:** en el inicio, «Recibir mazo» escanea el QR con la cámara sin salir de la app, abre el archivo o pega el código. El mazo llega con su animación y te pregunta si lo agregas; si ya tienes uno con el mismo nombre, lo reemplazas o guardas una copia.
             - Todo funciona sin internet. La cámara solo se pide la primera vez que tocas «Escanear QR».
+            - Con la letra grande de Android, los botones, pestañas y avisos ya no se cortan: el texto se acomoda para caber.
 
             Se actualiza encima de la 3.1.0 desde la misma app, sin desinstalar nada. El archivo .sha256 trae la huella SHA-256 de la descarga. Requiere Android 7.0 o superior.

@@ -64,6 +64,7 @@ import com.matsukiender.diloya.ui.DialogLayer
 import com.matsukiender.diloya.ui.DiloButton
 import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.DiloShapes
+import com.matsukiender.diloya.ui.FitText
 import com.matsukiender.diloya.ui.Fredoka
 import com.matsukiender.diloya.ui.Motion
 import com.matsukiender.diloya.ui.Segmented
@@ -342,7 +343,7 @@ private fun WordRowView(row: WordRow, onRemove: () -> Unit) {
                 Modifier.fillMaxWidth().clip(shape).background(Color.Black.copy(alpha = 0.3f)).border(1.dp, DiloColors.Stroke, shape)
                     .pressScale(0.97f) { menu = true }.padding(horizontal = 12.dp, vertical = 11.dp),
             ) {
-                Text("${DIFFICULTY_LABELS[row.difficulty]} ▾", style = BodyStyle, fontSize = 16.sp, maxLines = 1)
+                FitText("${DIFFICULTY_LABELS[row.difficulty]} ▾", fontSize = 16.sp)
             }
             DropdownMenu(menu, { menu = false }, containerColor = DiloColors.Bg2) {
                 DIFFICULTY_LABELS.forEachIndexed { i, label ->

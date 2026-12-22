@@ -161,6 +161,7 @@ fun HudDeck(deck: Deck, modifier: Modifier = Modifier) {
         Text(
             deck.title, style = BodyStyle.copy(shadow = textShadow(Color.Black.copy(alpha = 0.3f), 2.dp, 8.dp)),
             fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         )
     }
 }

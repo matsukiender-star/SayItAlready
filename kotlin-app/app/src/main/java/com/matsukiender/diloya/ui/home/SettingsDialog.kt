@@ -44,6 +44,7 @@ import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.CloseButton
 import com.matsukiender.diloya.ui.DialogLayer
 import com.matsukiender.diloya.ui.DiloColors
+import com.matsukiender.diloya.ui.FitText
 import com.matsukiender.diloya.ui.DiloLogo
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.DiloSwitch
@@ -101,11 +102,10 @@ fun SettingsDialog(visible: Boolean, store: Store, updates: UpdateController, on
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     DiloLogo(Modifier.size(52.dp))
-                    Column {
+                    Column(Modifier.weight(1f)) {
                         Text(brandTitle(), style = TextStyle(fontFamily = Fredoka), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = DiloColors.Text)
                         Text("v${remember { appVersion(context) }}", style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim)
                     }
-                    Spacer(Modifier.weight(1f))
                     // Un solo botón de estado: verde si está al día, ámbar si hay versión nueva.
                     val rel = updater.release
                     when {
@@ -216,7 +216,7 @@ private fun androidx.compose.foundation.layout.RowScope.ControlTile(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(emoji, fontSize = 25.6.sp)
-        Text(label, style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 14.08.sp, color = DiloColors.Text, maxLines = 1)
+        FitText(label, fontWeight = FontWeight.Bold, fontSize = 14.08.sp, color = DiloColors.Text)
         Text(status, style = BodyStyle, fontSize = 11.2.sp, color = DiloColors.TextDim, modifier = Modifier.height(14.dp))
     }
 }
