@@ -118,13 +118,13 @@ fun HomeScreen(
         mutableStateOf(if (preview == null || preview == "menu" || preview == "duel") HomeSection.MENU else HomeSection.CLASSIC)
     }
     val current = section ?: localSection
-    fun go(to: String) { localSection = to; onSection(to); render() }
     var duelLeft by remember { mutableStateOf(store.settings.duelLeft) }
     var duelRight by remember { mutableStateOf(store.settings.duelRight) }
     var rolls by remember { mutableIntStateOf(0) }
     // Cada «render» de la web: la lista se arma de nuevo y las tarjetas entran.
     var renderAt by remember { mutableLongStateOf(System.currentTimeMillis()) }
     fun render() { renderAt = System.currentTimeMillis() }
+    fun go(to: String) { localSection = to; onSection(to); render() }
 
     val all = remember(builtIn, customs) { builtIn + customs }
     val sorted = remember(all, renderAt) { Categories.sort(all, store.favorites, store.history) }
