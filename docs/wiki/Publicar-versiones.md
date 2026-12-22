@@ -4,52 +4,36 @@
 
 | Workflow | Cuándo corre | Qué hace |
 | --- | --- | --- |
-| **CI** (`ci.yml`) | En cada push y pull request | Pruebas, validación de mazos, límite de líneas y APK de depuración (como artefacto) |
-| **Android · Release** (`android-release.yml`) | Con un tag `v*`, o a mano desde *Actions* | Compila el APK firmado y lo publica en *Releases* |
+| **CI** (`ci.yml`) | En cada push y pull request | Pruebas de Kotlin y APK de depuración privado (artefacto de 3 días). No publica nada. |
+| **Kotlin test build** (`dilo-ya-kotlin-test-build.yml`) | En la rama de trabajo, o a mano | Pruebas y APK de depuración. A mano publica una versión de prueba firmada. |
+| **Kotlin release** (`dilo-ya-kotlin-release.yml`) | En la rama de trabajo, o a mano | Compila el APK firmado y revisa la firma. A mano con **publish** marcado, publica la versión. |
+| **Kotlin screenshots** (`dilo-ya-kotlin-screens.yml`) | En la rama de trabajo | Capturas de cada pantalla para compararlas con la 2.0.0. |
 | **Wiki** (`wiki.yml`) | Al cambiar `docs/wiki/` en `main`, o a mano | Publica estas páginas en la wiki de GitHub |
-| **Web · GitHub Pages** (`pages.yml`) | A mano | Publica la versión web |
 
 ## Sacar una versión nueva
 
-1. Sube la versión en estos cuatro lugares:
-   - `package.json` → `"version"`
-   - `js/version.js` → `APP_VERSION`
-   - `sw.js` → `CACHE_NAME`
-   - `android/app/build.gradle` → `versionName` y `versionCode` (este último siempre debe subir, por ejemplo `200` → `201`)
-2. Haz commit y súbelo a `main`.
-3. Publica de una de estas formas:
-   - **Desde Actions:** *Actions → Android · Release → Run workflow* sobre `main`. El tag se toma de `package.json` (por ejemplo `v2.0.1`).
-   - **Con un tag:** `git tag v2.0.1 && git push origin v2.0.1`.
-   - **Desde Releases:** *Draft a new release*, tag nuevo `v2.0.1` sobre `main` y *Publish release*.
-4. En 3 a 5 minutos aparece `DiloYa-v2.0.1.apk` (y su `.sha256`) en *Releases*.
+1. Sube `versionName` en `kotlin-app/app/build.gradle.kts`, y `versionCode` si es una versión final (por ejemplo `300` → `301`).
+2. Sube `VERSION` en el workflow que vas a usar y revisa sus notas en español.
+3. Publica desde *Actions*:
+   - **Versión de prueba** (por ejemplo `v3.1.0-rc1`): *Kotlin test build → Run workflow*. Sale como prerelease firmada con la misma llave, así que se instala encima de la versión final. Solo la reciben quienes encienden **Recibir versiones de prueba**.
+   - **Versión final** (por ejemplo `v3.0.1`): *Kotlin release → Run workflow* con **publish** marcado. Queda como la versión principal y le llega a todos por el actualizador.
+4. En unos 5 minutos aparecen `DiloYa-vX.Y.Z.apk` y su `.sha256` en *Releases*.
+
+Nada se publica sin el sí de Matsuki y sin revisar las notas antes.
 
 ## Firma del APK
 
-Android solo instala una actualización encima de la anterior si las dos están firmadas con la misma llave.
-
-- **Sin secrets configurados:** se usa `android/keystore/dilo-ya-dev.jks`, incluido en el repo. Su contraseña es pública. Sirve para instalar el APK directamente en Android, no para Google Play.
-- **Con tu propia llave:** crea un keystore y guárdalo en *Settings → Secrets and variables → Actions*:
+El actualizador solo puede instalar una versión encima de otra si las dos se firmaron con la misma llave. Desde la 3.0.0 todo se firma con una llave privada que vive en los secrets del repo, con respaldo fuera de él:
 
 | Secret | Valor |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 mi-llave.jks` |
-| `ANDROID_KEYSTORE_PASSWORD` | Contraseña del keystore |
-| `ANDROID_KEY_ALIAS` | Alias de la llave |
-| `ANDROID_KEY_PASSWORD` | Contraseña de la llave, si es distinta |
-
-```bash
-keytool -genkeypair -v -keystore mi-llave.jks -alias diloya \
-  -keyalg RSA -keysize 2048 -validity 10000
-```
+| `DILOYA_KEYSTORE_BASE64` | El keystore en Base64 |
+| `DILOYA_KEYSTORE_PASSWORD` | Contraseña del keystore |
+| `DILOYA_KEY_ALIAS` | Alias de la llave |
+| `DILOYA_KEY_PASSWORD` | Contraseña de la llave |
 
 > [!WARNING]
-> Guarda bien ese keystore. Si lo pierdes, ninguna versión futura se podrá instalar encima de las anteriores.
-
-## Versión web (GitHub Pages)
-
-1. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
-2. *Actions → Web · GitHub Pages → Run workflow*.
-3. La web queda en `https://matsukiender-star.github.io/SayItAlready/`. Los enlaces QR creados desde la app de Android apuntan ahí.
+> Esta llave no se cambia nunca. Si se pierde, ninguna versión futura se podrá instalar encima y todos tendrían que desinstalar. La llave de desarrollo de la 2.0.0 era pública y ya no se usa.
 
 ## Wiki
 

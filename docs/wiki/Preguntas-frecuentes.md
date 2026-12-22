@@ -3,13 +3,13 @@
 ## Instalación
 
 **Android dice «App no instalada».**
-Puede que haya una versión anterior firmada con otra llave. Desinstálala y vuelve a instalar. Antes, copia tus mazos propios desde la pestaña **JSON** del editor. Ver [Instalación](Instalacion#actualizar).
+Puede que haya una versión anterior firmada con otra llave, como la 2.0.0. Desinstálala y vuelve a instalar. Antes, copia tus mazos propios desde la pestaña **JSON** del editor. Ver [Instalación](Instalacion#pasar-de-la-200-a-la-300-solo-una-vez).
 
 **Play Protect dice que la app es desconocida.**
 Es normal en apps que no vienen de Google Play. Pulsa **Más detalles → Instalar de todas formas**.
 
 **¿Hay versión para iPhone?**
-No como app, pero la versión web funciona en Safari y se puede agregar a la pantalla de inicio. Ver [Instalación](Instalacion#versión-web).
+No. Desde la 3.0.0, ¡Dilo Ya! es solo para Android y ya no hay versión web.
 
 ## Giroscopio
 
@@ -34,10 +34,10 @@ Activa **Modo depuración del giroscopio** en Ajustes, juega una ronda y abre un
 Revisa que la rotación automática del teléfono no esté bloqueada en vertical.
 
 **No se escucha nada.**
-Revisa **Efectos de sonido** en Ajustes y el volumen multimedia. En iPhone, el interruptor de silencio también los apaga.
+Revisa **Efectos de sonido** en Ajustes y el volumen multimedia.
 
 **¿Puedo jugar sin internet?**
-Sí. La app de Android trae todo adentro. La versión web funciona sin internet después de abrirla una vez.
+Sí. La app trae todo adentro. Solo usa internet para buscar actualizaciones, y sin conexión no hace nada.
 
 **¿Se repiten las palabras?**
 No dentro de una ronda. Si se acaban las palabras del mazo, la ronda termina antes.

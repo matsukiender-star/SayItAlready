@@ -23,11 +23,7 @@ Los mazos propios tienen un botón ✏️ en su tarjeta. Ahí puedes cambiar tod
 
 ### Con código QR
 
-1. Abre el editor del mazo y elige la pestaña **Código QR**.
-2. Tu amigo escanea el código con la cámara. Se abre la versión web con el editor ya lleno; solo pulsa **Guardar**.
-3. También puedes copiar el enlace con 📋 y mandarlo por WhatsApp.
-
-El mazo va comprimido dentro del enlace: no se sube a ningún servidor. Si el mazo tiene muchas palabras, el QR no alcanza; en ese caso usa JSON.
+Está en reparación. El QR de la 2.0.0 llevaba a una página web que nunca se publicó, así que no funcionaba. En la 3.2.0 vuelve para escanearse desde la app, sin internet. Mientras tanto, la pestaña **Código QR** del editor lo avisa y explica cómo compartir con JSON.
 
 ### Con JSON
 
@@ -59,16 +55,9 @@ El mazo va comprimido dentro del enlace: no se sube a ningún servidor. Si el ma
 | `tags` | No | `difficulty:0` fácil, `difficulty:1` normal, `difficulty:2` difícil. Sin tag cuenta como fácil. |
 | `description`, `icon`, `background` | No | `background` es un degradado CSS. |
 
-## Enlaces de importación
-
-| Enlace | Qué hace |
-| --- | --- |
-| `…/index.html?view=edit&add=<datos>` | Abre el editor con el mazo; el usuario decide si lo guarda. Es el formato del QR. |
-| `…/index.html#import/<base64>` | Importa el mazo directamente. `<base64>` es el JSON en Base64. |
-
 ## Dónde se guardan
 
-Los mazos propios se guardan en IndexedDB (base de datos `DiloYaDB`) del dispositivo. Si desinstalas la app o borras los datos del navegador, se pierden, así que guarda una copia del JSON.
+Los mazos propios se guardan en el teléfono, en el archivo `mazos.json` de la app. Si desinstalas la app o borras sus datos, se pierden, así que guarda una copia del JSON.
 
 ## Proponer un mazo para todos
 

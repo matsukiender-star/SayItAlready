@@ -45,4 +45,4 @@ En **⚙️ Ajustes → Preferencias → Modo depuración del giroscopio** apare
 
 ## Detalles técnicos
 
-Con el teléfono en horizontal sobre la frente, el ángulo `gamma` del sensor salta de +90° a −90° justo en la posición neutral. La app lo «desenvuelve» con el ángulo `beta` para obtener un valor continuo. El código está en `js/services/sensors/` y sus pruebas en `tests/tilt-detector.test.mjs`. Más en [Arquitectura](Arquitectura).
+La app calcula la inclinación con el vector de gravedad (sensor de gravedad, o acelerómetro filtrado si no hay), como el ángulo del teléfono respecto a la vertical. Así no hay saltos en la posición neutral y funciona sin giroscopio. El código está en `kotlin-app/.../sensor/Tilt.kt` y sus pruebas en `DeckTest.kt`. Más en [Arquitectura](Arquitectura).

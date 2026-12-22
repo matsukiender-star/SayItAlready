@@ -15,20 +15,26 @@ Se abren con el engrane ⚙️ arriba a la derecha de la pantalla de inicio. Los
 | Vibración | Sí / No | Sí | Vibración en cada acierto, pase y aviso. |
 | Modo depuración del giroscopio | Sí / No | No | Muestra los datos del sensor durante la partida. |
 
+## Actualizaciones
+
+| Opción | Valores | Por defecto | Qué hace |
+| --- | --- | --- | --- |
+| Buscar actualizaciones al abrir | Sí / No | Sí | Al abrir la app, como máximo una vez al día y solo con internet, revisa si hay versión nueva en GitHub. |
+| Recibir versiones de prueba | Sí / No | No | También ofrece las versiones de prueba (por ejemplo `v3.1.0-rc1`). |
+
+El botón **Buscar actualización** revisa en ese momento. Es la única conexión de la app: no usa cuentas ni manda datos tuyos.
+
 ## Estado de la app
 
-Arriba del diálogo se ven la versión y unas etiquetas:
+Arriba del diálogo se ve la versión y un botón:
 
-- **Actualizada** o **vX.Y.Z — actualizar** (solo en la versión web).
-- **Instalada** o **Instalar app** (solo en la versión web; en Android siempre dice Instalada).
+- **Actualizado ✅** en verde cuando tienes la versión más nueva.
+- **Actualizable ⚠️** cuando hay una versión nueva. Al tocarlo se abre la pantalla para actualizar.
 
 ## Opciones no disponibles
 
-- **Deslizar** aparece como *No disponible* en dispositivos sin pantalla táctil.
-- **Giroscopio** aparece como *No disponible* si el dispositivo no tiene sensor o no dio permiso.
-
-En los dos casos, si estaba elegido, la app cambia a **Botones**.
+**Giroscopio** aparece como *No disponible* si el teléfono no tiene sensor de gravedad ni acelerómetro. Si estaba elegido, la app cambia a **Botones**.
 
 ## Dónde se guardan
 
-Los ajustes van en `localStorage` con la clave `diloya-settings`. El código está en `js/services/storage/settings.js`.
+Los ajustes van en el archivo `ajustes.json` de la app, junto con los favoritos y el historial. El código está en `kotlin-app/.../data/Store.kt`.
