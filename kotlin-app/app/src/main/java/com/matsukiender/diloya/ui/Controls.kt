@@ -23,11 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,7 +51,8 @@ val Pill = RoundedCornerShape(50)
 /**
  * Texto de una sola línea que se encoge hasta caber, en vez de cortarse
  * («Comparti», «Actualiza»). Pasa con letra grande en Android o en inglés.
- * Se achica de poco en poco hasta [minScale] y solo se dibuja ya acomodado.
+ * Mide el texto antes de dibujarlo con el ancho que le toca y baja la letra
+ * de poco en poco hasta [minScale]; así nunca se ve un cuadro en blanco.
  */
 @Composable
 fun FitText(
@@ -66,23 +66,33 @@ fun FitText(
     minScale: Float = 0.62f,
 ) {
     val base = if (fontSize != TextUnit.Unspecified) fontSize else style.fontSize
-    var scale by remember(text, base) { mutableFloatStateOf(1f) }
-    var ready by remember(text, base) { mutableStateOf(false) }
-    Text(
-        text,
-        style = style,
-        color = color,
-        fontSize = base * scale,
-        fontWeight = fontWeight,
-        textAlign = textAlign,
-        maxLines = 1,
-        softWrap = false,
-        modifier = modifier.drawWithContent { if (ready) drawContent() },
-        onTextLayout = { r ->
-            if (r.hasVisualOverflow && scale > minScale) scale = (scale - 0.06f).coerceAtLeast(minScale)
-            else ready = true
-        },
-    )
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center, propagateMinConstraints = false) {
+        val max = constraints.maxWidth
+        val size = remember(text, base, max, style, fontWeight) {
+            if (max == Constraints.Infinity || !base.isSp) {
+                base
+            } else {
+                var scale = 1f
+                fun width(s: Float) = measurer.measure(
+                    text, style.copy(fontSize = base * s, fontWeight = fontWeight ?: style.fontWeight),
+                    maxLines = 1, softWrap = false,
+                ).size.width
+                while (scale > minScale && width(scale) > max) scale = (scale - 0.04f).coerceAtLeast(minScale)
+                base * scale
+            }
+        }
+        Text(
+            text,
+            style = style,
+            color = color,
+            fontSize = size,
+            fontWeight = fontWeight,
+            textAlign = textAlign,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
 }
 
 /** .section-label: 0.75rem, 800, mayúsculas, espaciado 0.08em, --text-dim. */
