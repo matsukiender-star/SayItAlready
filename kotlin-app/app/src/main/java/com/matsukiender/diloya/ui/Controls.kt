@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -92,6 +93,32 @@ fun FitText(
             maxLines = 1,
             softWrap = false,
         )
+    }
+}
+
+/**
+ * Fila de botones donde el último es el principal y se queda con el resto
+ * del ancho. Los de antes miden lo que necesitan, pero entre todos no pasan
+ * de [share] del ancho: con letra grande se encogen ellos y el principal
+ * nunca queda aplastado («Guarc»).
+ */
+@Composable
+fun ButtonRow(modifier: Modifier = Modifier, gap: Dp = 8.dp, share: Float = 0.64f, content: @Composable () -> Unit) {
+    Layout(content, modifier.fillMaxWidth()) { measurables, c ->
+        val gapPx = gap.roundToPx()
+        val n = measurables.size
+        val total = (c.maxWidth - gapPx * (n - 1)).coerceAtLeast(0)
+        val others = measurables.dropLast(1)
+        val cap = if (others.isEmpty()) 0 else (total * share / others.size).toInt()
+        val placedOthers = others.map { it.measure(Constraints(maxWidth = cap, maxHeight = c.maxHeight)) }
+        val rest = (total - placedOthers.sumOf { it.width }).coerceAtLeast(0)
+        val main = measurables.lastOrNull()?.measure(Constraints(minWidth = rest, maxWidth = rest, maxHeight = c.maxHeight))
+        val all = placedOthers + listOfNotNull(main)
+        val h = all.maxOfOrNull { it.height } ?: 0
+        layout(c.maxWidth, h) {
+            var x = 0
+            all.forEach { p -> p.placeRelative(x, (h - p.height) / 2); x += p.width + gapPx }
+        }
     }
 }
 

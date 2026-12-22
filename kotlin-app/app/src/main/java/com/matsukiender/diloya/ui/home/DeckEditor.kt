@@ -58,6 +58,7 @@ import com.matsukiender.diloya.data.DeckValidation
 import com.matsukiender.diloya.data.Word
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.BtnKind
+import com.matsukiender.diloya.ui.ButtonRow
 import com.matsukiender.diloya.ui.CloseButton
 import com.matsukiender.diloya.ui.CssLinearGradient
 import com.matsukiender.diloya.ui.DialogLayer
@@ -194,10 +195,10 @@ fun DeckEditor(
                 if (error.isNotEmpty()) {
                     Text(error, style = BodyStyle, fontSize = 14.08.sp, color = DiloColors.Danger, modifier = Modifier.padding(top = 8.dp))
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonRow(Modifier.padding(top = 16.dp)) {
                     if (editing != null) DiloButton(t("Eliminar", "Delete"), kind = BtnKind.Danger) { confirmDelete = true }
                     DiloButton(t("Cancelar", "Cancel"), kind = BtnKind.Ghost, onClick = onDismiss)
-                    DiloButton(t("Guardar", "Save"), Modifier.weight(1f), onClick = ::save)
+                    DiloButton(t("Guardar", "Save"), onClick = ::save)
                 }
             }
             CloseButton(onDismiss, Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-12).dp))

@@ -72,6 +72,7 @@ import com.matsukiender.diloya.share.QrCode
 import com.matsukiender.diloya.share.ShareFiles
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.BtnKind
+import com.matsukiender.diloya.ui.ButtonRow
 import com.matsukiender.diloya.ui.CloseButton
 import com.matsukiender.diloya.ui.DialogLayer
 import com.matsukiender.diloya.ui.DiloButton
@@ -409,9 +410,9 @@ fun ImportDialog(
                     }
                     DiloButton(t("Cancelar", "Cancel"), Modifier.fillMaxWidth().padding(top = 8.dp), kind = BtnKind.Ghost, onClick = onDismiss)
                 } else {
-                    Row(Modifier.fillMaxWidth().padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ButtonRow(Modifier.padding(top = 18.dp)) {
                         DiloButton(t("Cancelar", "Cancel"), kind = BtnKind.Ghost, onClick = onDismiss)
-                        DiloButton(t("Agregar mazo", "Add deck"), Modifier.weight(1f)) { onChoose(ImportChoice.Add) }
+                        DiloButton(t("Agregar mazo", "Add deck")) { onChoose(ImportChoice.Add) }
                     }
                 }
             }

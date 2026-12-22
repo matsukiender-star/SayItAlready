@@ -46,6 +46,7 @@ import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.Fredoka
 import com.matsukiender.diloya.ui.FitText
+import com.matsukiender.diloya.ui.ButtonRow
 import com.matsukiender.diloya.ui.Gradients
 import com.matsukiender.diloya.ui.LocalMotion
 import com.matsukiender.diloya.ui.Motion
@@ -194,9 +195,9 @@ private fun InfoPane(update: UpdateController, notes: String, size: Long) {
                 style = BodyStyle, fontSize = 12.8.sp, color = DiloColors.TextDim, modifier = Modifier.padding(top = 10.dp),
             )
         }
-        Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow(Modifier.padding(top = 16.dp)) {
             DiloButton(t("Ahora no", "Not now"), kind = BtnKind.Ghost, onClick = update::dismiss)
-            DiloButton(t("Actualizar", "Update"), Modifier.weight(1f), onClick = update::startUpdate)
+            DiloButton(t("Actualizar", "Update"), onClick = update::startUpdate)
         }
     }
 }
@@ -234,9 +235,9 @@ private fun MessagePane(
         Text(emoji, fontSize = 44.sp, modifier = Modifier.padding(bottom = 10.dp))
         Text(text, style = BodyStyle, fontSize = 15.2.sp, color = DiloColors.Text, textAlign = TextAlign.Center)
         Text(hint, style = BodyStyle, fontSize = 13.6.sp, color = DiloColors.TextMuted, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-        Row(Modifier.fillMaxWidth().padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonRow(Modifier.padding(top = 18.dp)) {
             secondary?.let { (label, action) -> DiloButton(label, kind = BtnKind.Ghost, onClick = action) }
-            DiloButton(primary.first, Modifier.weight(1f), onClick = primary.second)
+            DiloButton(primary.first, onClick = primary.second)
         }
     }
 }
