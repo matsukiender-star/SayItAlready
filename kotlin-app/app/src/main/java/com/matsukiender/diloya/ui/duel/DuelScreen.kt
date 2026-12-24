@@ -296,7 +296,7 @@ private fun TopBar(pair: DuelPair, round: Int, bestOf: Int, minutes: Int, second
             FitText(pair.theme.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
         }
         Text(
-            t("Ronda $round de $bestOf", "Round $round of $bestOf"), style = BodyStyle, fontWeight = FontWeight.ExtraBold,
+            if (round <= bestOf) t("Ronda $round de $bestOf", "Round $round of $bestOf") else t("Ronda $round · extra", "Round $round · extra"), style = BodyStyle, fontWeight = FontWeight.ExtraBold,
             fontSize = 13.sp, color = DiloColors.TextMuted, maxLines = 1,
             modifier = Modifier.clip(Pill).background(Color.Black.copy(alpha = 0.28f)).padding(horizontal = 12.dp, vertical = 7.dp),
         )
