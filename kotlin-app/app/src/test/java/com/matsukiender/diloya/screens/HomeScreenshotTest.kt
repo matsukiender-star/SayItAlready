@@ -12,6 +12,10 @@ import com.matsukiender.diloya.data.Characters
 import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.game.DuelPair
 import com.matsukiender.diloya.game.DuelMatch
+import com.matsukiender.diloya.game.ImpostorGame
+import com.matsukiender.diloya.ui.impostor.ImpostorResult
+import com.matsukiender.diloya.ui.impostor.ImpostorScreen
+import com.matsukiender.diloya.ui.impostor.ImpostorSummaryScreen
 import com.matsukiender.diloya.game.Side
 import com.matsukiender.diloya.ui.duel.DuelResult
 import com.matsukiender.diloya.ui.duel.DuelScreen
@@ -122,6 +126,9 @@ class HomeScreenshotTest {
     @Test fun menuEn() = home("k-menu-en", "menu", lang = Lang.EN)
     @Test fun classic() = home("k-classic", "classic")
     @Test fun duelSetupEn() = home("k-duel-setup-en", "duel", lang = Lang.EN)
+    // El impostor.
+    @Test fun impostorSetup() = home("k-impostor-setup", "impostor")
+    @Test fun impostorSetupEn() = home("k-impostor-setup-en", "impostor", lang = Lang.EN)
 
     @Test fun updateBanner() = home("k-update-banner", "update-banner")
     @Test fun updateInfo() = home("k-update", "update")
@@ -261,6 +268,7 @@ class LargeFontScreenshotTest {
     @Test fun sheetMine() = big("k-big-sheet-mine", "sheet:${SAMPLE.id}", mine = true)
     @Test fun home() = big("k-big-home", "mine", mine = true)
     @Test fun duelSetup() = big("k-big-duel-setup", "duel")
+    @Test fun impostorSetup() = big("k-big-impostor-setup", "impostor")
     @Test fun menu() = big("k-big-menu", "menu")
 
     @Test
@@ -348,6 +356,72 @@ class DuelScreenshotTest {
         captureRoboImage("build/screens/k-duel-summary-en.png") {
             CompositionLocalProvider(LocalMotion provides false, LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp)) {
                 DiloTheme { MeshBackground(false) { DuelSummaryScreen(null, "Octa", "Angel", result, Feedback(app) { store.settings }, {}, {}) } }
+            }
+        }
+    }
+}
+
+/** El impostor (3.3.0): en vertical, cada paso de la ronda y el resumen. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w412dp-h915dp-xxhdpi")
+class ImpostorScreenshotTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+    private val players = listOf("Octa", "Angel", "Mau", "Vale", "Sofi")
+
+    @After fun spanish() = Lang.start(Lang.ES)
+
+    private fun shot(name: String, preview: String, deckId: String = "peliculas", lang: String = Lang.ES, hint: Boolean = true, fontScale: Float = 1f) {
+        Lang.start(lang)
+        val store = Store(app)
+        val deck = DeckParser.loadAll(app).first { it.id == deckId }
+        captureRoboImage("build/screens/$name.png") {
+            val d = LocalDensity.current
+            CompositionLocalProvider(
+                LocalMotion provides false,
+                LocalDensity provides Density(d.density, fontScale),
+                LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp),
+            ) {
+                DiloTheme {
+                    MeshBackground(false) {
+                        ImpostorScreen(players, listOf(deck), false, 1, hint, Feedback(app) { store.settings }, {}, {}, preview)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun intro() = shot("k-impostor-intro", "intro")
+    @Test fun peek() = shot("k-impostor-peek", "peek")
+    @Test fun peekWord() = shot("k-impostor-peek-word", "peek:word")
+    @Test fun peekImpostor() = shot("k-impostor-peek-impostor", "peek:impostor")
+    @Test fun peekImpostorNoHint() = shot("k-impostor-peek-impostor-nohint", "peek:impostor", hint = false)
+    @Test fun clues() = shot("k-impostor-clues", "clues")
+    @Test fun vote() = shot("k-impostor-vote", "vote")
+    @Test fun confirm() = shot("k-impostor-confirm", "confirm")
+    @Test fun innocent() = shot("k-impostor-innocent", "innocent")
+    @Test fun caught() = shot("k-impostor-caught", "caught")
+    @Test fun reveal() = shot("k-impostor-reveal", "reveal")
+    @Test fun revealStolen() = shot("k-impostor-reveal-stolen", "reveal:impostor", "comida")
+    @Test fun revealEn() = shot("k-impostor-reveal-en", "reveal", lang = Lang.EN)
+    @Test fun peekWordEn() = shot("k-impostor-peek-word-en", "peek:word", lang = Lang.EN)
+    @Test fun cluesBig() = shot("k-big-impostor-clues", "clues", fontScale = 1.3f)
+    @Test fun caughtBig() = shot("k-big-impostor-caught", "caught", fontScale = 1.3f)
+
+    @Test
+    fun summary() {
+        val store = Store(app)
+        val decks = DeckParser.loadAll(app)
+        val g = ImpostorGame(players, decks, surprise = true, random = kotlin.random.Random(3))
+        fun imp() = players.indices.first { g.current.isImpostor(it) }
+        fun inn() = players.indices.first { !g.current.isImpostor(it) }
+        g.eject(imp()); g.impostorGuess(false); g.next()
+        g.eject(imp()); g.impostorGuess(true); g.next()
+        g.eject(inn()); g.eject(imp()); g.impostorGuess(false)
+        val result = ImpostorResult(players, players.indices.map(g::points), g.results)
+        captureRoboImage("build/screens/k-impostor-summary.png") {
+            CompositionLocalProvider(LocalMotion provides false, LocalSafeArea provides SafeArea(top = 24.dp, bottom = 48.dp)) {
+                DiloTheme { MeshBackground(false) { ImpostorSummaryScreen(result, Feedback(app) { store.settings }, {}, {}) } }
             }
         }
     }

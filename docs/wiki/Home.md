@@ -19,6 +19,7 @@ Esta wiki reúne toda la documentación del proyecto, para quienes juegan y para
 | [Mazos](Mazos) | Los 28 mazos incluidos, con ejemplos |
 | [Crear y compartir mazos](Crear-y-compartir-mazos) | Editor de mazos, compartir con QR, archivo o código, y formato JSON |
 | [Modo personajes](Modo-personajes) | Para dos: adivina el personaje secreto del otro |
+| [El impostor](El-impostor) | De 3 a 10: todos saben la palabra menos uno |
 | [Preguntas frecuentes](Preguntas-frecuentes) | Problemas comunes y cómo resolverlos |
 
 ## Para desarrollar

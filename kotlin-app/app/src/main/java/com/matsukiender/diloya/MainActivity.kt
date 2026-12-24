@@ -35,6 +35,9 @@ import com.matsukiender.diloya.data.Store
 import com.matsukiender.diloya.ui.duel.DuelResult
 import com.matsukiender.diloya.ui.duel.DuelScreen
 import com.matsukiender.diloya.ui.duel.DuelSummaryScreen
+import com.matsukiender.diloya.ui.impostor.ImpostorResult
+import com.matsukiender.diloya.ui.impostor.ImpostorScreen
+import com.matsukiender.diloya.ui.impostor.ImpostorSummaryScreen
 import com.matsukiender.diloya.game.PlayedWord
 import com.matsukiender.diloya.i18n.Lang
 import com.matsukiender.diloya.share.ShareFiles
@@ -58,6 +61,9 @@ private sealed interface Screen {
     /** Modo de personajes (3.3.0): partida y resumen. */
     /** [theme] null = Sorpresa: cada ronda sale de un tema distinto. */
     data class Duel(val theme: Deck?, val left: String, val right: String, val round: Int) : Screen
+    /** El impostor: [deck] null = Sorpresa. */
+    data class Impostor(val players: List<String>, val deck: Deck?, val impostors: Int, val hint: Boolean, val round: Int) : Screen
+    data class ImpostorSummary(val game: Impostor, val result: ImpostorResult) : Screen
     data class DuelSummary(val theme: Deck?, val left: String, val right: String, val result: DuelResult) : Screen
 }
 
@@ -118,7 +124,7 @@ private fun DiloYaApp(
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     // Menú de modos o lista de mazos: al volver de una partida se queda donde estabas.
     var homeSection by remember { mutableStateOf(HomeSection.MENU) }
-    val inGame = screen is Screen.Game || screen is Screen.Duel
+    val inGame = screen is Screen.Game || screen is Screen.Duel || screen is Screen.Impostor
     val context = LocalContext.current
 
     // Partida: pantalla encendida y sin barras (keepAwake, setImmersive). El modo
@@ -156,6 +162,7 @@ private fun DiloYaApp(
                 when (s) {
                     is Screen.Game -> "game-${s.round}"
                     is Screen.Duel -> "duel-${s.round}"
+                    is Screen.Impostor -> "impostor-${s.round}"
                     else -> s::class.simpleName
                 }
             },
@@ -173,6 +180,7 @@ private fun DiloYaApp(
                     onIncomingHandled = onIncomingHandled,
                     themes = themes,
                     onDuel = { theme, left, right -> screen = Screen.Duel(theme, left, right, 0) },
+                    onImpostor = { players, deck, impostors, hint -> screen = Screen.Impostor(players, deck, impostors, hint, 0) },
                     section = homeSection,
                     onSection = { homeSection = it },
                 )
@@ -193,6 +201,22 @@ private fun DiloYaApp(
                     settings = store.settings,
                     feedback = feedback,
                     onRoundEnd = { result -> screen = Screen.DuelSummary(current.theme, current.left, current.right, result) },
+                    onHome = { screen = Screen.Home },
+                )
+                is Screen.Impostor -> ImpostorScreen(
+                    players = current.players,
+                    decks = current.deck?.let { listOf(it) } ?: (decks + themes),
+                    surprise = current.deck == null,
+                    impostors = current.impostors,
+                    hint = current.hint,
+                    feedback = feedback,
+                    onEnd = { result -> screen = Screen.ImpostorSummary(current, result) },
+                    onHome = { screen = Screen.Home },
+                )
+                is Screen.ImpostorSummary -> ImpostorSummaryScreen(
+                    result = current.result,
+                    feedback = feedback,
+                    onRematch = { screen = current.game.copy(round = System.identityHashCode(current) + 1) },
                     onHome = { screen = Screen.Home },
                 )
                 is Screen.DuelSummary -> DuelSummaryScreen(

@@ -41,6 +41,7 @@
 - **Dificultad que se adapta:** si pasas una palabra, la siguiente es más fácil; si aciertas dos seguidas, sube el reto.
 - **Animaciones:** tarjetas 3D, cuenta regresiva, destellos y partículas en cada acierto, y confeti en el resumen.
 - **Modo personajes:** para dos. Cada quien tiene un personaje secreto y se hacen preguntas de sí o no hasta adivinar el del otro; los dos personajes tienen algo en común (anime, superhéroes, villanos, caricaturas, doctores o Sorpresa).
+- **El impostor:** de 3 a 10 jugadores. Todos ven la misma palabra menos el impostor; dan pistas de una palabra, votan a quién expulsar y el impostor atrapado tiene un intento de adivinar la palabra.
 - **Tus propios mazos:** créalos con ícono, colores y dificultad por palabra, y compártelos sin internet con un código QR que se escanea dentro de la app, un archivo `.diloya` o copiando el código.
 - **Hecha para la frente:** pantalla completa, horizontal, siempre encendida y con vibración en cada acierto.
 

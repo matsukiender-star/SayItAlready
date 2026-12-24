@@ -222,7 +222,7 @@ private fun androidx.compose.foundation.layout.RowScope.ControlTile(
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, divider: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, divider: Boolean, onChange: (Boolean) -> Unit) {
     Column {
         Row(
             Modifier.fillMaxWidth().pressScale(1f) { onChange(!checked) }.padding(vertical = 12.dp),

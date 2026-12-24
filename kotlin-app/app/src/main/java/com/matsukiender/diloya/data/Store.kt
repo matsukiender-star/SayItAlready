@@ -44,6 +44,12 @@ data class Settings(
     val duelRight: String = "",
     /** Modo de personajes: minutos por ronda; 0 = sin tiempo (por defecto). */
     val duelMinutes: Int = 0,
+    /** El impostor: los nombres de la última partida (3 a 10). */
+    val impostorPlayers: List<String> = emptyList(),
+    /** El impostor: cuántos impostores (1, o 2 desde 6 jugadores). */
+    val impostorCount: Int = 1,
+    /** El impostor: si el impostor ve el tema de la palabra (encendido por defecto). */
+    val impostorHint: Boolean = true,
 )
 
 /**
@@ -84,6 +90,11 @@ class Store(context: Context) {
                     duelLeft = s.optString("duelLeft").take(16),
                     duelRight = s.optString("duelRight").take(16),
                     duelMinutes = s.optInt("duelMinutes", 0).takeIf { it in DUEL_MINUTES } ?: 0,
+                    impostorPlayers = s.optJSONArray("impostorPlayers")?.let { a ->
+                        List(a.length()) { a.optString(it).take(16) }.take(10)
+                    } ?: emptyList(),
+                    impostorCount = s.optInt("impostorCount", 1).coerceIn(1, 2),
+                    impostorHint = s.optBoolean("impostorHint", true),
                 )
                 val favs = o.optJSONArray("favoritos") ?: JSONArray()
                 favorites = List(favs.length()) { favs.getString(it) }.toSet()
@@ -145,7 +156,10 @@ class Store(context: Context) {
                     .put("sharerName", s.sharerName)
                     .put("duelLeft", s.duelLeft)
                     .put("duelRight", s.duelRight)
-                    .put("duelMinutes", s.duelMinutes),
+                    .put("duelMinutes", s.duelMinutes)
+                    .put("impostorPlayers", JSONArray(s.impostorPlayers))
+                    .put("impostorCount", s.impostorCount)
+                    .put("impostorHint", s.impostorHint),
             )
             .put("favoritos", JSONArray(favorites.sorted()))
             .put("historial", JSONObject(history))

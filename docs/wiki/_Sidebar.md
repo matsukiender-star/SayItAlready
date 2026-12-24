@@ -8,6 +8,7 @@
 - [Mazos](Mazos)
 - [Crear y compartir mazos](Crear-y-compartir-mazos)
 - [Modo personajes](Modo-personajes)
+- [El impostor](El-impostor)
 - [Preguntas frecuentes](Preguntas-frecuentes)
 
 **Desarrollar**

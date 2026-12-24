@@ -35,6 +35,9 @@ import com.matsukiender.diloya.data.DeckCode
 import com.matsukiender.diloya.data.DeckValidation
 import com.matsukiender.diloya.data.Store
 import com.matsukiender.diloya.ui.duel.DuelSetupDialog
+import com.matsukiender.diloya.game.ImpostorGame
+import com.matsukiender.diloya.ui.impostor.ImpostorSetupDialog
+import com.matsukiender.diloya.ui.impostor.impostorName
 import com.matsukiender.diloya.ui.BlurredWhen
 import com.matsukiender.diloya.ui.BodyStyle
 import com.matsukiender.diloya.ui.DiloColors
@@ -76,6 +79,8 @@ fun HomeScreen(
     themes: List<Deck> = emptyList(),
     /** Modo de personajes: el tema (null = Sorpresa) y los dos nombres. */
     onDuel: (Deck?, String, String) -> Unit = { _, _, _ -> },
+    /** El impostor: los jugadores, el mazo (null = Sorpresa), cuántos impostores y si ven el tema. */
+    onImpostor: (List<String>, Deck?, Int, Boolean) -> Unit = { _, _, _, _ -> },
     /** Menú de modos o lista de mazos; la actividad lo guarda para volver al mismo lugar tras jugar. */
     section: String? = null,
     onSection: (String) -> Unit = {},
@@ -115,8 +120,14 @@ fun HomeScreen(
     var received by remember { mutableStateOf(previewReceived) }
     var importOpen by remember { mutableStateOf(previewReceived != null) }
     var duelOpen by remember { mutableStateOf(preview == "duel") }
+    var impostorOpen by remember { mutableStateOf(preview == "impostor") }
+    var impostorPlayers by remember {
+        mutableStateOf(if (preview == "impostor") listOf("Octa", "Angel", "Mau", "Vale") else store.settings.impostorPlayers)
+    }
+    var impostorCount by remember { mutableStateOf(store.settings.impostorCount) }
+    var impostorHint by remember { mutableStateOf(store.settings.impostorHint) }
     var localSection by remember {
-        mutableStateOf(if (preview == null || preview == "menu" || preview == "duel") HomeSection.MENU else HomeSection.CLASSIC)
+        mutableStateOf(if (preview == null || preview == "menu" || preview == "duel" || preview == "impostor") HomeSection.MENU else HomeSection.CLASSIC)
     }
     val current = section ?: localSection
     var duelLeft by remember { mutableStateOf(store.settings.duelLeft) }
@@ -154,7 +165,7 @@ fun HomeScreen(
     fun receiveFailed(message: String) { receiveError = message; scannerOpen = false; receiveOpen = true }
     LaunchedEffect(incoming) {
         if (incoming != null) {
-            sheetOpen = false; settingsOpen = false; helpOpen = false; editorOpen = false; duelOpen = false
+            sheetOpen = false; settingsOpen = false; helpOpen = false; editorOpen = false; duelOpen = false; impostorOpen = false
             receive(incoming)
             onIncomingHandled()
         }
@@ -163,7 +174,7 @@ fun HomeScreen(
     // Atrás en la lista de mazos regresa al menú de modos (los diálogos abiertos van primero).
     androidx.activity.compose.BackHandler(current == HomeSection.CLASSIC) { go(HomeSection.MENU) }
 
-    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen || receiveOpen || scannerOpen || importOpen || duelOpen
+    val anyOpen = sheetOpen || settingsOpen || helpOpen || editorOpen || updates.dialogOpen || receiveOpen || scannerOpen || importOpen || duelOpen || impostorOpen
     BlurredWhen(anyOpen, modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val gap = if (maxWidth <= 360.dp) 10.dp else 12.dp
@@ -213,6 +224,16 @@ fun HomeScreen(
                             )
                         }
                     }
+                    full("mode-impostor") {
+                        ModeCard(
+                            "🕵️", t("El impostor", "The impostor"),
+                            t("De 3 a 10: todos saben la palabra menos uno", "3 to 10 players: everyone knows the word but one"),
+                            t("Para fiestas", "For parties"),
+                            listOf(Color(0xFF7C5CFF), Color(0xFF8E1F4F), Color(0xFFFF5470)),
+                            onClick = { impostorOpen = true },
+                            modifier = Modifier.cardInAt(renderAt, 180),
+                        )
+                    }
                     full("mode-mine") {
                         ModeCard(
                             "🛠️", t("Mis mazos", "My decks"),
@@ -224,10 +245,9 @@ fun HomeScreen(
                             },
                             listOf(Color(0xFF00BFA5), Color(0xFF1E88E5)),
                             onClick = { category = Categories.MINE; query = ""; go(HomeSection.CLASSIC) },
-                            modifier = Modifier.cardInAt(renderAt, 180),
+                            modifier = Modifier.cardInAt(renderAt, 240),
                         )
                     }
-                    full("mode-soon") { ComingSoonCard(Modifier.cardInAt(renderAt, 240)) }
                 } else {
                 full("hero") {
                     SurpriseHero(
@@ -392,6 +412,25 @@ fun HomeScreen(
             store.updateSettings { it.copy(duelLeft = duelLeft.trim(), duelRight = duelRight.trim(), duelMinutes = duelMinutes) }
             duelOpen = false
             onDuel(theme, duelLeft.trim(), duelRight.trim())
+        },
+    )
+    ImpostorSetupDialog(
+        visible = impostorOpen,
+        decks = builtIn + customs.filter { it.words.size >= 5 } + themes,
+        players = impostorPlayers,
+        impostors = impostorCount,
+        hint = impostorHint,
+        onPlayers = { impostorPlayers = it },
+        onImpostors = { impostorCount = it },
+        onHint = { impostorHint = it },
+        onDismiss = { impostorOpen = false },
+        onStart = { deck ->
+            val names = impostorPlayers.mapIndexed { i, n -> impostorName(n, i) }
+            store.updateSettings {
+                it.copy(impostorPlayers = impostorPlayers.map(String::trim), impostorCount = impostorCount, impostorHint = impostorHint)
+            }
+            impostorOpen = false
+            onImpostor(names, deck, impostorCount.coerceAtMost(ImpostorGame.maxImpostors(names.size)), impostorHint)
         },
     )
     UpdateDialog(updates)
