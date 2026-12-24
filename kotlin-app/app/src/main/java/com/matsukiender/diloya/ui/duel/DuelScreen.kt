@@ -296,7 +296,7 @@ private fun TopBar(pair: DuelPair, round: Int, bestOf: Int, minutes: Int, second
             FitText(pair.theme.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
         }
         Text(
-            t("Ronda $round · al mejor de $bestOf", "Round $round · best of $bestOf"), style = BodyStyle, fontWeight = FontWeight.ExtraBold,
+            t("Ronda $round de $bestOf", "Round $round of $bestOf"), style = BodyStyle, fontWeight = FontWeight.ExtraBold,
             fontSize = 13.sp, color = DiloColors.TextMuted, maxLines = 1,
             modifier = Modifier.clip(Pill).background(Color.Black.copy(alpha = 0.28f)).padding(horizontal = 12.dp, vertical = 7.dp),
         )
@@ -669,7 +669,7 @@ private fun RevealCard(player: String, character: String, color: Color, won: Boo
             .padding(horizontal = 12.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        FitText(t("El de $player", "$player's"), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = DiloColors.TextMuted)
+        FitText(t("El de $player", "$player's"), fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = Color.White.copy(alpha = 0.85f))
         Box(Modifier.heightIn(min = 70.dp), contentAlignment = Alignment.Center) {
             Text(
                 character, style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold,
