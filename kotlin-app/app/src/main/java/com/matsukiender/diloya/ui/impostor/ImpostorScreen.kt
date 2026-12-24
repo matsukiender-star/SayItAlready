@@ -251,8 +251,7 @@ private fun TopBar(round: Int, impostors: Int) {
             maxLines = 1, modifier = Modifier.clip(Pill).background(ImpostorColor.copy(alpha = 0.85f)).padding(horizontal = 14.dp, vertical = 7.dp),
         )
         Text(
-            if (impostors == 1) t("Ronda $round · 1 impostor", "Round $round · 1 impostor")
-            else t("Ronda $round · $impostors impostores", "Round $round · $impostors impostors"),
+            t("Ronda $round", "Round $round") + if (impostors > 1) " · 🕵️🕵️" else "",
             style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = DiloColors.TextMuted, maxLines = 1,
             modifier = Modifier.clip(Pill).background(Color.Black.copy(alpha = 0.28f)).padding(horizontal = 12.dp, vertical = 7.dp),
         )
@@ -460,7 +459,7 @@ private fun ConfirmEject(name: String, onYes: () -> Unit, onNo: () -> Unit) {
             Body(t("Al expulsar se sabe si era el impostor.", "Once voted out, everyone sees if they were the impostor."))
             ButtonRow(Modifier.fillMaxWidth()) {
                 DiloButton(t("Cancelar", "Cancel"), kind = BtnKind.Ghost, onClick = onNo)
-                DiloButton(t("Sí, expulsar", "Yes, vote out"), kind = BtnKind.Danger, onClick = onYes)
+                DiloButton(t("Sí, expulsar", "Yes, vote out"), onClick = onYes)
             }
         }
     }
