@@ -8,9 +8,22 @@ import org.json.JSONObject
 
 /** Palabra de un mazo. [tagged] dice si traía la etiqueta difficulty:N. */
 /** [image]: archivo WebP opcional en packs/img/<id del mazo>/ (plan, sección 3, desde la 3.1.0). */
-data class Word(val text: String, val difficulty: Int, val tagged: Boolean = true, val image: String? = null, val textEn: String? = null) {
+/** [tags]: solo en el modo de personajes, lo que tiene en común con otros del tema. */
+data class Word(
+    val text: String,
+    val difficulty: Int,
+    val tagged: Boolean = true,
+    val image: String? = null,
+    val textEn: String? = null,
+    val tags: List<String> = emptyList(),
+) {
     /** La palabra en el idioma de la app (los mazos propios no traen inglés). */
     val shown: String get() = if (Lang.english) textEn ?: text else text
+}
+
+/** Lo que comparten dos personajes, como «Salen en Naruto», en los dos idiomas. */
+data class Tag(val es: String, val en: String? = null) {
+    val shown: String get() = if (Lang.english) en ?: es else es
 }
 
 data class Deck(
@@ -27,6 +40,8 @@ data class Deck(
     val descriptionEn: String? = null,
     /** Mazo recibido: el nombre que puso quien lo compartió (opcional). */
     val sharedBy: String? = null,
+    /** Modo de personajes: el texto de cada etiqueta de [Word.tags]. */
+    val tagLabels: Map<String, Tag> = emptyMap(),
 ) {
     /** Nombre y descripción en el idioma de la app. */
     val title: String get() = if (Lang.english) nameEn ?: name else name

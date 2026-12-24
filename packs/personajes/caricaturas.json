@@ -6,146 +6,353 @@
   "description_en": "Cartoon characters, old and new.",
   "icon": "📺",
   "background": "linear-gradient(135deg, #ffb300, #ff7043)",
+  "tags": {
+    "sponge": {
+      "es": "Salen en Bob Esponja",
+      "en": "From SpongeBob"
+    },
+    "simpsons": {
+      "es": "Salen en Los Simpson",
+      "en": "From The Simpsons"
+    },
+    "scooby": {
+      "es": "Salen en Scooby-Doo",
+      "en": "From Scooby-Doo"
+    },
+    "looney": {
+      "es": "Son Looney Tunes",
+      "en": "Looney Tunes"
+    },
+    "tj": {
+      "es": "Salen en Tom y Jerry",
+      "en": "From Tom and Jerry"
+    },
+    "disney": {
+      "es": "Son de Disney",
+      "en": "From Disney"
+    },
+    "pf": {
+      "es": "Salen en Phineas y Ferb",
+      "en": "From Phineas and Ferb"
+    },
+    "at": {
+      "es": "Salen en Hora de Aventura",
+      "en": "From Adventure Time"
+    },
+    "rs": {
+      "es": "Salen en Un Show Más",
+      "en": "From Regular Show"
+    },
+    "rm": {
+      "es": "Salen en Rick y Morty",
+      "en": "From Rick and Morty"
+    },
+    "cn": {
+      "es": "Son de Cartoon Network",
+      "en": "From Cartoon Network"
+    },
+    "adult": {
+      "es": "Caricaturas para adultos",
+      "en": "Adult cartoons"
+    },
+    "dad": {
+      "es": "Son papás de familia",
+      "en": "Family dads"
+    },
+    "cat": {
+      "es": "Son felinos",
+      "en": "They're cats"
+    },
+    "dog": {
+      "es": "Son perros",
+      "en": "They're dogs"
+    },
+    "bird": {
+      "es": "Son aves",
+      "en": "They're birds"
+    },
+    "mouse": {
+      "es": "Son ratones",
+      "en": "They're mice"
+    },
+    "silent": {
+      "es": "Casi no hablan",
+      "en": "They barely talk"
+    }
+  },
   "characters": [
     {
       "text": "Bob Esponja",
-      "en": "SpongeBob"
+      "en": "SpongeBob",
+      "tags": [
+        "sponge"
+      ]
     },
     {
       "text": "Patricio",
-      "en": "Patrick Star"
+      "en": "Patrick Star",
+      "tags": [
+        "sponge"
+      ]
     },
     {
       "text": "Calamardo",
-      "en": "Squidward"
+      "en": "Squidward",
+      "tags": [
+        "sponge"
+      ]
     },
     {
       "text": "Homero Simpson",
-      "en": "Homer Simpson"
+      "en": "Homer Simpson",
+      "tags": [
+        "simpsons",
+        "adult",
+        "dad"
+      ]
     },
     {
       "text": "Bart Simpson",
-      "en": "Bart Simpson"
+      "en": "Bart Simpson",
+      "tags": [
+        "simpsons"
+      ]
     },
     {
       "text": "Scooby-Doo",
-      "en": "Scooby-Doo"
+      "en": "Scooby-Doo",
+      "tags": [
+        "scooby",
+        "dog"
+      ]
     },
     {
       "text": "Shaggy",
-      "en": "Shaggy"
+      "en": "Shaggy",
+      "tags": [
+        "scooby"
+      ]
     },
     {
       "text": "Bugs Bunny",
-      "en": "Bugs Bunny"
+      "en": "Bugs Bunny",
+      "tags": [
+        "looney"
+      ]
     },
     {
       "text": "Pato Lucas",
-      "en": "Daffy Duck"
+      "en": "Daffy Duck",
+      "tags": [
+        "looney",
+        "bird"
+      ]
     },
     {
       "text": "Correcaminos",
-      "en": "Road Runner"
+      "en": "Road Runner",
+      "tags": [
+        "looney",
+        "bird",
+        "silent"
+      ]
     },
     {
       "text": "El Coyote",
-      "en": "Wile E. Coyote"
+      "en": "Wile E. Coyote",
+      "tags": [
+        "looney",
+        "silent"
+      ]
     },
     {
       "text": "Tom",
-      "en": "Tom"
+      "en": "Tom",
+      "tags": [
+        "tj",
+        "cat",
+        "silent"
+      ]
     },
     {
       "text": "Jerry",
-      "en": "Jerry"
+      "en": "Jerry",
+      "tags": [
+        "tj",
+        "mouse",
+        "silent"
+      ]
     },
     {
       "text": "Mickey Mouse",
-      "en": "Mickey Mouse"
+      "en": "Mickey Mouse",
+      "tags": [
+        "disney",
+        "mouse"
+      ]
     },
     {
       "text": "Pato Donald",
-      "en": "Donald Duck"
+      "en": "Donald Duck",
+      "tags": [
+        "disney",
+        "bird"
+      ]
     },
     {
       "text": "Goofy",
-      "en": "Goofy"
+      "en": "Goofy",
+      "tags": [
+        "disney",
+        "dog"
+      ]
     },
     {
       "text": "Phineas",
-      "en": "Phineas"
+      "en": "Phineas",
+      "tags": [
+        "pf"
+      ]
     },
     {
       "text": "Ferb",
-      "en": "Ferb"
+      "en": "Ferb",
+      "tags": [
+        "pf",
+        "silent"
+      ]
     },
     {
       "text": "Perry el ornitorrinco",
-      "en": "Perry the Platypus"
+      "en": "Perry the Platypus",
+      "tags": [
+        "pf",
+        "silent"
+      ]
     },
     {
       "text": "Finn",
-      "en": "Finn"
+      "en": "Finn",
+      "tags": [
+        "at",
+        "cn"
+      ]
     },
     {
       "text": "Jake",
-      "en": "Jake"
+      "en": "Jake",
+      "tags": [
+        "at",
+        "cn",
+        "dog"
+      ]
     },
     {
       "text": "Mordecai",
-      "en": "Mordecai"
+      "en": "Mordecai",
+      "tags": [
+        "rs",
+        "cn",
+        "bird"
+      ]
     },
     {
       "text": "Rigby",
-      "en": "Rigby"
+      "en": "Rigby",
+      "tags": [
+        "rs",
+        "cn"
+      ]
     },
     {
       "text": "Dexter",
-      "en": "Dexter"
+      "en": "Dexter",
+      "tags": [
+        "cn"
+      ]
     },
     {
       "text": "Johnny Bravo",
-      "en": "Johnny Bravo"
+      "en": "Johnny Bravo",
+      "tags": [
+        "cn"
+      ]
     },
     {
       "text": "Coraje",
-      "en": "Courage"
+      "en": "Courage",
+      "tags": [
+        "cn",
+        "dog"
+      ]
     },
     {
       "text": "Bombón",
-      "en": "Blossom"
+      "en": "Blossom",
+      "tags": [
+        "cn"
+      ]
     },
     {
       "text": "Peter Griffin",
-      "en": "Peter Griffin"
+      "en": "Peter Griffin",
+      "tags": [
+        "adult",
+        "dad"
+      ]
     },
     {
       "text": "Rick",
-      "en": "Rick"
+      "en": "Rick",
+      "tags": [
+        "rm",
+        "adult"
+      ]
     },
     {
       "text": "Morty",
-      "en": "Morty"
+      "en": "Morty",
+      "tags": [
+        "rm",
+        "adult"
+      ]
     },
     {
       "text": "Gumball",
-      "en": "Gumball"
+      "en": "Gumball",
+      "tags": [
+        "cn",
+        "cat"
+      ]
     },
     {
       "text": "Garfield",
-      "en": "Garfield"
+      "en": "Garfield",
+      "tags": [
+        "cat"
+      ]
     },
     {
       "text": "La Pantera Rosa",
-      "en": "The Pink Panther"
+      "en": "The Pink Panther",
+      "tags": [
+        "cat",
+        "silent"
+      ]
     },
     {
       "text": "Pedro Picapiedra",
-      "en": "Fred Flintstone"
+      "en": "Fred Flintstone",
+      "tags": [
+        "dad"
+      ]
     },
     {
       "text": "Don Gato",
-      "en": "Top Cat"
+      "en": "Top Cat",
+      "tags": [
+        "cat"
+      ]
     }
   ]
 }

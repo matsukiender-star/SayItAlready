@@ -20,6 +20,9 @@ enum class ControlMode(val id: String, private val labelEs: String, private val 
     }
 }
 
+/** Opciones de tiempo por ronda del modo de personajes (0 = sin tiempo). */
+val DUEL_MINUTES = listOf(0, 5, 10, 20)
+
 /** Ajustes de js/services/storage/settings.js, con los mismos valores por defecto. */
 data class Settings(
     val soundEnabled: Boolean = true,
@@ -39,6 +42,8 @@ data class Settings(
     /** Nombres de los dos que adivinan en el modo de personajes. */
     val duelLeft: String = "",
     val duelRight: String = "",
+    /** Modo de personajes: minutos por ronda; 0 = sin tiempo (por defecto). */
+    val duelMinutes: Int = 0,
 )
 
 /**
@@ -78,6 +83,7 @@ class Store(context: Context) {
                     sharerName = s.optString("sharerName").take(30),
                     duelLeft = s.optString("duelLeft").take(16),
                     duelRight = s.optString("duelRight").take(16),
+                    duelMinutes = s.optInt("duelMinutes", 0).takeIf { it in DUEL_MINUTES } ?: 0,
                 )
                 val favs = o.optJSONArray("favoritos") ?: JSONArray()
                 favorites = List(favs.length()) { favs.getString(it) }.toSet()
@@ -138,7 +144,8 @@ class Store(context: Context) {
                     .put("language", s.language)
                     .put("sharerName", s.sharerName)
                     .put("duelLeft", s.duelLeft)
-                    .put("duelRight", s.duelRight),
+                    .put("duelRight", s.duelRight)
+                    .put("duelMinutes", s.duelMinutes),
             )
             .put("favoritos", JSONArray(favorites.sorted()))
             .put("historial", JSONObject(history))

@@ -56,8 +56,9 @@ private sealed interface Screen {
     data class Game(val deck: Deck, val difficulty: Int, val mode: ControlMode, val round: Int) : Screen
     data class Summary(val deck: Deck, val difficulty: Int, val mode: ControlMode, val results: List<PlayedWord>) : Screen
     /** Modo de personajes (3.3.0): partida y resumen. */
-    data class Duel(val theme: Deck, val left: String, val right: String, val round: Int) : Screen
-    data class DuelSummary(val theme: Deck, val left: String, val right: String, val result: DuelResult) : Screen
+    /** [theme] null = Sorpresa: cada ronda sale de un tema distinto. */
+    data class Duel(val theme: Deck?, val left: String, val right: String, val round: Int) : Screen
+    data class DuelSummary(val theme: Deck?, val left: String, val right: String, val result: DuelResult) : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -120,12 +121,18 @@ private fun DiloYaApp(
     val inGame = screen is Screen.Game || screen is Screen.Duel
     val context = LocalContext.current
 
-    // Partida: horizontal, pantalla encendida y sin barras (lockLandscape, keepAwake, setImmersive).
+    // Partida: pantalla encendida y sin barras (keepAwake, setImmersive). El modo
+    // clásico va en horizontal (lockLandscape); el de personajes, en vertical,
+    // porque el celular pasa de mano en mano.
+    val landscape = screen is Screen.Game
     val activity = context as? Activity
-    DisposableEffect(inGame) {
+    DisposableEffect(inGame, landscape) {
         val window = activity?.window
-        activity?.requestedOrientation =
-            if (inGame) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        activity?.requestedOrientation = when {
+            landscape -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            inGame -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            else -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
         if (window != null) {
             val bars = WindowCompat.getInsetsController(window, window.decorView)
             if (inGame) {
@@ -179,7 +186,8 @@ private fun DiloYaApp(
                     onHome = { screen = Screen.Home },
                 )
                 is Screen.Duel -> DuelScreen(
-                    theme = current.theme,
+                    themes = current.theme?.let { listOf(it) } ?: themes,
+                    surprise = current.theme == null,
                     leftName = current.left,
                     rightName = current.right,
                     settings = store.settings,

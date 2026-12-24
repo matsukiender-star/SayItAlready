@@ -6,134 +6,324 @@
   "description_en": "The most famous bad guys from movies, cartoons and games.",
   "icon": "😈",
   "background": "linear-gradient(135deg, #6a1b9a, #212121)",
+  "tags": {
+    "marvel": {
+      "es": "Son de Marvel",
+      "en": "From Marvel"
+    },
+    "dc": {
+      "es": "Son de DC",
+      "en": "From DC"
+    },
+    "spider": {
+      "es": "Pelean contra el Hombre Araña",
+      "en": "Spider-Man villains"
+    },
+    "starwars": {
+      "es": "Salen en Star Wars",
+      "en": "From Star Wars"
+    },
+    "disney": {
+      "es": "Son de Disney",
+      "en": "Disney villains"
+    },
+    "games": {
+      "es": "Salen en videojuegos",
+      "en": "From video games"
+    },
+    "horror": {
+      "es": "Son de terror",
+      "en": "Horror villains"
+    },
+    "cartoon": {
+      "es": "Son de caricatura",
+      "en": "Cartoon villains"
+    },
+    "magic": {
+      "es": "Usan magia",
+      "en": "They use magic"
+    },
+    "science": {
+      "es": "Son científicos o inventores",
+      "en": "Scientists or inventors"
+    },
+    "bald": {
+      "es": "Son calvos",
+      "en": "They're bald"
+    },
+    "darklord": {
+      "es": "Son señores oscuros",
+      "en": "Dark lords"
+    },
+    "universe": {
+      "es": "Quieren dominar el universo",
+      "en": "They want to rule the universe"
+    },
+    "movie": {
+      "es": "Salen en películas con actores",
+      "en": "From live-action movies"
+    }
+  },
   "characters": [
     {
       "text": "Guasón",
-      "en": "The Joker"
+      "en": "The Joker",
+      "tags": [
+        "dc",
+        "movie"
+      ]
     },
     {
       "text": "Thanos",
-      "en": "Thanos"
+      "en": "Thanos",
+      "tags": [
+        "marvel",
+        "bald",
+        "universe",
+        "movie"
+      ]
     },
     {
       "text": "Darth Vader",
-      "en": "Darth Vader"
+      "en": "Darth Vader",
+      "tags": [
+        "starwars",
+        "darklord",
+        "movie",
+        "universe"
+      ]
     },
     {
       "text": "Voldemort",
-      "en": "Voldemort"
+      "en": "Voldemort",
+      "tags": [
+        "magic",
+        "bald",
+        "darklord",
+        "movie"
+      ]
     },
     {
       "text": "Loki",
-      "en": "Loki"
+      "en": "Loki",
+      "tags": [
+        "marvel",
+        "magic",
+        "movie"
+      ]
     },
     {
       "text": "Lex Luthor",
-      "en": "Lex Luthor"
+      "en": "Lex Luthor",
+      "tags": [
+        "dc",
+        "bald",
+        "science"
+      ]
     },
     {
       "text": "Magneto",
-      "en": "Magneto"
+      "en": "Magneto",
+      "tags": [
+        "marvel"
+      ]
     },
     {
       "text": "Duende Verde",
-      "en": "Green Goblin"
+      "en": "Green Goblin",
+      "tags": [
+        "marvel",
+        "spider",
+        "science"
+      ]
     },
     {
       "text": "Venom",
-      "en": "Venom"
+      "en": "Venom",
+      "tags": [
+        "marvel",
+        "spider"
+      ]
     },
     {
       "text": "Úrsula",
-      "en": "Ursula"
+      "en": "Ursula",
+      "tags": [
+        "disney",
+        "magic"
+      ]
     },
     {
       "text": "Maléfica",
-      "en": "Maleficent"
+      "en": "Maleficent",
+      "tags": [
+        "disney",
+        "magic"
+      ]
     },
     {
       "text": "Scar",
-      "en": "Scar"
+      "en": "Scar",
+      "tags": [
+        "disney"
+      ]
     },
     {
       "text": "Jafar",
-      "en": "Jafar"
+      "en": "Jafar",
+      "tags": [
+        "disney",
+        "magic"
+      ]
     },
     {
       "text": "Hades",
-      "en": "Hades"
+      "en": "Hades",
+      "tags": [
+        "disney",
+        "magic"
+      ]
     },
     {
       "text": "Cruella de Vil",
-      "en": "Cruella de Vil"
+      "en": "Cruella de Vil",
+      "tags": [
+        "disney"
+      ]
     },
     {
       "text": "Bowser",
-      "en": "Bowser"
+      "en": "Bowser",
+      "tags": [
+        "games"
+      ]
     },
     {
       "text": "Ganondorf",
-      "en": "Ganondorf"
+      "en": "Ganondorf",
+      "tags": [
+        "games",
+        "magic",
+        "darklord"
+      ]
     },
     {
       "text": "Freezer",
-      "en": "Frieza"
+      "en": "Frieza",
+      "tags": [
+        "universe"
+      ]
     },
     {
       "text": "Doofenshmirtz",
-      "en": "Doofenshmirtz"
+      "en": "Doofenshmirtz",
+      "tags": [
+        "cartoon",
+        "science"
+      ]
     },
     {
       "text": "Plankton",
-      "en": "Plankton"
+      "en": "Plankton",
+      "tags": [
+        "cartoon",
+        "science"
+      ]
     },
     {
       "text": "Gru",
-      "en": "Gru"
+      "en": "Gru",
+      "tags": [
+        "cartoon",
+        "science",
+        "bald"
+      ]
     },
     {
       "text": "Megamente",
-      "en": "Megamind"
+      "en": "Megamind",
+      "tags": [
+        "cartoon",
+        "science",
+        "bald"
+      ]
     },
     {
       "text": "Sauron",
-      "en": "Sauron"
+      "en": "Sauron",
+      "tags": [
+        "magic",
+        "darklord"
+      ]
     },
     {
       "text": "Pennywise",
-      "en": "Pennywise"
+      "en": "Pennywise",
+      "tags": [
+        "horror",
+        "movie"
+      ]
     },
     {
       "text": "Chucky",
-      "en": "Chucky"
+      "en": "Chucky",
+      "tags": [
+        "horror",
+        "movie"
+      ]
     },
     {
       "text": "Capitán Garfio",
-      "en": "Captain Hook"
+      "en": "Captain Hook",
+      "tags": [
+        "disney"
+      ]
     },
     {
       "text": "Reina de Corazones",
-      "en": "Queen of Hearts"
+      "en": "Queen of Hearts",
+      "tags": [
+        "disney"
+      ]
     },
     {
       "text": "Mojo Jojo",
-      "en": "Mojo Jojo"
+      "en": "Mojo Jojo",
+      "tags": [
+        "cartoon",
+        "science"
+      ]
     },
     {
       "text": "Agente Smith",
-      "en": "Agent Smith"
+      "en": "Agent Smith",
+      "tags": [
+        "movie"
+      ]
     },
     {
       "text": "Kylo Ren",
-      "en": "Kylo Ren"
+      "en": "Kylo Ren",
+      "tags": [
+        "starwars",
+        "movie"
+      ]
     },
     {
       "text": "Bane",
-      "en": "Bane"
+      "en": "Bane",
+      "tags": [
+        "dc",
+        "movie"
+      ]
     },
     {
       "text": "Gargamel",
-      "en": "Gargamel"
+      "en": "Gargamel",
+      "tags": [
+        "cartoon",
+        "magic"
+      ]
     }
   ]
 }

@@ -74,7 +74,8 @@ fun HomeScreen(
     previewReceived: DeckCode.Received? = null,
     /** Temas del modo de personajes y cómo empezar una partida. */
     themes: List<Deck> = emptyList(),
-    onDuel: (Deck, String, String) -> Unit = { _, _, _ -> },
+    /** Modo de personajes: el tema (null = Sorpresa) y los dos nombres. */
+    onDuel: (Deck?, String, String) -> Unit = { _, _, _ -> },
     /** Menú de modos o lista de mazos; la actividad lo guarda para volver al mismo lugar tras jugar. */
     section: String? = null,
     onSection: (String) -> Unit = {},
@@ -120,6 +121,7 @@ fun HomeScreen(
     val current = section ?: localSection
     var duelLeft by remember { mutableStateOf(store.settings.duelLeft) }
     var duelRight by remember { mutableStateOf(store.settings.duelRight) }
+    var duelMinutes by remember { mutableStateOf(store.settings.duelMinutes) }
     var rolls by remember { mutableIntStateOf(0) }
     // Cada «render» de la web: la lista se arma de nuevo y las tarjetas entran.
     var renderAt by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -203,7 +205,7 @@ fun HomeScreen(
                         full("mode-duel") {
                             ModeCard(
                                 "🎭", t("Modo personajes", "Character mode"),
-                                t("Tú das las pistas y dos adivinan a la vez", "You give clues while two guess at once"),
+                                t("Dos jugadores: adivina el personaje del otro", "Two players: guess each other's character"),
                                 t("${themes.size} temas", "${themes.size} themes"),
                                 listOf(Color(0xFFFF3D7F), Color(0xFF7C5CFF), Color(0xFF29B6F6)),
                                 onClick = { duelOpen = true },
@@ -382,10 +384,12 @@ fun HomeScreen(
         themes = themes,
         leftName = duelLeft,
         rightName = duelRight,
+        minutes = duelMinutes,
         onNames = { l, r -> duelLeft = l; duelRight = r },
+        onMinutes = { duelMinutes = it },
         onDismiss = { duelOpen = false },
         onStart = { theme ->
-            store.updateSettings { it.copy(duelLeft = duelLeft.trim(), duelRight = duelRight.trim()) }
+            store.updateSettings { it.copy(duelLeft = duelLeft.trim(), duelRight = duelRight.trim(), duelMinutes = duelMinutes) }
             duelOpen = false
             onDuel(theme, duelLeft.trim(), duelRight.trim())
         },

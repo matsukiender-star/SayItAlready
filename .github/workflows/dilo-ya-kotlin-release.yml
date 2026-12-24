@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 3.3.0-rc1
+  VERSION: 3.3.0-rc2
 
 jobs:
   release:
@@ -103,7 +103,7 @@ jobs:
 
             ### Qué hay de nuevo
             - **Menú de modos:** al abrir la app eliges entre Modo clásico, Modo personajes y Mis mazos.
-            - **Modo personajes:** tú das las pistas con el celular en horizontal y dos amigos adivinan a la vez, cada quien su personaje del mismo tema: anime, superhéroes, villanos, caricaturas o doctores. Quien adivina primero gana el punto, y al final sale quién ganó.
+            - **Modo personajes, para dos:** cada quien tiene un personaje secreto y se hacen preguntas de sí o no hasta adivinar el del otro, como Adivina Quién pero sin tablero. Los dos personajes tienen algo en común (por ejemplo «Salen en Naruto») y la app lo dice como pista. Cada uno ve el suyo a solas manteniendo presionada la tarjeta, pica «¡Ya sé!» cuando cree saber y el otro confirma. Dos intentos por ronda, al mejor de 3, sin tiempo o con 5, 10 o 20 minutos. Temas: anime, superhéroes, villanos, caricaturas, doctores o Sorpresa (uno distinto cada ronda).
             - **Comparte tus mazos:** en el editor, la pestaña Compartir trae el código QR del mazo, «Copiar código» y «Enviar archivo» (.diloya) para WhatsApp, Telegram o Quick Share. Si pones tu nombre, a quien lo reciba le sale «Compartido por» y tu nombre.
             - **Recibe mazos:** en Mis mazos, «Recibir mazo» escanea el QR con la cámara sin salir de la app, abre el archivo o pega el código. El mazo llega con su animación y te pregunta si lo agregas; si ya tienes uno con el mismo nombre, lo reemplazas o guardas una copia.
             - Todo funciona sin internet. La cámara solo se pide la primera vez que tocas «Escanear QR».

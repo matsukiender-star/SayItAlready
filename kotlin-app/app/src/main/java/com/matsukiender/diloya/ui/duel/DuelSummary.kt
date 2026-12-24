@@ -49,12 +49,13 @@ import com.matsukiender.diloya.ui.Motion
 import com.matsukiender.diloya.ui.rise
 
 /**
- * Resumen del modo de personajes: quién ganó (o empate), los puntos de
- * cada quien y cada pareja que salió con quién la adivinó.
+ * Resumen del modo de personajes: quién ganó la partida (o empate), las
+ * rondas de cada quien y cada pareja que salió, con lo que tenían en común
+ * y quién la ganó. [theme] es null si jugaron con «Sorpresa».
  */
 @Composable
 fun DuelSummaryScreen(
-    theme: Deck,
+    theme: Deck?,
     leftName: String,
     rightName: String,
     result: DuelResult,
@@ -79,14 +80,17 @@ fun DuelSummaryScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                "${theme.icon} ${theme.title}", style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White,
-                modifier = Modifier.rise(Unit).clip(Pill).background(deckBrush(theme)).padding(horizontal = 16.dp, vertical = 7.dp),
+                if (theme != null) "${theme.icon} ${theme.title}" else t("🎲 Sorpresa", "🎲 Surprise"),
+                style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White,
+                modifier = Modifier.rise(Unit).clip(Pill)
+                    .background(if (theme != null) deckBrush(theme) else Brush.linearGradient(listOf(DiloColors.Brand3, RightColor)))
+                    .padding(horizontal = 16.dp, vertical = 7.dp),
             )
             Text(
                 when (winner) {
                     Side.LEFT -> t("🏆 ¡Ganó $left!", "🏆 $left wins!")
                     Side.RIGHT -> t("🏆 ¡Ganó $right!", "🏆 $right wins!")
-                    null -> if (result.left == 0) t("😅 Nadie adivinó esta vez", "😅 Nobody guessed this time") else t("🤝 ¡Empate!", "🤝 It's a tie!")
+                    null -> if (result.left == 0) t("⏱ Nadie ganó esta vez", "⏱ Nobody won this time") else t("🤝 ¡Empate!", "🤝 It's a tie!")
                 },
                 style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold, fontSize = 30.sp, color = DiloColors.Text,
                 textAlign = TextAlign.Center, modifier = Modifier.enterOnce(Unit, 600, Motion.EaseSpring, 120, fromScale = 0.7f),
@@ -100,7 +104,7 @@ fun DuelSummaryScreen(
                 DiloButton(t("🔄 Revancha", "🔄 Rematch"), onClick = onRematch)
             }
             if (result.pairs.isNotEmpty()) {
-                SectionLabel(t("Parejas de la ronda", "Pairs this round"), Modifier.fillMaxWidth())
+                SectionLabel(t("Rondas", "Rounds"), Modifier.fillMaxWidth())
                 result.pairs.forEachIndexed { i, p -> PairRow(p, left, right, Modifier.rise(p, 260 + i * 40)) }
             }
         }
@@ -120,31 +124,38 @@ private fun ScoreCard(name: String, score: Int, color: Color, won: Boolean, modi
     ) {
         FitText((if (won) "👑 " else "") + name, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = DiloColors.Text)
         Text("$score", style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold, fontSize = 48.sp, color = Color.White)
-        Text(if (score == 1) t("punto", "point") else t("puntos", "points"), style = BodyStyle, fontSize = 13.sp, color = DiloColors.TextMuted)
+        Text(if (score == 1) t("ronda", "round") else t("rondas", "rounds"), style = BodyStyle, fontSize = 13.sp, color = DiloColors.TextMuted)
     }
 }
 
 @Composable
 private fun PairRow(pair: DuelPair, left: String, right: String, modifier: Modifier) {
     val shape = RoundedCornerShape(DiloShapes.RadiusSm)
-    Row(
+    Column(
         modifier.fillMaxWidth().clip(shape).background(DiloColors.Surface).border(1.dp, DiloColors.Stroke, shape)
             .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Name(pair.left.shown, LeftColor, pair.winner == Side.LEFT, Modifier.weight(1f))
-        Text("vs", style = BodyStyle, fontSize = 12.sp, color = DiloColors.TextDim)
-        Name(pair.right.shown, RightColor, pair.winner == Side.RIGHT, Modifier.weight(1f), TextAlign.End)
-        val (label, color) = when (pair.winner) {
-            Side.LEFT -> left to LeftColor
-            Side.RIGHT -> right to RightColor
-            null -> t("Pasaron", "Skipped") to DiloColors.Skip
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Name(pair.left.shown, LeftColor, pair.winner == Side.LEFT, Modifier.weight(1f))
+            Text("vs", style = BodyStyle, fontSize = 12.sp, color = DiloColors.TextDim)
+            Name(pair.right.shown, RightColor, pair.winner == Side.RIGHT, Modifier.weight(1f), TextAlign.End)
         }
-        Text(
-            label, style = BodyStyle, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1,
-            modifier = Modifier.widthIn(max = 96.dp).clip(Pill).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                "${pair.theme.icon} " + (pair.common?.shown ?: pair.theme.title), style = BodyStyle, fontSize = 12.sp,
+                color = DiloColors.TextDim, maxLines = 1, modifier = Modifier.weight(1f),
+            )
+            val (label, color) = when (pair.winner) {
+                Side.LEFT -> left to LeftColor
+                Side.RIGHT -> right to RightColor
+                null -> t("Tiempo", "Time") to DiloColors.Skip
+            }
+            Text(
+                label, style = BodyStyle, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = color, maxLines = 1,
+                modifier = Modifier.widthIn(max = 110.dp).clip(Pill).background(color.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
+            )
+        }
     }
 }
 

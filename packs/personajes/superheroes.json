@@ -6,134 +6,338 @@
   "description_en": "Comic and movie heroes, one for each player.",
   "icon": "🦸",
   "background": "linear-gradient(135deg, #1e88e5, #e53935)",
+  "tags": {
+    "marvel": {
+      "es": "Son de Marvel",
+      "en": "From Marvel"
+    },
+    "dc": {
+      "es": "Son de DC",
+      "en": "From DC"
+    },
+    "avengers": {
+      "es": "Son Vengadores",
+      "en": "They're Avengers"
+    },
+    "league": {
+      "es": "Son de la Liga de la Justicia",
+      "en": "Justice League members"
+    },
+    "xmen": {
+      "es": "Son X-Men",
+      "en": "They're X-Men"
+    },
+    "bat": {
+      "es": "Son de la familia de Batman",
+      "en": "Batman's family"
+    },
+    "spider": {
+      "es": "Son hombres araña",
+      "en": "Spider heroes"
+    },
+    "gotg": {
+      "es": "Son Guardianes de la Galaxia",
+      "en": "Guardians of the Galaxy"
+    },
+    "incredibles": {
+      "es": "Salen en Los Increíbles",
+      "en": "From The Incredibles"
+    },
+    "nopowers": {
+      "es": "No tienen superpoderes",
+      "en": "No superpowers"
+    },
+    "women": {
+      "es": "Son mujeres",
+      "en": "They're women"
+    },
+    "fly": {
+      "es": "Pueden volar",
+      "en": "They can fly"
+    },
+    "funny": {
+      "es": "Son los chistosos",
+      "en": "The funny ones"
+    }
+  },
   "characters": [
     {
       "text": "Hombre Araña",
-      "en": "Spider-Man"
+      "en": "Spider-Man",
+      "tags": [
+        "marvel",
+        "avengers",
+        "spider"
+      ]
     },
     {
       "text": "Batman",
-      "en": "Batman"
+      "en": "Batman",
+      "tags": [
+        "dc",
+        "league",
+        "bat",
+        "nopowers"
+      ]
     },
     {
       "text": "Superman",
-      "en": "Superman"
+      "en": "Superman",
+      "tags": [
+        "dc",
+        "league",
+        "fly"
+      ]
     },
     {
       "text": "Mujer Maravilla",
-      "en": "Wonder Woman"
+      "en": "Wonder Woman",
+      "tags": [
+        "dc",
+        "league",
+        "women"
+      ]
     },
     {
       "text": "Iron Man",
-      "en": "Iron Man"
+      "en": "Iron Man",
+      "tags": [
+        "marvel",
+        "avengers",
+        "nopowers",
+        "fly"
+      ]
     },
     {
       "text": "Capitán América",
-      "en": "Captain America"
+      "en": "Captain America",
+      "tags": [
+        "marvel",
+        "avengers"
+      ]
     },
     {
       "text": "Thor",
-      "en": "Thor"
+      "en": "Thor",
+      "tags": [
+        "marvel",
+        "avengers",
+        "fly"
+      ]
     },
     {
       "text": "Hulk",
-      "en": "Hulk"
+      "en": "Hulk",
+      "tags": [
+        "marvel",
+        "avengers"
+      ]
     },
     {
       "text": "Viuda Negra",
-      "en": "Black Widow"
+      "en": "Black Widow",
+      "tags": [
+        "marvel",
+        "avengers",
+        "nopowers",
+        "women"
+      ]
     },
     {
       "text": "Pantera Negra",
-      "en": "Black Panther"
+      "en": "Black Panther",
+      "tags": [
+        "marvel",
+        "avengers"
+      ]
     },
     {
       "text": "Flash",
-      "en": "The Flash"
+      "en": "The Flash",
+      "tags": [
+        "dc",
+        "league"
+      ]
     },
     {
       "text": "Aquaman",
-      "en": "Aquaman"
+      "en": "Aquaman",
+      "tags": [
+        "dc",
+        "league"
+      ]
     },
     {
       "text": "Linterna Verde",
-      "en": "Green Lantern"
+      "en": "Green Lantern",
+      "tags": [
+        "dc",
+        "league",
+        "fly"
+      ]
     },
     {
       "text": "Wolverine",
-      "en": "Wolverine"
+      "en": "Wolverine",
+      "tags": [
+        "marvel",
+        "xmen"
+      ]
     },
     {
       "text": "Deadpool",
-      "en": "Deadpool"
+      "en": "Deadpool",
+      "tags": [
+        "marvel",
+        "funny"
+      ]
     },
     {
       "text": "Doctor Strange",
-      "en": "Doctor Strange"
+      "en": "Doctor Strange",
+      "tags": [
+        "marvel",
+        "avengers"
+      ]
     },
     {
       "text": "Hombre Hormiga",
-      "en": "Ant-Man"
+      "en": "Ant-Man",
+      "tags": [
+        "marvel",
+        "avengers",
+        "funny"
+      ]
     },
     {
       "text": "Capitana Marvel",
-      "en": "Captain Marvel"
+      "en": "Captain Marvel",
+      "tags": [
+        "marvel",
+        "avengers",
+        "women",
+        "fly"
+      ]
     },
     {
       "text": "Robin",
-      "en": "Robin"
+      "en": "Robin",
+      "tags": [
+        "dc",
+        "bat",
+        "nopowers"
+      ]
     },
     {
       "text": "Batichica",
-      "en": "Batgirl"
+      "en": "Batgirl",
+      "tags": [
+        "dc",
+        "bat",
+        "nopowers",
+        "women"
+      ]
     },
     {
       "text": "Ojo de Halcón",
-      "en": "Hawkeye"
+      "en": "Hawkeye",
+      "tags": [
+        "marvel",
+        "avengers",
+        "nopowers"
+      ]
     },
     {
       "text": "Bruja Escarlata",
-      "en": "Scarlet Witch"
+      "en": "Scarlet Witch",
+      "tags": [
+        "marvel",
+        "avengers",
+        "women",
+        "fly"
+      ]
     },
     {
       "text": "Groot",
-      "en": "Groot"
+      "en": "Groot",
+      "tags": [
+        "marvel",
+        "gotg"
+      ]
     },
     {
       "text": "Star-Lord",
-      "en": "Star-Lord"
+      "en": "Star-Lord",
+      "tags": [
+        "marvel",
+        "gotg",
+        "nopowers",
+        "funny"
+      ]
     },
     {
       "text": "El Chapulín Colorado",
-      "en": "El Chapulín Colorado"
+      "en": "El Chapulín Colorado",
+      "tags": [
+        "funny"
+      ]
     },
     {
       "text": "Mr. Increíble",
-      "en": "Mr. Incredible"
+      "en": "Mr. Incredible",
+      "tags": [
+        "incredibles"
+      ]
     },
     {
       "text": "Elastigirl",
-      "en": "Elastigirl"
+      "en": "Elastigirl",
+      "tags": [
+        "incredibles",
+        "women"
+      ]
     },
     {
       "text": "Frozono",
-      "en": "Frozone"
+      "en": "Frozone",
+      "tags": [
+        "incredibles"
+      ]
     },
     {
       "text": "Shazam",
-      "en": "Shazam"
+      "en": "Shazam",
+      "tags": [
+        "dc",
+        "fly",
+        "funny"
+      ]
     },
     {
       "text": "Miles Morales",
-      "en": "Miles Morales"
+      "en": "Miles Morales",
+      "tags": [
+        "marvel",
+        "spider"
+      ]
     },
     {
       "text": "Cíclope",
-      "en": "Cyclops"
+      "en": "Cyclops",
+      "tags": [
+        "marvel",
+        "xmen"
+      ]
     },
     {
       "text": "Tormenta",
-      "en": "Storm"
+      "en": "Storm",
+      "tags": [
+        "marvel",
+        "xmen",
+        "women",
+        "fly"
+      ]
     }
   ]
 }

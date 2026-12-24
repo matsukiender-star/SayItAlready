@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.matsukiender.diloya.data.DUEL_MINUTES
 import com.matsukiender.diloya.data.Deck
 import com.matsukiender.diloya.i18n.t
 import com.matsukiender.diloya.ui.BodyStyle
@@ -38,6 +39,7 @@ import com.matsukiender.diloya.ui.DiloColors
 import com.matsukiender.diloya.ui.DiloShapes
 import com.matsukiender.diloya.ui.FitText
 import com.matsukiender.diloya.ui.Fredoka
+import com.matsukiender.diloya.ui.Segmented
 import com.matsukiender.diloya.ui.deckBrush
 import com.matsukiender.diloya.ui.home.Field
 import com.matsukiender.diloya.ui.home.FieldLabel
@@ -48,9 +50,13 @@ import com.matsukiender.diloya.ui.rise
 val LeftColor = Color(0xFFFF3D7F)
 val RightColor = Color(0xFF29B6F6)
 
+/** El tema «Sorpresa»: cada ronda sale de un tema distinto. */
+private const val SURPRISE = "__sorpresa"
+
 /**
- * Antes de jugar el modo de personajes: cómo se juega en tres líneas,
- * el tema y los nombres de los dos que adivinan (se guardan para la próxima).
+ * Antes de jugar el modo de personajes: cómo se juega en tres líneas, el
+ * tema (o «Sorpresa»), los nombres de los dos jugadores y si la ronda tiene
+ * tiempo. Nombres y tiempo se guardan para la próxima.
  */
 @Composable
 fun DuelSetupDialog(
@@ -58,12 +64,21 @@ fun DuelSetupDialog(
     themes: List<Deck>,
     leftName: String,
     rightName: String,
+    minutes: Int,
     onNames: (String, String) -> Unit,
+    onMinutes: (Int) -> Unit,
     onDismiss: () -> Unit,
-    onStart: (Deck) -> Unit,
+    /** null = Sorpresa. */
+    onStart: (Deck?) -> Unit,
 ) {
     DialogLayer(visible && themes.isNotEmpty(), onDismiss) {
         var picked by remember { mutableStateOf(themes.firstOrNull()?.id) }
+        val surprise = remember(themes) {
+            Deck(
+                id = SURPRISE, name = "Sorpresa", description = "", icon = "🎲", category = "",
+                colorA = 0xFF7C5CFFL, colorB = 0xFF29B6F6L, words = emptyList(), nameEn = "Surprise",
+            )
+        }
         Box(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth()) {
                 Text(
@@ -71,12 +86,12 @@ fun DuelSetupDialog(
                     fontWeight = FontWeight.Bold, fontSize = 25.6.sp, color = DiloColors.Text,
                     modifier = Modifier.padding(end = 40.dp, bottom = 8.dp),
                 )
-                Rule("1", t("Tú das las pistas y ves dos personajes, uno para cada jugador.", "You give the clues and see two characters, one per player."), 0)
-                Rule("2", t("Los dos adivinan a la vez. Tú no los dejas ver la pantalla.", "Both guess at the same time. Don't let them see the screen."), 1)
-                Rule("3", t("Toca «¡Lo adivinó!» en la mitad del que acierte primero: gana el punto y salen otros dos.", "Tap “Got it!” on the half of whoever guesses first: they score and two new ones come up."), 2)
+                Rule("1", t("Cada quien tiene un personaje secreto. La app se lo enseña a cada uno sin que el otro vea.", "Each of you gets a secret character. The app shows it to each one without the other seeing."), 0)
+                Rule("2", t("Los dos personajes tienen algo en común. Háganse preguntas de sí o no para adivinar el del otro.", "Both characters have something in common. Ask yes-or-no questions to guess the other's."), 1)
+                Rule("3", t("¿Ya sabes? Pica «¡Ya sé!» y di el nombre. Tienes 2 intentos por ronda; gana quien gane 2 de 3.", "Know it? Tap “I know!” and say the name. You get 2 tries per round; first to win 2 of 3 wins."), 2)
 
                 FieldLabel(t("Tema", "Theme"))
-                themes.chunked(2).forEachIndexed { row, pair ->
+                (themes + surprise).chunked(2).forEachIndexed { row, pair ->
                     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         pair.forEachIndexed { i, theme ->
                             ThemeTile(theme, theme.id == picked, Modifier.weight(1f).rise(theme.id, (row * 2 + i) * 50)) { picked = theme.id }
@@ -85,20 +100,27 @@ fun DuelSetupDialog(
                     }
                 }
 
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Column(Modifier.weight(1f)) {
-                        FieldLabel(t("Izquierda", "Left"))
-                        Field(leftName, { if (it.length <= 16) onNames(it, rightName) }, t("Jugador 1", "Player 1"))
+                        FieldLabel(t("Jugador 1", "Player 1"))
+                        Field(leftName, { if (it.length <= 16) onNames(it, rightName) }, t("Nombre", "Name"))
                         Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(LeftColor))
                     }
                     Column(Modifier.weight(1f)) {
-                        FieldLabel(t("Derecha", "Right"))
-                        Field(rightName, { if (it.length <= 16) onNames(leftName, it) }, t("Jugador 2", "Player 2"))
+                        FieldLabel(t("Jugador 2", "Player 2"))
+                        Field(rightName, { if (it.length <= 16) onNames(leftName, it) }, t("Nombre", "Name"))
                         Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(RightColor))
                     }
                 }
+                Column(Modifier.padding(top = 14.dp, bottom = 16.dp)) {
+                    FieldLabel(t("Tiempo por ronda", "Time per round"))
+                    Segmented(
+                        DUEL_MINUTES.map { m -> m to if (m == 0) t("Sin tiempo", "No limit") else "$m min" },
+                        minutes, onMinutes,
+                    )
+                }
                 DiloButton(t("¡Jugar!", "Play!"), xl = true) {
-                    themes.firstOrNull { it.id == picked }?.let(onStart)
+                    if (picked == SURPRISE) onStart(null) else themes.firstOrNull { it.id == picked }?.let(onStart)
                 }
             }
             CloseButton(onDismiss, Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-12).dp))
@@ -135,6 +157,9 @@ private fun ThemeTile(theme: Deck, selected: Boolean, modifier: Modifier, onClic
             if (selected) Text("✓", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = Color.White)
         }
         FitText(theme.title, style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
-        Text(t("${theme.words.size} personajes", "${theme.words.size} characters"), style = BodyStyle, fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f))
+        Text(
+            if (theme.id == SURPRISE) t("Un tema por ronda", "A theme per round") else t("${theme.words.size} personajes", "${theme.words.size} characters"),
+            style = BodyStyle, fontSize = 12.sp, color = Color.White.copy(alpha = 0.85f),
+        )
     }
 }

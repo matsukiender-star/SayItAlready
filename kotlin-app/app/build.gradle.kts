@@ -11,8 +11,8 @@ android {
         applicationId = "com.matsukiender.diloya"
         minSdk = 24
         targetSdk = 35
-        versionCode = 330
-        versionName = "3.3.0-rc1"
+        versionCode = 331
+        versionName = "3.3.0-rc2"
     }
     // Llave privada de Dilo Ya (plan 3.2, punto 8). Solo existe en los secrets de
     // GitHub y en el respaldo de Matsuki; aquí solo se leen variables de entorno.

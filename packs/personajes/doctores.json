@@ -6,134 +6,305 @@
   "description_en": "Doctors from TV, movies, cartoons and games.",
   "icon": "🩺",
   "background": "linear-gradient(135deg, #00bfa5, #1565c0)",
+  "tags": {
+    "marvel": {
+      "es": "Son de Marvel",
+      "en": "From Marvel"
+    },
+    "dc": {
+      "es": "Son de DC",
+      "en": "From DC"
+    },
+    "tv": {
+      "es": "Salen en series de hospital",
+      "en": "From hospital TV shows"
+    },
+    "simpsons": {
+      "es": "Salen en Los Simpson",
+      "en": "From The Simpsons"
+    },
+    "games": {
+      "es": "Salen en videojuegos",
+      "en": "From video games"
+    },
+    "villain": {
+      "es": "Son villanos",
+      "en": "They're villains"
+    },
+    "science": {
+      "es": "Son científicos",
+      "en": "They're scientists"
+    },
+    "mx": {
+      "es": "Son mexicanos",
+      "en": "From Mexico"
+    },
+    "books": {
+      "es": "Salieron de un libro",
+      "en": "From books"
+    },
+    "cartoon": {
+      "es": "Son de caricatura",
+      "en": "From cartoons"
+    },
+    "time": {
+      "es": "Viajan en el tiempo",
+      "en": "Time travelers"
+    },
+    "women": {
+      "es": "Son doctoras",
+      "en": "Women doctors"
+    }
+  },
   "characters": [
     {
       "text": "Dr. Simi",
-      "en": "Dr. Simi"
+      "en": "Dr. Simi",
+      "tags": [
+        "mx"
+      ]
     },
     {
       "text": "Dr. House",
-      "en": "Dr. House"
+      "en": "Dr. House",
+      "tags": [
+        "tv"
+      ]
     },
     {
       "text": "Doctor Strange",
-      "en": "Doctor Strange"
+      "en": "Doctor Strange",
+      "tags": [
+        "marvel"
+      ]
     },
     {
       "text": "Dr. Frankenstein",
-      "en": "Dr. Frankenstein"
+      "en": "Dr. Frankenstein",
+      "tags": [
+        "science",
+        "books"
+      ]
     },
     {
       "text": "Doctor Who",
-      "en": "Doctor Who"
+      "en": "Doctor Who",
+      "tags": [
+        "time"
+      ]
     },
     {
       "text": "Doctor Chapatín",
-      "en": "Doctor Chapatín"
+      "en": "Doctor Chapatín",
+      "tags": [
+        "mx"
+      ]
     },
     {
       "text": "Dr. Octopus",
-      "en": "Doctor Octopus"
+      "en": "Doctor Octopus",
+      "tags": [
+        "marvel",
+        "villain",
+        "science"
+      ]
     },
     {
       "text": "Dr. Jekyll",
-      "en": "Dr. Jekyll"
+      "en": "Dr. Jekyll",
+      "tags": [
+        "science",
+        "books",
+        "villain"
+      ]
     },
     {
       "text": "Dr. Hibbert",
-      "en": "Dr. Hibbert"
+      "en": "Dr. Hibbert",
+      "tags": [
+        "simpsons",
+        "cartoon"
+      ]
     },
     {
       "text": "Dr. Nick Riviera",
-      "en": "Dr. Nick Riviera"
+      "en": "Dr. Nick Riviera",
+      "tags": [
+        "simpsons",
+        "cartoon"
+      ]
     },
     {
       "text": "Meredith Grey",
-      "en": "Meredith Grey"
+      "en": "Meredith Grey",
+      "tags": [
+        "tv",
+        "women"
+      ]
     },
     {
       "text": "Dr. Watson",
-      "en": "Dr. Watson"
+      "en": "Dr. Watson",
+      "tags": [
+        "books"
+      ]
     },
     {
       "text": "Doctora Juguetes",
-      "en": "Doc McStuffins"
+      "en": "Doc McStuffins",
+      "tags": [
+        "cartoon",
+        "women"
+      ]
     },
     {
       "text": "Doc Brown",
-      "en": "Doc Brown"
+      "en": "Doc Brown",
+      "tags": [
+        "science",
+        "time"
+      ]
     },
     {
       "text": "Dr. Zoidberg",
-      "en": "Dr. Zoidberg"
+      "en": "Dr. Zoidberg",
+      "tags": [
+        "cartoon"
+      ]
     },
     {
       "text": "Dr. Facilier",
-      "en": "Dr. Facilier"
+      "en": "Dr. Facilier",
+      "tags": [
+        "cartoon",
+        "villain"
+      ]
     },
     {
       "text": "Dr. Eggman",
-      "en": "Dr. Eggman"
+      "en": "Dr. Eggman",
+      "tags": [
+        "games",
+        "villain",
+        "science"
+      ]
     },
     {
       "text": "Dr. Mario",
-      "en": "Dr. Mario"
+      "en": "Dr. Mario",
+      "tags": [
+        "games"
+      ]
     },
     {
       "text": "Bruce Banner",
-      "en": "Bruce Banner"
+      "en": "Bruce Banner",
+      "tags": [
+        "marvel",
+        "science"
+      ]
     },
     {
       "text": "Dr. Manhattan",
-      "en": "Dr. Manhattan"
+      "en": "Dr. Manhattan",
+      "tags": [
+        "dc",
+        "science"
+      ]
     },
     {
       "text": "Dr. Dolittle",
-      "en": "Dr. Dolittle"
+      "en": "Dr. Dolittle",
+      "tags": [
+        "books"
+      ]
     },
     {
       "text": "Hannibal Lecter",
-      "en": "Hannibal Lecter"
+      "en": "Hannibal Lecter",
+      "tags": [
+        "villain",
+        "books"
+      ]
     },
     {
       "text": "Dr. Light",
-      "en": "Dr. Light"
+      "en": "Dr. Light",
+      "tags": [
+        "games",
+        "science"
+      ]
     },
     {
       "text": "Dr. Wily",
-      "en": "Dr. Wily"
+      "en": "Dr. Wily",
+      "tags": [
+        "games",
+        "villain",
+        "science"
+      ]
     },
     {
       "text": "Dr. Malito",
-      "en": "Dr. Evil"
+      "en": "Dr. Evil",
+      "tags": [
+        "villain"
+      ]
     },
     {
       "text": "Doctor Muerte",
-      "en": "Doctor Doom"
+      "en": "Doctor Doom",
+      "tags": [
+        "marvel",
+        "villain"
+      ]
     },
     {
       "text": "Senku",
-      "en": "Senku"
+      "en": "Senku",
+      "tags": [
+        "science"
+      ]
     },
     {
       "text": "Dr. Doofenshmirtz",
-      "en": "Dr. Doofenshmirtz"
+      "en": "Dr. Doofenshmirtz",
+      "tags": [
+        "cartoon",
+        "villain",
+        "science"
+      ]
     },
     {
       "text": "Dra. Quinn",
-      "en": "Dr. Quinn"
+      "en": "Dr. Quinn",
+      "tags": [
+        "tv",
+        "women"
+      ]
     },
     {
       "text": "Dr. Seuss",
-      "en": "Dr. Seuss"
+      "en": "Dr. Seuss",
+      "tags": [
+        "books"
+      ]
     },
     {
       "text": "Dra. Quinzel",
-      "en": "Dr. Quinzel"
+      "en": "Dr. Quinzel",
+      "tags": [
+        "dc",
+        "villain",
+        "women"
+      ]
     },
     {
       "text": "Shaun Murphy",
-      "en": "Shaun Murphy"
+      "en": "Shaun Murphy",
+      "tags": [
+        "tv"
+      ]
     }
   ]
 }

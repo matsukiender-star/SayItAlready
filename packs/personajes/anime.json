@@ -2,142 +2,334 @@
   "id": "anime",
   "name": "Personajes de anime",
   "name_en": "Anime characters",
-  "description": "Sostén el celular: tus dos amigos adivinan a la vez personajes de anime.",
-  "description_en": "Hold the phone: your two friends race to guess anime characters.",
+  "description": "Personajes de anime, de los clásicos a los de ahora.",
+  "description_en": "Anime characters, from classics to new ones.",
   "icon": "🍥",
   "background": "linear-gradient(135deg, #ff5fa2, #7c5cff)",
+  "tags": {
+    "db": {
+      "es": "Salen en Dragon Ball",
+      "en": "From Dragon Ball"
+    },
+    "naruto": {
+      "es": "Salen en Naruto",
+      "en": "From Naruto"
+    },
+    "onepiece": {
+      "es": "Salen en One Piece",
+      "en": "From One Piece"
+    },
+    "pokemon": {
+      "es": "Salen en Pokémon",
+      "en": "From Pokémon"
+    },
+    "aot": {
+      "es": "Salen en Shingeki no Kyojin",
+      "en": "From Attack on Titan"
+    },
+    "kny": {
+      "es": "Salen en Kimetsu no Yaiba",
+      "en": "From Demon Slayer"
+    },
+    "jjk": {
+      "es": "Salen en Jujutsu Kaisen",
+      "en": "From Jujutsu Kaisen"
+    },
+    "mha": {
+      "es": "Salen en My Hero Academia",
+      "en": "From My Hero Academia"
+    },
+    "hxh": {
+      "es": "Salen en Hunter x Hunter",
+      "en": "From Hunter x Hunter"
+    },
+    "90s": {
+      "es": "Anime de los 90 o antes",
+      "en": "Anime from the 90s or earlier"
+    },
+    "lead": {
+      "es": "Son protagonistas",
+      "en": "Main characters"
+    },
+    "mentor": {
+      "es": "Son maestros de alguien",
+      "en": "They teach someone"
+    },
+    "girl": {
+      "es": "Son chicas",
+      "en": "They're girls"
+    },
+    "nohuman": {
+      "es": "No son humanos",
+      "en": "Not human"
+    }
+  },
   "characters": [
     {
       "text": "Goku",
-      "en": "Goku"
+      "en": "Goku",
+      "tags": [
+        "db",
+        "90s",
+        "lead"
+      ]
     },
     {
       "text": "Vegeta",
-      "en": "Vegeta"
+      "en": "Vegeta",
+      "tags": [
+        "db",
+        "90s"
+      ]
     },
     {
       "text": "Naruto",
-      "en": "Naruto"
+      "en": "Naruto",
+      "tags": [
+        "naruto",
+        "lead"
+      ]
     },
     {
       "text": "Sasuke",
-      "en": "Sasuke"
+      "en": "Sasuke",
+      "tags": [
+        "naruto"
+      ]
     },
     {
       "text": "Kakashi",
-      "en": "Kakashi"
+      "en": "Kakashi",
+      "tags": [
+        "naruto",
+        "mentor"
+      ]
     },
     {
       "text": "Hinata",
-      "en": "Hinata"
+      "en": "Hinata",
+      "tags": [
+        "naruto",
+        "girl"
+      ]
     },
     {
       "text": "Luffy",
-      "en": "Luffy"
+      "en": "Luffy",
+      "tags": [
+        "onepiece",
+        "lead"
+      ]
     },
     {
       "text": "Zoro",
-      "en": "Zoro"
+      "en": "Zoro",
+      "tags": [
+        "onepiece"
+      ]
     },
     {
       "text": "Nami",
-      "en": "Nami"
+      "en": "Nami",
+      "tags": [
+        "onepiece",
+        "girl"
+      ]
     },
     {
       "text": "Chopper",
-      "en": "Chopper"
+      "en": "Chopper",
+      "tags": [
+        "onepiece",
+        "nohuman"
+      ]
     },
     {
       "text": "Pikachu",
-      "en": "Pikachu"
+      "en": "Pikachu",
+      "tags": [
+        "pokemon",
+        "90s",
+        "nohuman"
+      ]
     },
     {
       "text": "Ash Ketchum",
-      "en": "Ash Ketchum"
+      "en": "Ash Ketchum",
+      "tags": [
+        "pokemon",
+        "90s",
+        "lead"
+      ]
     },
     {
       "text": "Sailor Moon",
-      "en": "Sailor Moon"
+      "en": "Sailor Moon",
+      "tags": [
+        "90s",
+        "lead",
+        "girl"
+      ]
     },
     {
       "text": "Doraemon",
-      "en": "Doraemon"
+      "en": "Doraemon",
+      "tags": [
+        "90s",
+        "nohuman"
+      ]
     },
     {
       "text": "Totoro",
-      "en": "Totoro"
+      "en": "Totoro",
+      "tags": [
+        "90s",
+        "nohuman"
+      ]
     },
     {
       "text": "Light Yagami",
-      "en": "Light Yagami"
+      "en": "Light Yagami",
+      "tags": [
+        "lead"
+      ]
     },
     {
       "text": "Eren Jaeger",
-      "en": "Eren Jaeger"
+      "en": "Eren Jaeger",
+      "tags": [
+        "aot",
+        "lead"
+      ]
     },
     {
       "text": "Mikasa",
-      "en": "Mikasa"
+      "en": "Mikasa",
+      "tags": [
+        "aot",
+        "girl"
+      ]
     },
     {
       "text": "Levi",
-      "en": "Levi"
+      "en": "Levi",
+      "tags": [
+        "aot",
+        "mentor"
+      ]
     },
     {
       "text": "Tanjiro",
-      "en": "Tanjiro"
+      "en": "Tanjiro",
+      "tags": [
+        "kny",
+        "lead"
+      ]
     },
     {
       "text": "Nezuko",
-      "en": "Nezuko"
+      "en": "Nezuko",
+      "tags": [
+        "kny",
+        "girl",
+        "nohuman"
+      ]
     },
     {
       "text": "Gojo",
-      "en": "Gojo"
+      "en": "Gojo",
+      "tags": [
+        "jjk",
+        "mentor"
+      ]
     },
     {
       "text": "Itadori",
-      "en": "Itadori"
+      "en": "Itadori",
+      "tags": [
+        "jjk",
+        "lead"
+      ]
     },
     {
       "text": "Deku",
-      "en": "Deku"
+      "en": "Deku",
+      "tags": [
+        "mha",
+        "lead"
+      ]
     },
     {
       "text": "All Might",
-      "en": "All Might"
+      "en": "All Might",
+      "tags": [
+        "mha",
+        "mentor"
+      ]
     },
     {
       "text": "Saitama",
-      "en": "Saitama"
+      "en": "Saitama",
+      "tags": [
+        "lead",
+        "mentor"
+      ]
     },
     {
       "text": "Edward Elric",
-      "en": "Edward Elric"
+      "en": "Edward Elric",
+      "tags": [
+        "lead"
+      ]
     },
     {
       "text": "Inuyasha",
-      "en": "Inuyasha"
+      "en": "Inuyasha",
+      "tags": [
+        "90s",
+        "lead",
+        "nohuman"
+      ]
     },
     {
       "text": "Gon",
-      "en": "Gon"
+      "en": "Gon",
+      "tags": [
+        "hxh",
+        "lead"
+      ]
     },
     {
       "text": "Killua",
-      "en": "Killua"
+      "en": "Killua",
+      "tags": [
+        "hxh"
+      ]
     },
     {
       "text": "Anya",
-      "en": "Anya"
+      "en": "Anya",
+      "tags": [
+        "girl"
+      ]
     },
     {
       "text": "Frieren",
-      "en": "Frieren"
+      "en": "Frieren",
+      "tags": [
+        "lead",
+        "girl",
+        "nohuman",
+        "mentor"
+      ]
     },
     {
       "text": "Shinji Ikari",
-      "en": "Shinji Ikari"
+      "en": "Shinji Ikari",
+      "tags": [
+        "90s",
+        "lead"
+      ]
     }
   ]
 }
