@@ -124,11 +124,17 @@ fun ButtonRow(modifier: Modifier = Modifier, gap: Dp = 8.dp, share: Float = 0.64
 
 /** .section-label: 0.75rem, 800, mayúsculas, espaciado 0.08em, --text-dim. */
 @Composable
-fun SectionLabel(text: String, modifier: Modifier = Modifier, size: TextUnit = 12.sp, spacing: Float = 0.08f) {
+fun SectionLabel(
+    text: String,
+    modifier: Modifier = Modifier,
+    size: TextUnit = 12.sp,
+    spacing: Float = 0.08f,
+    color: Color = DiloColors.TextDim,
+) {
     Text(
         text.uppercase(),
         style = BodyStyle,
-        color = DiloColors.TextDim,
+        color = color,
         fontSize = size,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = spacing.em,

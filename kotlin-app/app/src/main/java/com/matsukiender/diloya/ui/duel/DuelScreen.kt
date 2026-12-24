@@ -300,7 +300,6 @@ private fun TopBar(pair: DuelPair, round: Int, bestOf: Int, minutes: Int, second
             fontSize = 13.sp, color = DiloColors.TextMuted, maxLines = 1,
             modifier = Modifier.clip(Pill).background(Color.Black.copy(alpha = 0.28f)).padding(horizontal = 12.dp, vertical = 7.dp),
         )
-        Spacer(Modifier.weight(1f))
         if (minutes > 0) HudPill("⏱", "%d:%02d".format(second / 60, second % 60), beat, 0, warning)
     }
 }
@@ -314,7 +313,7 @@ private fun CommonCard(pair: DuelPair, modifier: Modifier = Modifier, big: Boole
             .padding(horizontal = 16.dp, vertical = if (big) 16.dp else 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        SectionLabel(t("🔗 Los dos personajes…", "🔗 Both characters…"))
+        SectionLabel(t("🔗 Los dos personajes…", "🔗 Both characters…"), color = DiloColors.TextMuted)
         Text(
             pair.common?.shown ?: t("Son del tema ${pair.theme.title}", "Are from ${pair.theme.title}"),
             style = TextStyle(fontFamily = Fredoka), fontWeight = FontWeight.Bold, fontSize = if (big) 24.sp else 18.sp,
@@ -325,11 +324,11 @@ private fun CommonCard(pair: DuelPair, modifier: Modifier = Modifier, big: Boole
 
 /** Marcador: rondas ganadas de cada quien. */
 @Composable
-private fun Score(match: DuelMatch, left: String, right: String, modifier: Modifier = Modifier) {
+private fun Score(leftWins: Int, rightWins: Int, left: String, right: String, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ScoreChip(left, match.leftWins, LeftColor, Modifier.weight(1f))
-        Text("vs", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = DiloColors.TextDim)
-        ScoreChip(right, match.rightWins, RightColor, Modifier.weight(1f))
+        ScoreChip(left, leftWins, LeftColor, Modifier.weight(1f))
+        Text("vs", style = BodyStyle, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = DiloColors.TextMuted)
+        ScoreChip(right, rightWins, RightColor, Modifier.weight(1f))
     }
 }
 
@@ -360,7 +359,7 @@ private fun IntroStep(pair: DuelPair, match: DuelMatch, left: String, right: Str
             fontSize = 44.sp, color = DiloColors.Text,
             modifier = Modifier.enterOnce(match.round, 560, Motion.EaseSpring, fromScale = 0.7f),
         )
-        Score(match, left, right, Modifier.widthIn(max = 460.dp).rise(match.round, 80))
+        Score(match.leftWins, match.rightWins, left, right, Modifier.widthIn(max = 460.dp).rise(match.round, 80))
         CommonCard(pair, Modifier.widthIn(max = 460.dp).rise(match.round, 160), big = true)
         Text(
             t(
@@ -372,7 +371,7 @@ private fun IntroStep(pair: DuelPair, match: DuelMatch, left: String, right: Str
         )
         DiloButton(t("🎭 Repartir personajes", "🎭 Deal characters"), Modifier.widthIn(max = 460.dp).rise(match.round, 280), xl = true, onClick = onDeal)
         Text(
-            t("Empieza $left", "$left goes first"), style = BodyStyle, fontSize = 13.sp, color = DiloColors.TextDim,
+            t("Empieza $left", "$left goes first"), style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = DiloColors.TextMuted,
         )
     }
 }
@@ -402,7 +401,7 @@ private fun PeekStep(
             modifier = Modifier.rise(side),
         )
         Text(
-            player, style = TextStyle(fontFamily = Fredoka, shadow = textShadow(color.copy(alpha = 0.6f), 0.dp, 24.dp)),
+            player, style = TextStyle(fontFamily = Fredoka, shadow = textShadow(Color.Black.copy(alpha = 0.35f), 3.dp, 12.dp)),
             fontWeight = FontWeight.Bold, fontSize = 40.sp, color = color, textAlign = TextAlign.Center, maxLines = 2,
             modifier = Modifier.enterOnce(side, 520, Motion.EaseSpring, fromScale = 0.8f),
         )
@@ -644,14 +643,15 @@ private fun RevealStep(pair: DuelPair, match: DuelMatch, left: String, right: St
                 pair.byMisses -> t("A ${name(winner.other)} se le acabaron los intentos.", "${name(winner.other)} ran out of tries.")
                 else -> t("Adivinó el personaje de ${name(winner.other)}.", "They guessed ${name(winner.other)}'s character.")
             },
-            style = BodyStyle, fontSize = 15.sp, color = DiloColors.TextMuted, textAlign = TextAlign.Center,
+            style = BodyStyle, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = DiloColors.Text, textAlign = TextAlign.Center,
+            modifier = Modifier.clip(Pill).background(Color.Black.copy(alpha = 0.3f)).padding(horizontal = 14.dp, vertical = 6.dp),
         )
         Row(Modifier.fillMaxWidth().widthIn(max = 520.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RevealCard(left, pair.left.shown, LeftColor, winner == Side.LEFT, Modifier.weight(1f).enterOnce(key, 560, Motion.EaseSpring, 120, fromY = 24.dp, fromScale = 0.85f))
             RevealCard(right, pair.right.shown, RightColor, winner == Side.RIGHT, Modifier.weight(1f).enterOnce(key, 560, Motion.EaseSpring, 220, fromY = 24.dp, fromScale = 0.85f))
         }
         CommonCard(pair, Modifier.widthIn(max = 520.dp))
-        Score(match, left, right, Modifier.widthIn(max = 520.dp))
+        Score(match.leftWins, match.rightWins, left, right, Modifier.widthIn(max = 520.dp))
         DiloButton(
             if (match.finished) t("🏁 Ver resultados", "🏁 See results") else t("▶ Siguiente ronda", "▶ Next round"),
             Modifier.widthIn(max = 520.dp), xl = true, onClick = onNext,
