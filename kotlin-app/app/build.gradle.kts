@@ -11,8 +11,8 @@ android {
         applicationId = "com.matsukiender.diloya"
         minSdk = 24
         targetSdk = 35
-        versionCode = 332
-        versionName = "3.3.0-rc3"
+        versionCode = 333
+        versionName = "3.3.0-rc4"
     }
     // Llave privada de Dilo Ya (plan 3.2, punto 8). Solo existe en los secrets de
     // GitHub y en el respaldo de Matsuki; aquí solo se leen variables de entorno.
@@ -79,4 +79,8 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.32.2")
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.32.2")
+    // Pruebas de toques en pantalla (mantener presionado, botones) con Robolectric.
+    testImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

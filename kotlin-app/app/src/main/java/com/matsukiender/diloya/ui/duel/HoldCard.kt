@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +58,9 @@ internal fun HoldCard(
     onPeek: () -> Unit = {},
 ) {
     var pressed by remember { mutableStateOf(false) }
+    // El gesto se arma una sola vez: sin esto se quedaba con el aviso del primer
+    // jugador y al segundo nunca se le marcaba como «ya lo vi».
+    val peek by rememberUpdatedState(onPeek)
     val shown = pressed || forceShown
     val motion = LocalMotion.current
     val flip by animateFloatAsState(if (shown) 1f else 0f, tween(if (motion) 260 else 0, easing = Motion.EaseOut), label = "flip")
@@ -65,7 +69,7 @@ internal fun HoldCard(
         modifier
             .pointerInput(Unit) {
                 detectTapGestures(onPress = {
-                    pressed = true; onPeek()
+                    pressed = true; peek()
                     tryAwaitRelease()
                     pressed = false
                 })
